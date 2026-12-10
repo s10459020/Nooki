@@ -1,40 +1,37 @@
-# Nooki — 讓日常有彼此的存在
+# Nooki｜共同開發者入口
 
-**Nooki** 是一個以熟人群組為核心的 Android 產品構想：即使朋友沒有同時在線，也能透過日常照片、桌面 Widget 與輕量表達，自然感受到彼此仍在同一個世界裡生活。
+> 2026-12-10｜**產品研究與規格進行中，尚無已發布的 Android App。**  
+> 本儲存庫現階段公開網站、產品設計候選與共同開發規劃；不代表所有規格已核可或程式已實作。
 
-> **目前狀態（2026-12-10）**：產品研究與功能規格探索中，尚無已發布 App。此 Repository 用於公開介紹與共同開發溝通；公開網站是產品資訊入口，不代表功能已實作。
+**Nooki 要解決的問題**：熟人朋友即使在 Discord 等地方有聊天與語音相聚的關係，白天各自生活時仍可能缺少彼此在真實世界生活的線索。Nooki 想透過自願分享的普通生活照片及低注意力桌面 Widget，讓群組關係自然延伸到不同人的日常，而非用打卡、排名或即時回覆製造互動壓力。
 
-## 第一次認識 Nooki
+## 給共同開發者的入口
 
-- **[產品介紹網站](https://s10459020.github.io/Nooki/)**：介紹 Nooki 的起點、使用情境、功能與路線。**該網址僅在 GitHub Pages 正式啟用／部署成功後有效。**
-- **[產品與決策摘要](docs/PRODUCT_OVERVIEW.md)**：核心願景、已核可方向、仍待研究及後期功能。
-- **[共同開發指南](CONTRIBUTING.md)**：提案、修改、審查和規格狀態。
-- **[GitHub Issues](https://github.com/s10459020/Nooki/issues)**：需求與問題討論。
-- **[Pull Requests](https://github.com/s10459020/Nooki/pulls)**：交付與審查紀錄。
+| 資源 | 內容 |
+| --- | --- |
+| [產品設計與合作網站](https://s10459020.github.io/Nooki/) | 從產品目標、體驗、畫面、權利到研發計畫的圖文總覽 |
+| [完整產品設計藍圖](docs/PRODUCT_DESIGN.md) | 系統概念、核心旅程、畫面 IA、個人隱藏／撤回事件、DEC-1～3、驗收反例 |
+| [工程研發規劃](docs/ENGINEERING_ROADMAP.md) | A/B MVP 分段、邏輯架構、模組責任、規格門檻、測試與協作方式 |
+| [產品與決策摘要](docs/PRODUCT_OVERVIEW.md) | 已核可的方向、各 Feature 階段與風險 |
+| [共同開發指南](CONTRIBUTING.md) | 提案／Issue／PR 的資料與規範 |
+| [分支與發布流程](docs/BRANCHING.md) | `feature/* → develop → main`；網站另由 `gh-pages` 部署 |
 
-## 現階段產品重點
+[Issues](https://github.com/s10459020/Nooki/issues) · [Pull Requests](https://github.com/s10459020/Nooki/pulls) · [Actions](https://github.com/s10459020/Nooki/actions)
 
-1. **核心 MVP A 段：**群組生活照片的 App 基礎閉環（群組、分享、觀看、個別管理）。
-2. **核心 MVP B 段：**自願啟用的 Android 桌面 Widget，讓使用者不主動開 App 也能自然看到朋友的日常。
+## 產品路線與有效規格狀態
 
-**A 段不能單獨宣稱整體核心 MVP 功能完成。** 照片具體權利仍屬探索，撤回事件、裝置同步細節暫緩。
+- **照片＋Widget**：[已核可的路線] 完整核心 MVP 分兩段：**A 段**群組照片 App 可信閉環，**B 段**自願啟用且安全的 Android Widget。A 可以先完成工程驗收，但不能單獨代表核心 MVP 完成。照片正式 Spec、具體權利和工程方案**尚未核可**。
+- **照片的既有產品語意**：群組分享、個人獨立管理接收資訊、個人移除不影響其他人、撤回藉由事件傳給相關接收者分別處理。作者／管理員的撤回權、退出與新成員歷史、刪帳與 Widget 離線策略均尚待裁決。
+- **Feature 001 畫畫訊息**：Spec v0.8 和 Plan **已核可**，Tasks 草案未核可，未完成程式及實測。畫作的作者撤回、雙人歷史與群組入退權利不可搬用或由照片覆寫。
+- **Feature 002 共享心情日曆**：DISCOVERY／NOT APPROVED。
+- **多房間、多小窩與共同布置**：已提出的後續產品能力；群組、房間、小窩如何對應仍未決，不作照片 MVP 的前置。
 
-畫作 Feature 001 已核可 Spec／Plan，但未驗證實作；共享心情日曆 Feature 002 在探索中。多小窩、多房間、空間布置是後期方向，不是首版依賴。
+## 工程與文件權威
 
-## 文件權威與公開資訊
+Nooki 使用 **GitHub Spec Kit Lean + Living Spec**：Specify → Plan → Tasks → Implement；需要原位維護有效規格、明確驗收與實際證據。**目前 Constitution v0.2、Feature 001 正式 Spec／Plan 及照片探索稿的權威仍位於原 Nooki Library**。本 Repo 的公開設計文件是共同開發者可閱讀的解說與提案，不代表正式原件已移轉，更不構成照片 Feature 的 Plan／Tasks／Codex／部署授權。
 
-Nooki 採用 **GitHub Spec Kit Lean + Living Spec** 的 Specify → Plan → Tasks → Implement 流程。**既有經核可的完整 Constitution v0.2 和 Feature 001 基線目前在 Nooki Library，尚未正式驗收移轉到此公開 Repository**。本 Repo 中的頁面和產品摘要不能被誤認為取代完整有效規格；公開規格移交應有獨立的來源確認和核可。不能因資料夾名或網站文字假定已授權實作。
+## 建議參與方法
 
-請勿將私密群組照片、憑證、個人資料或內部未核可原始文件直接加入公開 Repo。
+先讀 [產品設計藍圖](docs/PRODUCT_DESIGN.md) 的體驗與權利，再看 [研發規劃](docs/ENGINEERING_ROADMAP.md) 的架構與工作門檻。若發現設計衝突，以 Issue 指出具體使用情境、風險及可驗收結果。修改使用 `feature/<topic>` 分支，PR 回 `develop`，審核後由 `develop` 合併 `main`；公開站點由 `gh-pages` 發布。
 
-## GitHub Pages 部署
-
-這是一個**無建置依賴**的單頁網站，入口在根目錄 `index.html`。
-
-Repository 擁有者至 **Settings → Pages → Build and deployment**，選擇 **Deploy from a branch**，分支選 `main`，資料夾選 `/(root)`，儲存後在 Pages 頁面確認公開網址並實際測試。GitHub Pages 可使用公開 Repository；如未啟用，檔案提交成功不代表頁面已上線。
-
-公開資訊或 UI 更新請採 Pull Request 審核，並確認「已核可」和「探索中」描述未混淆。
-
-## Git 分支流程
-
-`main` 為正式發布與 GitHub Pages、`develop` 為整合、`feature/*` 為獨立開發短期分支。修改從 `develop` 建立 `feature/<主題>`，PR 回 `develop`，審查後由 `develop` PR 至 `main`。見 [分支規範](docs/BRANCHING.md)。
+此儲存庫公開：**勿提交真實朋友照片、帳密、金鑰、私人群組資料或未經同意的內部原件。**
