@@ -21,6 +21,6 @@
 Nooki 已在 2026-12-10 以 `gh-pages` 分支成功自動啟用 GitHub Pages，實際發布來源是 **`gh-pages`／root**，不是 `main`。正式網址為 https://s10459020.github.io/Nooki/ 。發版需將已驗收之 `main` 同步至 `gh-pages`，核對 GitHub Pages Actions Build／Deploy 結果；單純合併 `main` 不代表新站已發布。
 
 ## 內容與權威界線
-網站和產品摘要是公開協作介紹，不直接取代 Library 中已核可的 Constitution 或 Feature 001 規格。不得將私人群組內容、帳號憑證或未獲授權的內部原件放到公開 Repository。多小窩與房間屬後期；照片事件傳遞、同步和儲存細節暫緩。
+網站和產品摘要是公開協作介紹，不直接取代 Library 中已核可的 Constitution 或 Feature 001 規格。不得將私人群組內容、帳號憑證或未獲授權的內部原件放到公開 Repository。現行小窩概念為一個群組對應一個小窩；房間及小窩延伸已暫緩。照片事件傳遞、同步和儲存細節仍依正式規格流程處理。
 
 共同開發者設計入口本次修訂採 `feature/co-developer-design-hub` → `develop` → `main` → `gh-pages`；任何階段均以實際 PR、分支及 Pages 部署紀錄驗證。
