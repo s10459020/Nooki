@@ -6,11 +6,29 @@
 
 ## 目前的構想
 
-尚未開始。等待果子依自己的觀點描述：希望 Nooki 帶來什麼樣的生活體驗、認為現有方向有哪些不足，以及想增加或改變的功能。
+### 果子提出的方向（2026-12-10）
+
+- 結合拍照與先前的畫畫生活分享，以群組為主要對象，加入情緒日記。
+- 近期使用 Glimpse 感覺不錯；果子觀察到無法分享動圖或影片，認為可增加這些媒介，並保留留言及自由放置 Emoji 的互動，也可考慮繪圖功能。
+- 上述為果子提出的探索方向，尚未定案為正式功能規格。
 
 ## 新的想法與待討論事項
 
-目前留白，讓果子自由提出。
+### 參考產品（果子提供）
+
+- [Chalkee](https://play.google.com/store/apps/details?id=com.ryuckle.chalkshare)：手寫塗鴉、Widget、共同畫板。
+- [Glimpse](https://play.google.com/store/apps/details?id=com.cardinalblue.buzz)：照片與文字、自由 Emoji 裝飾、留言、歷史及 Widget。
+- [Daylio](https://play.google.com/store/apps/details?id=net.daylio)：私人情緒日記、心情與活動記錄、統計回顧。
+- [Setlog](https://play.google.com/store/apps/details?id=com.newchat.setlog)：朋友間的日常 Vlog 分享。
+
+資料來源為 2026-12-10 查閱的 Google Play 產品介紹；Glimpse 的動圖／影片限制來自果子的使用觀察，未獨立實機驗證。
+
+### AI 研究候選（未核可）
+
+- 產品定位候選：具有情緒溫度的群組生活日記，分享生活與感受。
+- 生活紀錄、情緒日記與群組互動可形成共同回憶，但不應預設全部心情都須公開。
+- 待探索：個人日記與群組分享的關係、情緒公開範圍、單獨畫畫與貼文繪圖回應、動態媒體的使用情境。
+
 
 ## 給 ChatGPT 的維護方式
 
