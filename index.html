@@ -1,42 +1,138 @@
 <!doctype html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#101b24" />
-  <meta name="description" content="Nooki：為熟悉的人建立能延續到日常生活的共同存在感。了解產品願景、功能方向、研發進度與共同開發方式。" />
-  <meta property="og:title" content="Nooki — 讓日常有彼此的存在" />
-  <meta property="og:description" content="一個以熟人群組為核心、將現實生活帶進虛擬相聚的產品。" />
-  <meta property="og:type" content="website" />
-  <title>Nooki — 讓日常有彼此的存在</title>
-  <style>
-    :root{color-scheme:dark;--bg:#0d141b;--panel:#151f27;--panel2:#1a2831;--ink:#f2f0e9;--muted:#a6b4b9;--line:#2c3c44;--lime:#d1e6a2;--peach:#f2c8b4;--blue:#9ec6d8;--radius:22px}
-    *{box-sizing:border-box} html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.75}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}::selection{background:#cfeba2;color:#10201d}
-    .wrap{max-width:1130px;margin:auto;padding:0 27px}header{position:sticky;top:0;z-index:10;backdrop-filter:blur(16px);background:#0d141be6;border-bottom:1px solid #27343d}.nav{display:flex;align-items:center;justify-content:space-between;min-height:70px;gap:20px}.logo{font-weight:800;font-size:25px;letter-spacing:-1.3px}.logo em{font-style:normal;color:var(--lime)}nav{display:flex;align-items:center;gap:23px;font-size:13px;color:#c8d2d4}nav a:hover{color:var(--lime)}.nav-cta{border:1px solid #7e986b;border-radius:100px;padding:7px 16px;color:var(--lime)}
-    .hero{padding:93px 0 95px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:570px;height:570px;right:-170px;top:30px;background:radial-gradient(circle,#a9c38c25,transparent 65%);pointer-events:none}.eyebrow{color:var(--lime);font-weight:700;letter-spacing:.14em;font-size:12px;text-transform:uppercase}.hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:40px;align-items:center}.hero h1{font-size:clamp(43px,5.9vw,78px);letter-spacing:-.065em;line-height:1.16;margin:23px 0 26px;max-width:680px}.hero h1 span{color:var(--lime)}.lead{font-size:18px;max-width:590px;color:#c7d1d4;line-height:1.95}.buttons{display:flex;flex-wrap:wrap;gap:12px;margin-top:33px}.button{border-radius:100px;background:var(--lime);color:#142019;font-weight:800;font-size:14px;padding:13px 22px;display:inline-flex;align-items:center;gap:9px}.button.secondary{background:none;color:var(--ink);border:1px solid #4b5e5e}.button:hover{text-decoration:none;filter:brightness(1.08)}.small-note{font-size:12px;color:var(--muted);margin-top:18px}
-    .scene{background:linear-gradient(145deg,#233539,#17252c 72%);padding:30px;border:1px solid #3b4b4e;border-radius:36px;box-shadow:0 40px 90px #0005;position:relative;transform:rotate(2deg)}.scene:before{content:"";position:absolute;inset:12px;border:1px dashed #56665b45;border-radius:25px;pointer-events:none}.scene-top{display:flex;justify-content:space-between;color:#c7d6cf;font-size:12px;margin:0 0 27px}.scene-top span:last-child{color:var(--lime)}.photo-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.photo{min-height:143px;border-radius:14px;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:14px;color:white;font-size:12px;font-weight:600;box-shadow:inset 0 -45px 40px #12212b65}.photo.one{background:linear-gradient(180deg,#819fbd 0%,#c9baba 54%,#637d7f 55%,#445e54 100%)}.photo.two{background:radial-gradient(circle at 68% 19%,#ebdda5 0 10%,transparent 10%),linear-gradient(155deg,#8cb8af 0%,#a7bbb5 55%,#506c60 56%,#324b47 100%)}.photo.three{background:radial-gradient(circle at 35% 26%,#fac9a3 0 13%,transparent 13%),linear-gradient(150deg,#c98990,#776b93 65%,#414e61)}.photo.four{background:linear-gradient(165deg,#a5bdca,#d8bdad 52%,#637887 53%,#374b54)}.photo:before{content:"";position:absolute;width:170%;height:90%;left:-35%;top:44%;border-radius:50%;background:#ffffff10;transform:rotate(-14deg)}.photo span{position:relative}.scene-footer{display:flex;gap:9px;align-items:center;margin-top:23px;color:#c6d3cf;font-size:13px}.dot{width:9px;height:9px;border-radius:50%;background:var(--lime)}
-    section{padding:85px 0;border-top:1px solid var(--line)}.section-head{max-width:780px;margin-bottom:34px}.section-head h2{font-size:clamp(29px,4vw,48px);letter-spacing:-.045em;line-height:1.24;margin:14px 0 16px}.section-head p{color:var(--muted);font-size:16px;margin:0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{padding:27px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);min-height:220px}.card h3{margin:15px 0 9px;font-size:19px;letter-spacing:-.025em}.card p{color:var(--muted);margin:0;font-size:14px}.num{font-size:13px;color:var(--lime);font-weight:800}.card .symbol{font-size:27px;line-height:1}.symbol.blue{color:var(--blue)}.symbol.peach{color:var(--peach)}.symbol.green{color:var(--lime)}
-    .story{background:linear-gradient(120deg,#1f312b,#192c31);border-radius:30px;padding:48px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;border:1px solid #3d5349}.story h3{font-size:31px;line-height:1.35;letter-spacing:-.04em;margin:12px 0 12px}.story p{color:#cad7cf}.quote{font-size:24px;line-height:1.65;font-weight:650;letter-spacing:-.02em}.quote:before{content:'“';font-family:Georgia;font-size:90px;color:#d1e6a26b;display:block;height:58px;line-height:1}.quote small{display:block;font-weight:400;font-size:13px;color:#b4c8bd;margin-top:18px}
-    .features{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.feature{display:flex;gap:18px;align-items:flex-start;min-height:161px;background:var(--panel);border:1px solid var(--line);padding:24px;border-radius:var(--radius)}.feature .ico{display:grid;place-items:center;flex:0 0 50px;height:50px;background:#2d3f3d;border-radius:16px;font-size:23px}.feature h3{font-size:19px;line-height:1.3;margin:3px 0 8px}.feature p{font-size:14px;color:var(--muted);margin:0}.pill{display:inline-block;font-size:11px;border:1px solid #647875;border-radius:40px;color:#bdccca;padding:2px 10px;margin-top:12px}.pill.active{color:var(--lime);border-color:#7d9272}.pill.later{color:var(--peach);border-color:#9c7469}
-    .timeline{display:grid;gap:11px}.phase{display:grid;grid-template-columns:150px 1fr;gap:20px;background:#152028;border:1px solid #30414a;padding:22px 24px;border-radius:18px}.phase .stage{color:var(--lime);font-weight:800;font-size:13px}.phase h3{margin:0 0 5px;font-size:18px}.phase p{margin:0;font-size:14px;color:var(--muted)}.phase.soon .stage{color:var(--blue)}.phase.later .stage{color:var(--peach)}
-    .cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}.panel{background:var(--panel);border:1px solid var(--line);padding:29px;border-radius:var(--radius)}.panel h3{font-size:20px;margin:0 0 15px}.panel p,.panel li{color:var(--muted);font-size:14px}.panel ul{padding-left:18px;margin-bottom:0}.panel li+li{margin-top:10px}.status-list{display:grid;gap:9px}.status-row{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid #33434c;padding:10px 0;font-size:14px}.status-row:last-child{border-bottom:0}.status-row .state{color:var(--muted);font-size:12px;text-align:right}.state.ok{color:var(--lime)}.state.info{color:var(--blue)}
-    .share{padding:50px 55px;border-radius:28px;background:linear-gradient(130deg,#d5e6ac,#aecbb6);color:#1b2e26;display:flex;justify-content:space-between;gap:30px;align-items:center}.share h2{font-size:35px;letter-spacing:-.05em;margin:0 0 8px;line-height:1.2}.share p{margin:0;max-width:600px;color:#344d40}.share .button{background:#20372b;color:#eff9dd;white-space:nowrap}footer{padding:35px 0 50px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line)}.footlink{text-decoration:underline;text-underline-offset:3px}
-    @media(max-width:850px){nav{gap:12px}nav a:not(.nav-cta){display:none}.hero-grid{grid-template-columns:1fr}.scene{max-width:580px;transform:none}.grid{grid-template-columns:1fr 1fr}.story{grid-template-columns:1fr}.share{display:block}.share .button{margin-top:20px}.hero{padding:68px 0}}
-    @media(max-width:570px){.wrap{padding:0 18px}.hero{padding:60px 0}.hero h1{font-size:44px}.scene{padding:20px}.photo{min-height:116px}.grid,.features,.cols{grid-template-columns:1fr}section{padding:64px 0}.story{padding:29px}.quote{font-size:20px}.phase{grid-template-columns:1fr;gap:8px}.share{padding:34px 29px}.share h2{font-size:29px}footer{flex-direction:column}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102326">
+<meta name="description" content="Nooki 共同開發者入口：產品設計、Android App／Widget 旅程、領域模型、資料權利、MVP 與工程研發規劃。">
+<title>Nooki · 共同開發者產品設計與研發入口</title>
+<style>
+:root{--bg:#0e191c;--fg:#eef0e9;--muted:#a9b7b5;--line:#344a49;--panel:#19292b;--panel2:#203637;--mint:#cce6b6;--blue:#b1dce5;--orange:#efc7b0;--max:1140px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--fg);background:var(--bg);font:15px/1.75 system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}h1,h2,h3,p{margin-top:0}h1,h2,h3{line-height:1.28;letter-spacing:-.035em}h1{font-size:clamp(38px,5.6vw,70px);margin-bottom:25px}h2{font-size:clamp(27px,3.8vw,44px);margin-bottom:18px}h3{font-size:20px}.wrap{width:min(calc(100% - 44px),var(--max));margin-inline:auto}.muted{color:var(--muted)}.tiny{font-size:12px;color:var(--muted)}.eyebrow{font-size:12px;letter-spacing:.15em;color:var(--mint);text-transform:uppercase;font-weight:800}.highlight{color:var(--mint)}.head{position:sticky;top:0;z-index:20;background:#0e191cf5;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}.head .wrap{display:flex;justify-content:space-between;align-items:center;min-height:66px;gap:25px}.wordmark{font-size:23px;font-weight:850;letter-spacing:-.07em}.wordmark span{color:var(--mint)}nav{display:flex;flex-wrap:wrap;gap:20px;font-size:13px;color:#c6d7d3}nav a:last-child{color:var(--mint)}section{padding:76px 0;border-top:1px solid var(--line)}.hero{padding:95px 0 70px;border-top:0;background:radial-gradient(circle at 88% 6%,#5e9c8650,transparent 42%),radial-gradient(circle at 4% 88%,#3e67743a,transparent 55%)}.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:50px;align-items:center}.lead{font-size:18px;line-height:1.9;color:#cfdbd6;max-width:720px}.actions{display:flex;flex-wrap:wrap;gap:11px;margin:29px 0}.btn{display:inline-block;border:1px solid #6f9084;border-radius:100px;padding:11px 20px;font-weight:750;font-size:14px}.btn.primary{color:#142322;background:var(--mint);border-color:var(--mint)}.stage-note{border:1px solid #6b796a;border-radius:16px;padding:14px 17px;background:#24362f;color:#dae4d7;font-size:13px}.side{border:1px solid #4c665e;background:#1b302c;border-radius:26px;padding:30px}.side h3{font-size:17px;color:var(--mint)}.fact{padding:14px 0;border-bottom:1px solid #385046;display:flex;justify-content:space-between;gap:14px;font-size:13px}.fact:last-child{border:0}.fact b{text-align:right;color:#e5ece5}.section-intro{color:var(--muted);max-width:825px;margin-bottom:28px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}.card{border:1px solid var(--line);border-radius:19px;background:var(--panel);padding:25px}.card h3{margin:9px 0 13px}.card p,.card li{color:var(--muted);font-size:14px}.card strong{color:var(--fg)}.code-id{color:var(--mint);font:750 12px/1.5 ui-monospace,Consolas,monospace}.tag{display:inline-block;border:1px solid #597a6c;color:var(--mint);border-radius:40px;padding:3px 10px;font-size:11px;font-weight:700}.tag.candidate{border-color:#846e5c;color:var(--orange)}.tag.pending{border-color:#6b8496;color:var(--blue)}.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.flow .step{padding:22px;border:1px solid #4d6463;border-radius:18px;background:var(--panel2)}.flow .step b{display:block;color:var(--mint);margin-bottom:9px;font-size:12px}.flow .step strong{font-size:16px}.flow .step p{color:var(--muted);margin:8px 0 0;font-size:13px}.split{display:grid;grid-template-columns:1fr 1fr;gap:20px}.demo{padding:23px;background:#101e21;border:1px solid #425955;border-radius:27px}.demo-top{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:16px;color:var(--muted);font-size:12px}.pill{padding:4px 9px;border-radius:40px;background:#2b4840;color:#cfe4d0;font-size:11px}.ui-row{display:flex;align-items:center;gap:12px;background:#1b3131;border:1px solid #37534f;border-radius:14px;padding:13px;margin-bottom:10px}.avatar{display:grid;place-items:center;width:37px;height:37px;flex:none;border-radius:12px;color:#172826;background:#c6dfc4;font-weight:800}.ui-row small{display:block;color:var(--muted);font-size:11px}.ui-photo{height:125px;border-radius:13px;background:linear-gradient(180deg,#6994ad 0%,#a8b3b3 54%,#658777 55%,#375d50);margin:12px 0}.ui-action{border:1px solid #728c7f;border-radius:100px;padding:8px 12px;display:inline-block;color:var(--mint);font-size:12px}.widget{width:83%;margin:22px auto 12px;border-radius:28px;padding:18px;background:#293d3e;border:1px solid #60716a;box-shadow:0 20px 40px #0004}.widget-photo{height:108px;border-radius:12px;background:radial-gradient(circle at 70% 28%,#f0dfa0 0 11%,transparent 11%),linear-gradient(145deg,#8aaeba,#bcbbb0 55%,#607868 56%,#355347)}.widget small{display:block;color:#d6dfd9;margin-top:9px}.demo-foot{font-size:12px;color:var(--muted);text-align:center}.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:18px}table{width:100%;border-collapse:collapse;min-width:680px;background:var(--panel)}th,td{padding:14px 17px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left;font-size:13px}th{background:#22383a;color:#d6e7e1}tr:last-child td{border:0}td:first-child{font-weight:750;color:var(--fg)}td{color:#c0d0cc}.roadmap{display:grid;gap:13px}.milestone{border:1px solid var(--line);background:var(--panel);border-radius:17px;padding:19px 23px;display:grid;grid-template-columns:90px 1fr auto;gap:22px;align-items:center}.milestone .phase{font:800 13px ui-monospace,monospace;color:var(--mint)}.milestone p{color:var(--muted);margin:3px 0 0;font-size:13px}.milestone .state{font-size:11px;color:var(--blue);white-space:nowrap}.source{display:flex;flex-wrap:wrap;gap:10px}.doc{padding:16px 21px;background:#233a37;border:1px solid #5c7970;border-radius:15px;flex:1 1 240px}.doc b{display:block;font-size:15px}.doc small{color:#c0d3c9}footer{border-top:1px solid var(--line);padding:35px 0 60px;color:var(--muted);font-size:12px}footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:950px){.hero-grid,.split{grid-template-columns:1fr}.grid.four{grid-template-columns:repeat(2,1fr)}.flow{grid-template-columns:repeat(2,1fr)}}@media(max-width:650px){.wrap{width:min(calc(100% - 30px),var(--max))}.head .wrap{align-items:flex-start;flex-direction:column;gap:2px;padding:8px 0}nav{gap:9px 14px;font-size:11px}.hero{padding:55px 0 50px}.grid,.grid.four,.flow{grid-template-columns:1fr}.milestone{grid-template-columns:62px 1fr;gap:10px}.milestone .state{grid-column:2}.card,.side{padding:20px}section{padding:55px 0}.lead{font-size:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-  <header><div class="wrap nav"><a href="#top" class="logo" aria-label="Nooki 回到首頁">noo<span>k</span><em>i</em><span aria-hidden="true">.</span></a><nav aria-label="網站導覽"><a href="#why">為什麼做</a><a href="#experience">使用體驗</a><a href="#features">功能方向</a><a href="#roadmap">發展規劃</a><a href="#collaborate" class="nav-cta">一起開發 ↗</a></nav></div></header>
-  <main id="top">
-    <div class="wrap hero"><div class="hero-grid"><div><div class="eyebrow">A place for the people you care about</div><h1>讓日常，<br/>有<span>彼此的存在。</span></h1><p class="lead">Nooki 是一個為熟人群組設計的共同生活空間。即使不在同一個地方、沒有同時在線，也能透過真實生活片段和溫柔的表達，感受到朋友正在同一個世界裡生活。</p><div class="buttons"><a class="button" href="#experience">認識 Nooki <span aria-hidden="true">↗</span></a><a class="button secondary" href="#collaborate">共同開發資訊</a></div><p class="small-note">產品規劃與規格探索階段 · 本頁為共同開發介紹，不代表 App 已推出</p></div><div class="scene" role="img" aria-label="四個群組朋友從不同地方分享天空和生活片段的概念示意，不是真實使用者照片"><div class="scene-top"><span>我們的小日常 · 概念示意</span><span>今天的生活 ☀</span></div><div class="photo-grid"><div class="photo one"><span>小安 · 下班的天空</span></div><div class="photo two"><span>阿哲 · 路上的陽光</span></div><div class="photo three"><span>小穗 · 傍晚的雲</span></div><div class="photo four"><span>米米 · 回家的路</span></div></div><div class="scene-footer"><span class="dot"></span>不需要回覆，也能知道我們都在這裡。</div></div></div></div>
-    <section id="why"><div class="wrap"><div class="section-head"><div class="eyebrow">01 / Why Nooki</div><h2>聊得很近，生活卻離得很遠。</h2><p>語音與文字聊天讓我們在相聚時充滿歸屬感。可是離開聊天室、回到各自的工作與日常之後，朋友的存在感也可能一起退到背景。Nooki 想連接的，正是這段空白。</p></div><div class="grid"><article class="card"><div class="num">01</div><h3>看見真實的人</h3><p>一張普通的早餐、街道或天空，比一段聊天紀錄更容易讓我們意識到：朋友也正過著自己的生活。</p></article><article class="card"><div class="num">02</div><h3>不用同時在線</h3><p>不需要約好時間、不必即時回應。各自忙碌的日子裡，也可以自然地感受彼此。</p></article><article class="card"><div class="num">03</div><h3>累積共同的家感</h3><p>分享的不是吸引陌生人的內容，而是讓熟人群組逐漸擁有自己的共同經歷與生活痕跡。</p></article></div></div></section>
-    <section id="experience"><div class="wrap"><div class="story"><div><div class="eyebrow">02 / A shared moment</div><h3>我們看到的是不同的天空，<br/>卻像活在同一片天空下。</h3><p>即使照片畫面很相似，只要知道這是不同朋友在各自生活中看見的風景，就可能有一種特別的靠近感。這個經驗，是 Nooki 最重要的產品靈感之一。</p><p>產品將優先探索：當朋友的真實生活能低負擔地出現在自己的日常裡，群組關係會有什麼不同？</p></div><div class="quote">「我們都活在同一片天空底下。」<small>源自產品發起者對好友照片分享的真實體驗；不是已經完成的使用者研究結論。</small></div></div></div></section>
-    <section id="features"><div class="wrap"><div class="section-head"><div class="eyebrow">03 / Experiences</div><h2>不是再造一個聊天室。<br/>是把生活帶進關係裡。</h2><p>每個功能都應回答同一個問題：它如何讓熟悉的人更能感受到彼此？</p></div><div class="features"><article class="feature"><div class="ico">📷</div><div><h3>生活照片</h3><p>自願分享日常所見，讓群組成員接觸彼此的真實生活。照片分享後，各人可管理自己的接收資訊。</p><span class="pill active">核心 MVP · Specify 探索</span></div></article><article class="feature"><div class="ico">◩</div><div><h3>桌面 Widget</h3><p>在不主動開 App 時，仍能透過自願啟用的桌面照片入口自然想起朋友。</p><span class="pill active">核心 MVP · B 段必要能力</span></div></article><article class="feature"><div class="ico">✎</div><div><h3>畫畫訊息</h3><p>把想說卻不一定要用文字表達的心意，畫成一份小小的視覺訊息送給朋友。</p><span class="pill">Feature 001 · Spec / Plan 已核可</span></div></article><article class="feature"><div class="ico">☼</div><div><h3>共享心情日曆</h3><p>透過日期理解朋友最近的感受；允許沉默、空白，以及不想分享的日子。</p><span class="pill">Feature 002 · 需求探索</span></div></article><article class="feature"><div class="ico">✦</div><div><h3>共同回憶與生活互動</h3><p>讓群組在時間中慢慢留下共同經歷，而不只是把內容堆成訊息列表。</p><span class="pill later">未來方向</span></div></article><article class="feature"><div class="ico">⌂</div><div><h3>多小窩、多房間與布置</h3><p>不同小窩與房間承載不同的生活情境和痕跡；屬於後期完整虛擬家體驗。</p><span class="pill later">後期規劃 · 非首版前置</span></div></article></div></div></section>
-    <section id="roadmap"><div class="wrap"><div class="section-head"><div class="eyebrow">04 / Roadmap</div><h2>先建立「彼此存在」，<br/>再慢慢成為「我們的家」。</h2><p>路線表達研究與產品重點，不等於全部功能已核可工程實作。核心 MVP 的 A／B 兩段邊界已獲核可。</p></div><div class="timeline"><article class="phase"><div class="stage">核心 MVP · A 段</div><div><h3>群組生活照片的 App 基礎體驗</h3><p>建立可信群組分享、接收、查看與個別管理能力。此段可以獨立驗收，但不足以宣布整體核心 MVP 完成。</p></div></article><article class="phase"><div class="stage">核心 MVP · B 段</div><div><h3>安全且自願啟用的桌面 Widget</h3><p>將朋友的生活帶到日常桌面。A、B 兩段都完成後，才具備核心 MVP 的完整功能驗收條件；效果仍需實際使用者驗證。</p></div></article><article class="phase soon"><div class="stage">後續深化</div><div><h3>畫作、心情與共同理解</h3><p>讓群組不只看見彼此生活，也能留下想傳達的心意與感受；實際工程先後仍需依各 Feature 的授權決定。</p></div></article><article class="phase later"><div class="stage">長期願景</div><div><h3>共同回憶、互動與虛擬家空間</h3><p>再研究共同生活痕跡、群組活動、多房間、多小窩與布置，不把後期功能當成首版依賴。</p></div></article></div></div></section>
-    <section id="collaborate"><div class="wrap"><div class="section-head"><div class="eyebrow">05 / Working together</div><h2>一起把這個想法，<br/>變成真正能生活在其中的產品。</h2><p>這個頁面是共同理解產品方向的入口。正式規格、開發任務與程式碼應由團隊在 GitHub 維護；產品方向與工程決策需要清楚區分。</p></div><div class="cols"><div class="panel"><h3>我們目前在哪裡？</h3><div class="status-list"><div class="status-row"><span>核心產品願景</span><span class="state ok">方向已確認</span></div><div class="status-row"><span>照片＋Widget MVP 分段</span><span class="state ok">產品路線已核可</span></div><div class="status-row"><span>畫畫訊息 · Feature 001</span><span class="state info">Spec / Plan 已核可</span></div><div class="status-row"><span>共享心情日曆 · Feature 002</span><span class="state">探索中</span></div><div class="status-row"><span>照片＋Widget 功能規格</span><span class="state">Specify 探索中</span></div><div class="status-row"><span>實際產品發布／使用者效果</span><span class="state">尚未驗證</span></div></div></div><div class="panel"><h3>我們如何共同開發？</h3><ul><li>先理解要改善的群組關係體驗，再討論功能和技術。</li><li>正式功能依 <strong>GitHub Spec Kit Lean + Living Spec</strong> 維護：Specify → Plan → Tasks → Implement。</li><li>已核可規格與探索草案明確標示，不將個人推論直接當成團隊共識。</li><li>用 <a class="footlink" href="https://github.com/s10459020/Nooki/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a> 討論需求與決策，用 <a class="footlink" href="https://github.com/s10459020/Nooki/pulls" target="_blank" rel="noopener noreferrer">Pull Requests</a> 審查可追溯的文件和程式碼變更。</li><li>不要為了增加日活或發文次數，加入強制打卡、排名或社交壓力。</li></ul></div></div></div></section>
-    <section><div class="wrap"><div class="share"><div><h2>一起打造 Nooki。</h2><p>希望它不只是手機裡的一個 App，而是熟悉的人在各自生活時，也能自然想到彼此的地方。</p></div><a class="button" href="https://github.com/s10459020/Nooki" rel="noopener noreferrer" target="_blank">Nooki GitHub ↗</a></div><p class="small-note">專案 Repository 已建立：<a class="footlink" href="https://github.com/s10459020/Nooki/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">閱讀共同開發指南</a>、<a class="footlink" href="https://github.com/s10459020/Nooki/blob/main/docs/PRODUCT_OVERVIEW.md" target="_blank" rel="noopener noreferrer">產品與決策摘要</a>。</p></div></section>
-  </main>
-  <div class="wrap"><footer><div>© 2026 Nooki · Product introduction / collaboration overview</div><div>內容基準：2026-12-10 · <a class="footlink" href="#top">回到頁首 ↑</a></div></footer></div>
+<header class="head"><div class="wrap">
+<a class="wordmark" href="#top">nooki<span>.</span> <span class="tiny">/ dev</span></a>
+<nav aria-label="主要導覽">
+<a href="#model">產品模型</a><a href="#journey">核心流程</a><a href="#screens">介面設計</a><a href="#rights">資料權利</a><a href="#roadmap">研發規劃</a><a href="#collab">參與開發</a>
+</nav></div></header>
+<main id="top">
+<section class="hero"><div class="wrap hero-grid">
+<div>
+<p class="eyebrow">Nooki / Product Design &amp; Engineering Collaboration</p>
+<h1>一起設計一個<br><span class="highlight">讓生活裡有彼此</span><br>的群組產品。</h1>
+<p class="lead">這裡是共同開發者的設計入口，不是 App 下載或宣傳頁。從產品想解決的關係問題開始，接著看核心使用旅程、App 與 Widget 的畫面、內容權利、功能邊界及研發路線。</p>
+<div class="actions"><a class="btn primary" href="docs/PRODUCT_DESIGN.md">閱讀完整產品設計</a><a class="btn" href="docs/ENGINEERING_ROADMAP.md">查看工程研發規劃</a></div>
+<div class="stage-note"><strong>狀態說明：</strong>照片＋Widget 的 A/B MVP 產品路線已核可，完整照片 Specify 與權利政策仍在收斂；目前尚無 Android App 正式實作或發行。頁面中的畫面及架構圖為可討論的設計候選。</div>
+</div>
+<aside class="side" aria-label="專案現況">
+<p class="eyebrow">Project snapshot · 2026-12-10</p><h3>目前最重要的三件事</h3>
+<div class="fact"><span>核心產品體驗</span><b>A：群組照片 App<br>B：Android Widget</b></div>
+<div class="fact"><span>產品權利未決</span><b>DEC-1 / DEC-2 / DEC-3</b></div>
+<div class="fact"><span>已核可其他 Feature</span><b>畫畫訊息 F001 Spec／Plan</b></div>
+<div class="fact"><span>尚未實作</span><b>Android App／服務端</b></div>
+<div class="fact"><span>開發方法</span><b>Spec Kit Lean + Living Spec</b></div>
+<p class="tiny">「設計候選」不是已核可的產品承諾；公開網站不取代 Nooki Library 中的正式規格原件。</p>
+</aside>
+</div></section>
+<section id="model"><div class="wrap">
+<p class="eyebrow">01 / Product Model</p><h2>產品由四個層次組成，而不是單純堆功能。</h2>
+<p class="section-intro">Nooki 的中心是熟人群組。照片、畫作與心情是不同的生活表達；App、Widget 是接收入口；房間與小窩是未來共同生活的呈現方式。這些概念有相互關係，但目前不應硬合併成同一個物件。</p>
+<div class="grid four">
+<article class="card"><span class="code-id">REL-01 · Relationship</span><h3>人與群組</h3><p>界定成員、分享對象及存取脈絡。照片發往明確群組，但群組不等於房間或小窩。</p><span class="tag">產品核心</span></article>
+<article class="card"><span class="code-id">EXP-01/02/03 · Content</span><h3>生活的表達</h3><p>照片帶來真實生活線索；畫作表達心意；日曆呈現有權閱讀的他人心情。</p><span class="tag candidate">不同 Feature 權利</span></article>
+<article class="card"><span class="code-id">SUR-01/02 · Surface</span><h3>App 與 Widget</h3><p>App 用於加入、分享、查看與管理；Widget 在不用主動開 App 時提供低注意力接收。</p><span class="tag">A+B 核心 MVP</span></article>
+<article class="card"><span class="code-id">PLACE-01/02 · Home</span><h3>共同小窩</h3><p>多房間、多小窩、布置與共同生活痕跡都是方向，但不成為照片首版前置工程。</p><span class="tag pending">後續模型待定</span></article>
+</div>
+</div></section>
+<section id="journey"><div class="wrap">
+<p class="eyebrow">02 / Core User Journey</p><h2>從一張普通天空，到朋友的日常桌面。</h2>
+<p class="section-intro">這是供設計與工程對齊的完整情境：不要求所有人同時在線、不要求回覆、不把沒有新照片視為社交失敗。</p>
+<div class="flow">
+<div class="step"><b>STEP 01 · RELATIONSHIP</b><strong>加入熟人群組</strong><p>辨識要加入的群組與分享範圍，主動接受邀請；新人歷史權仍待裁決。</p></div>
+<div class="step"><b>STEP 02 · PHOTO / APP</b><strong>自願分享生活片段</strong><p>拍攝或選取照片、預覽、確認群組，發布結果能區分成功與未知。</p></div>
+<div class="step"><b>STEP 03 · VIEW / WIDGET</b><strong>不同時間自然看見</strong><p>朋友在 App 或自願啟用的 Widget 看見有權內容及分享脈絡。</p></div>
+<div class="step"><b>STEP 04 · CONTINUITY</b><strong>自在地保留關係</strong><p>可不發文、不回覆；個人整理、撤回事件與離群遵守清楚權利政策。</p></div>
+</div>
+<p class="tiny" style="margin-top:17px">成功假說：接收者可能因此感到朋友也是正在生活的真人。此效果尚未經 Nooki 真實群組研究證實。</p>
+</div></section>
+<section id="screens"><div class="wrap">
+<p class="eyebrow">03 / Interface &amp; Interaction</p><h2>介面設計：不是聊天室，而是群組生活的接收入口。</h2>
+<p class="section-intro">下面兩張是概念示意，不是 App 實機截圖。實作前仍需確定分享對象、歷史權、Widget 私密顯示等產品規則。</p>
+<div class="split">
+<article class="demo"><div class="demo-top"><strong>UI-02 / UI-03 · 群組與生活牆</strong><span class="pill">App 概念</span></div>
+<div class="ui-row"><div class="avatar">G</div><div><strong>朋友們的日常</strong><small>明確的群組脈絡 · 只顯示有權內容</small></div></div>
+<div class="ui-row"><div class="avatar">A</div><div style="flex:1"><strong>某位朋友分享了天空</strong><small>昨天分享 · 非即時活動訊號</small><div class="ui-photo" role="img" aria-label="天空與地景的抽象色塊示意"></div><span class="ui-action">查看照片</span> <span class="ui-action">只從我的畫面隱藏</span></div></div>
+<p class="tiny">設計重點：發布前確認目標群組；個人隱藏不會幫其他成員刪除。撤回按鈕是否可見由尚待裁決的權限決定。</p></article>
+<article class="demo"><div class="demo-top"><strong>UI-06 / SUR-02 · Android 桌面 Widget</strong><span class="pill">Widget 概念</span></div>
+<div class="widget"><strong>朋友們的日常</strong><div class="widget-photo" role="img" aria-label="有太陽的天空抽象色塊示意"></div><small>A 分享了天空 · 昨天</small></div>
+<p class="demo-foot">使用者明示啟用、選擇授權來源</p>
+<p class="tiny">B 段必須在真實 Android 桌面測試權限變更、背景更新、無網和系統延遲。未授權內容不能因 Widget 另有快取而繞過合法取用。</p></article>
+</div>
+<div class="grid" style="margin-top:18px">
+<article class="card"><span class="code-id">UI-04 · Publish</span><h3>照片預覽與發布</h3><p>確認照片、分享群組、可見範圍；處理成功／失敗／結果未知；不可誤發多次。</p></article>
+<article class="card"><span class="code-id">UI-05 · Photo Detail</span><h3>個人整理與撤回</h3><p>清楚區分「只對自己隱藏」與「向相關接收者傳遞撤回事件」；撤回資格尚待決策。</p></article>
+<article class="card"><span class="code-id">UI-07/08 · Lifecycle</span><h3>群組與帳號管理</h3><p>加入／退出、身分與資料權利、解散／刪帳後的資訊處理不能以既有畫作規則直接套用。</p></article>
+</div>
+</div></section>
+<section id="features"><div class="wrap">
+<p class="eyebrow">04 / Features</p><h2>各個 Feature 的定位與規格成熟度。</h2>
+<div class="table-wrap"><table><thead><tr><th>功能</th><th>開發者需理解的行為</th><th>有效狀態</th><th>邊界</th></tr></thead><tbody>
+<tr><td>群組照片＋Widget</td><td>A 群組照片 App 閉環；B 桌面被動接收，A 不足以單獨完成 MVP。</td><td>路線已核可；Specify 候選</td><td>DEC-1～3 資料權利未核可</td></tr>
+<tr><td>F001 畫畫訊息</td><td>雙人／固定群組非同步畫作；本機未發布草稿；App＋Widget；可查看合法歷史。</td><td>Spec v0.8 與 Plan 核可；未實作</td><td>已核可的作者撤回、群組歷史與雙人解除後歷史保持獨立</td></tr>
+<tr><td>F002 心情日曆</td><td>按日期查看有權分享給自己的他人心情，不以每日紀錄作為義務。</td><td>DISCOVERY</td><td>可見對象、日期、歷史與撤回未定</td></tr>
+<tr><td>共同回憶、小窩與房間</td><td>讓群組的生活痕跡累積成有歸屬的地方；支援多房間與多小窩方向。</td><td>研究候選</td><td>不得先固定群組＝小窩或永久儲存所有照片</td></tr>
+</tbody></table></div>
+</div></section>
+<section id="rights"><div class="wrap">
+<p class="eyebrow">05 / Domain &amp; Rights</p><h2>資料權利是目前最需要共同理解的設計核心。</h2>
+<p class="section-intro">已確立：照片在群組脈絡分享，接收者各自管理自己的資料；個人隱藏不影響他人；全群撤回透過事件傳遞給相關接收者，不是同時抹除所有裝置。早期「任一成員能替全群刪除」的推論已被修正，不能再當成有效規則。</p>
+<div class="grid">
+<article class="card"><span class="code-id">PHOTO-OP-01</span><h3>個人隱藏</h3><p>只變更自己的 App／Widget 可見資訊。其他有權接收者照常看到原照片。</p><span class="tag">方向確立</span></article>
+<article class="card"><span class="code-id">PHOTO-OP-02</span><h3>撤回事件</h3><p>合法主體產生針對照片的撤回訊息，由相關收件者各自接收與套用；誰能發起仍未核可。</p><span class="tag pending">權限待決</span></article>
+<article class="card"><span class="code-id">DISPLAY / ACCESS</span><h3>Widget 與授權</h3><p>已有權展示不代表永久可再讀取；App、Widget、媒體與群組狀態不得繞權。</p><span class="tag candidate">安全設計候選</span></article>
+</div>
+<h3 style="margin-top:35px">集中裁決，而非把未決問題散落各模組</h3>
+<div class="table-wrap"><table><thead><tr><th>決策包</th><th>產品必須決定的事</th><th>目前可討論的候選</th></tr></thead><tbody>
+<tr><td>DEC-1 群組與新人</td><td>分享給哪些群組？邀請如何接受？新人能看到多久以前的照片？</td><td>先單次選一群；新人的舊照權明示告知，不能默認等於畫作規則</td></tr>
+<tr><td>DEC-2 退出／回憶／撤回</td><td>作者、管理員或其他成員誰可撤回？退群、解散、刪帳與已接收副本如何處理？</td><td>清楚區分個人隱藏、撤回事件和共同回憶，不能承諾遠端抹除外存</td></tr>
+<tr><td>DEC-3 Widget 與隱私</td><td>桌面來源預設、離線舊照、旁觀風險、EXIF／分享時間如何處理？</td><td>使用者明示啟用與選群、權限未知時保守呈現、分享前預覽</td></tr>
+</tbody></table></div>
+<p class="tiny" style="margin-top:14px">規格與事件處理的完整 Given/When/Then、亂序／離線／換帳反例請看 <a class="highlight" href="docs/PRODUCT_DESIGN.md">產品設計藍圖</a>；本頁不把研究方案宣告成已核可權利。</p>
+</div></section>
+<section id="roadmap"><div class="wrap">
+<p class="eyebrow">06 / Development Roadmap</p><h2>研發計畫：先收束權利，再有根據地進入工程。</h2>
+<p class="section-intro">下列為可交付的階段候選，不是承諾日期。工具與後端候選會在正式照片 Plan 中比較，而不是因已存在的 F001 Plan 就直接決定照片技術。</p>
+<div class="roadmap">
+<div class="milestone"><span class="phase">P0</span><div><strong>照片正式 Specify</strong><p>收束 DEC-1～3；確立使用流程、權利、A/B 可驗收 Given/When/Then。</p></div><span class="state">目前研究焦點</span></div>
+<div class="milestone"><span class="phase">P1</span><div><strong>架構與工程 Plan</strong><p>Android App／Glance Widget／受控服務的責任、授權、事件一致性、成本與實測方案。</p></div><span class="state">待 Spec 核可</span></div>
+<div class="milestone"><span class="phase">P2</span><div><strong>Tasks 與工程分工</strong><p>依實際交付物拆成可驗證工作，釐清獨立和跨 Feature 相依。</p></div><span class="state">待核可</span></div>
+<div class="milestone"><span class="phase">P3A</span><div><strong>群組照片 App 閉環</strong><p>身分／加入、分享、查看、個人整理與權限生命週期，驗收 A-G01～06。</p></div><span class="state">未實作</span></div>
+<div class="milestone"><span class="phase">P3B</span><div><strong>安全且自願的桌面 Widget</strong><p>從有權照片來源接收、被動展示、失權／無網狀態與真實裝置限制，驗收 B-G01～07。</p></div><span class="state">未實作</span></div>
+<div class="milestone"><span class="phase">P4/P5</span><div><strong>整合驗收與真實群組試用</strong><p>先確認 A+B 功能可靠，再另外驗證是否真的改善日常連結感。</p></div><span class="state">未執行</span></div>
+</div>
+</div></section>
+<section id="collab"><div class="wrap">
+<p class="eyebrow">07 / Collaboration</p><h2>怎麼加入開發？先能理解決策，再提出可驗證的改動。</h2>
+<p class="section-intro">新的共同開發者可以先協助畫面流程、產品反例、規格一致性、Android 技術比較和測試設計；待權利規格核可後再認領具體實作。每項提案請指出它屬於已核可需求，還是需要討論的設計候選。</p>
+<div class="grid">
+<article class="card"><span class="code-id">1 · UNDERSTAND</span><h3>讀設計與邊界</h3><p>先理解群組關係、生活照片、App／Widget 的意義，以及 F001/002 與照片權利的差異。</p><a class="highlight" href="docs/PRODUCT_DESIGN.md">產品設計藍圖</a></article>
+<article class="card"><span class="code-id">2 · PROPOSE</span><h3>提出情境與驗證</h3><p>在 Issue 記錄提案動機、受影響的情境、已知規格與反例，不先假設未決政策。</p><a class="highlight" href="https://github.com/s10459020/Nooki/issues">GitHub Issues</a></article>
+<article class="card"><span class="code-id">3 · BUILD</span><h3>以 PR 交付</h3><p>從 develop 建 feature/&lt;topic&gt;，PR 回 develop，審核後發版到 main；網站以 gh-pages 部署。</p><a class="highlight" href="docs/ENGINEERING_ROADMAP.md">工程與分支規劃</a></article>
+</div>
+<h3 style="margin-top:35px">更完整的協作資料</h3>
+<div class="source">
+<a class="doc" href="docs/PRODUCT_DESIGN.md"><b>產品設計藍圖</b><small>角色模型、畫面、互動、權利及驗收情境</small></a>
+<a class="doc" href="docs/ENGINEERING_ROADMAP.md"><b>工程研發規劃</b><small>模組責任、架構、交付階段、風險與驗證</small></a>
+<a class="doc" href="docs/PRODUCT_OVERVIEW.md"><b>產品決策摘要</b><small>已核可與待裁決的功能方向</small></a>
+<a class="doc" href="CONTRIBUTING.md"><b>共同開發指南</b><small>提案、PR、隱私與規格變更要求</small></a>
+</div>
+<p class="tiny" style="margin-top:21px">此為公開 Repo，請不要提交真實朋友照片、群組私密內容、帳號、金鑰或未授權材料。Nooki Library 中的完整 Constitution／Feature 規格仍保留原本權威，公開網站不是原件移交。</p>
+</div></section>
+</main>
+<footer><div class="wrap"><span>Nooki · Co-development design hub · 2026-12-10</span><span><a href="https://github.com/s10459020/Nooki">Repository</a> · <a href="docs/BRANCHING.md">Git workflow</a> · <a href="#top">回頁首</a></span></div></footer>
 </body>
 </html>

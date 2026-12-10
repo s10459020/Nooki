@@ -4,8 +4,8 @@
 
 ## 加入專案的閱讀順序
 
-1. 先讀 [產品介紹網站](https://s10459020.github.io/Nooki/)（需 Pages 上線），或在 Repo 中開啟 `index.html`。
-2. 閱讀 [產品與決策摘要](docs/PRODUCT_OVERVIEW.md)，理解哪些方向已核可。
+1. 先讀 [共同開發者設計入口](https://s10459020.github.io/Nooki/)，理解產品模型、核心旅程和目前進度。
+2. 閱讀 [完整產品設計藍圖](docs/PRODUCT_DESIGN.md) 與 [工程研發規劃](docs/ENGINEERING_ROADMAP.md)，再以 [產品與決策摘要](docs/PRODUCT_OVERVIEW.md) 核對已核可及候選內容。
 3. 在 [Issues](https://github.com/s10459020/Nooki/issues) 提出問題、產品想法、設計草稿或有據的修正意見。
 4. 需要修改文件或程式時，從獨立分支建立 Pull Request，列出修改原因、影響範圍與驗證結果。
 
@@ -32,4 +32,4 @@
 
 ## 分支管理
 
-日常由 `develop` 建立 `feature/<主題>`；feature PR 指向 `develop`，審核完成後 `develop` PR 指向 `main`，只有 `main` 提供 GitHub Pages 正式內容。詳見 [docs/BRANCHING.md](docs/BRANCHING.md)。
+日常由 `develop` 建立 `feature/<主題>`；feature PR 指向 `develop`，審核完成後 `develop` PR 指向 `main`，正式發版合併至 `main`，再同步 `gh-pages` 作為 GitHub Pages 實際發布分支。詳見 [docs/BRANCHING.md](docs/BRANCHING.md)。
