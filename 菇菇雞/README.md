@@ -3,7 +3,7 @@
 **維護者：菇菇雞** · [起始產品版本](BASELINE.md) · [最新精簡願景 V8](願景候選-V8-精簡收斂.md)
 
 [**GitHub Pages｜開啟菇菇雞產品方向網頁**](vision.html)
-[**雙方構想整合候選｜GitHub Pages**](integration.html) · [完整整合草案](整合候選-菇菇雞與果子.md)
+[**菇菇雞 × 果子｜12 項協調問題表（GitHub Pages）**](integration.html) · [完整整合草案](整合候選-菇菇雞與果子.md)
 
 
 ## 現行有效方向
