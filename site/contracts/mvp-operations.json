@@ -1,0 +1,173 @@
+{
+  "version": "MVP-C01-draft.1",
+  "operations": {
+    "ListGroups": {
+      "nsd": "IF-GROUP-LIST",
+      "kind": "read",
+      "scope": "account",
+      "policy": "core",
+      "requestDef": "Request_ListGroups",
+      "responseDef": "Response_ListGroups"
+    },
+    "CreateGroup": {
+      "nsd": "IF-GROUP-CREATE",
+      "kind": "write",
+      "scope": "account",
+      "policy": "core",
+      "requestDef": "Request_CreateGroup",
+      "responseDef": "Response_CreateGroup"
+    },
+    "CreateInvite": {
+      "nsd": "IF-INV",
+      "kind": "write",
+      "scope": "group",
+      "policy": "personal-invite",
+      "requestDef": "Request_CreateInvite",
+      "responseDef": "Response_CreateInvite"
+    },
+    "PreviewInvite": {
+      "nsd": "IF-INV",
+      "kind": "read",
+      "scope": "account",
+      "policy": "personal-invite",
+      "requestDef": "Request_PreviewInvite",
+      "responseDef": "Response_PreviewInvite"
+    },
+    "AcceptInvite": {
+      "nsd": "IF-INV",
+      "kind": "write",
+      "scope": "account",
+      "policy": "personal-invite",
+      "requestDef": "Request_AcceptInvite",
+      "responseDef": "Response_AcceptInvite"
+    },
+    "LeaveGroup": {
+      "nsd": "IF-LEAVE",
+      "kind": "write",
+      "scope": "group",
+      "policy": "core",
+      "requestDef": "Request_LeaveGroup",
+      "responseDef": "Response_LeaveGroup"
+    },
+    "ProposeTransfer": {
+      "nsd": "IF-GOV",
+      "kind": "write",
+      "scope": "group",
+      "policy": "personal-governance",
+      "requestDef": "Request_ProposeTransfer",
+      "responseDef": "Response_ProposeTransfer"
+    },
+    "AcceptTransfer": {
+      "nsd": "IF-GOV",
+      "kind": "write",
+      "scope": "group",
+      "policy": "personal-governance",
+      "requestDef": "Request_AcceptTransfer",
+      "responseDef": "Response_AcceptTransfer"
+    },
+    "CancelTransfer": {
+      "nsd": "IF-GOV",
+      "kind": "write",
+      "scope": "group",
+      "policy": "candidate-governance",
+      "requestDef": "Request_CancelTransfer",
+      "responseDef": "Response_CancelTransfer"
+    },
+    "DissolveGroup": {
+      "nsd": "IF-GOV",
+      "kind": "write",
+      "scope": "group",
+      "policy": "personal-governance",
+      "requestDef": "Request_DissolveGroup",
+      "responseDef": "Response_DissolveGroup"
+    },
+    "RevokeInvite": {
+      "nsd": "IF-INV",
+      "kind": "write",
+      "scope": "group",
+      "policy": "candidate-invite",
+      "requestDef": "Request_RevokeInvite",
+      "responseDef": "Response_RevokeInvite"
+    },
+    "PrepareMedia": {
+      "nsd": "IF-PHOTO",
+      "kind": "write",
+      "scope": "group",
+      "policy": "core",
+      "requestDef": "Request_PrepareMedia",
+      "responseDef": "Response_PrepareMedia"
+    },
+    "PublishPost": {
+      "nsd": "IF-PHOTO",
+      "kind": "write",
+      "scope": "group",
+      "policy": "core",
+      "requestDef": "Request_PublishPost",
+      "responseDef": "Response_PublishPost"
+    },
+    "ListGroupPosts": {
+      "nsd": "IF-HISTORY",
+      "kind": "read",
+      "scope": "group",
+      "policy": "core",
+      "requestDef": "Request_ListGroupPosts",
+      "responseDef": "Response_ListGroupPosts"
+    },
+    "GetPost": {
+      "nsd": "IF-HISTORY",
+      "kind": "read",
+      "scope": "group",
+      "policy": "core",
+      "requestDef": "Request_GetPost",
+      "responseDef": "Response_GetPost"
+    },
+    "GetMedia": {
+      "nsd": "IF-GET-MEDIA",
+      "kind": "read",
+      "scope": "group",
+      "policy": "core",
+      "requestDef": "Request_GetMedia",
+      "responseDef": "Response_GetMedia"
+    },
+    "HideForSelf": {
+      "nsd": "IF-HIDE",
+      "kind": "write",
+      "scope": "group",
+      "policy": "core",
+      "requestDef": "Request_HideForSelf",
+      "responseDef": "Response_HideForSelf"
+    },
+    "WithdrawPost": {
+      "nsd": "IF-WITHDRAW",
+      "kind": "write",
+      "scope": "group",
+      "policy": "core",
+      "requestDef": "Request_WithdrawPost",
+      "responseDef": "Response_WithdrawPost"
+    },
+    "GetActiveGroupFeed": {
+      "nsd": "IF-FEED",
+      "kind": "read",
+      "scope": "group",
+      "policy": "core",
+      "requestDef": "Request_GetActiveGroupFeed",
+      "responseDef": "Response_GetActiveGroupFeed"
+    },
+    "SyncGroupState": {
+      "nsd": "IF-SYNC",
+      "kind": "read",
+      "scope": "group",
+      "policy": "core",
+      "requestDef": "Request_SyncGroupState",
+      "responseDef": "Response_SyncGroupState"
+    },
+    "ResolveOperation": {
+      "nsd": "IF-RESOLVE",
+      "kind": "read",
+      "scope": "account",
+      "policy": "core",
+      "requestDef": "Request_ResolveOperation",
+      "responseDef": "Response_ResolveOperation"
+    }
+  }
+}
