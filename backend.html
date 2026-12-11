@@ -1,1 +1,2471 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#3e6569"><meta name="description" content="Nooki 後端設計，以具體情境、視覺示意及少量共同討論呈現。"><title>Nooki｜後端設計</title><link rel="stylesheet" href="design.css"></head><body><header class="top"><div class="wrap main-nav"><a class="brand" href="index.html">Nooki.</a><nav class="design-tabs" aria-label="網站導覽"><a href="index.html">產品</a><a href="functions.html">功能</a><a href="frontend.html">前端</a><a href="backend.html" aria-current="page">後端</a></nav></div></header><main><section class="workspace-head"><div class="wrap"><span class="revision-mark">設計呈現 R4 · 2026-12-11 · 霧青版</span><h1>後端設計</h1><p>先建立系統邊界，再理解資訊的歸屬、服務責任與資料如何安全流動。技術架構、資料模型與交換語意是設計內容，不是工程進度。</p><div class="workspace-index" aria-label="頁內索引"><a href="#architecture">系統全貌</a><a href="#model">領域與資料</a><a href="#services">服務與模組</a><a href="#contracts">資訊交換</a><a href="#publish">本機與同步</a><a href="#rights">安全與信任</a><a href="#maintenance">基礎設施</a></div></div></section><section id="architecture" class="section alt"><div class="wrap"><div class="intro"><h2>系統全貌</h2><p>候選：Nooki 裝置與 Widget 透過受控服務取得合法資料；身分服務、資料庫與私有媒體儲存提供基礎能力。</p></div><div class="architecture"><div class="arch-row"><div class="node ">Android App<small>本機草稿／合法快取</small></div><div class="node ">Widget<small>受控投影</small></div><div class="node ">Auth<small>可信身分</small></div></div><div class="arrow">↕</div><div class="node core">受控 API<small>驗權、契約、交易協調</small></div><div class="arrow">↕</div><div class="arch-row"><div class="node ">群組／治理<small>資格權威</small></div><div class="node ">內容／媒體<small>貼文與日記獨立責任</small></div><div class="node ">投影／同步<small>回執、重查與失效</small></div></div><div class="arrow">↕</div><div class="arch-row"><div class="node sand">PostgreSQL<small>受限資料存取</small></div><div class="node sand">私有 Storage<small>驗證媒體</small></div><div class="node sand">維護命令<small>對帳／復原</small></div></div></div><aside class="discussion"><div><strong>邊界與取捨</strong><p>以一套模組化單體後端支撐首版照片閉環，後續逐步增加功能。App 與 Widget 是呈現端；身分驗證路徑與服務存取細節待深化，不預建微服務或插件平台。</p></div></aside></div></section><section id="model" class="section"><div class="wrap"><div class="intro"><h2>領域與資料模型</h2><p>先釐清資訊由誰擁有、如何關聯、哪些是權威資料、哪些是檢視結果，才有服務分工的依據。</p></div><span id="design-now" class="anchor-alias"></span><span id="arr" class="anchor-alias"></span><div class="architecture"><div class="node ">帳號<small>全域身分候選</small></div><div class="arrow">↕ 透過成員資格 ↕</div><div class="node core">小窩<small>群組分享範圍</small></div><div class="arrow">↓ 內容歸屬</div><div class="arch-row"><div class="node ">貼文<small>獨立發布</small></div><div class="node ">每日心情<small>日期紀錄候選</small></div><div class="node ">主題／活動<small>發起及參與關聯</small></div></div><div class="arrow">↓ 引用／回覆／註記</div><div class="arch-row"><div class="node ">媒體<small>原件與附加資料</small></div><div class="node ">留言<small>引用回覆對象</small></div><div class="node ">合法檢視<small>非第二份內容權威</small></div></div></div><div class="table-wrap"><table class="matrix"><thead><tr><th scope="col">資訊實體</th><th scope="col">主要關係</th><th scope="col">設計影響</th></tr></thead><tbody><tr><td>帳號／小窩／成員資格</td><td>帳號經成員資格連到小窩；同一帳號可有多群資格</td><td>全域身分與固定配置為菇菇雞方向；重入需區分新舊資格。</td></tr><tr><td>貼文／媒體</td><td>貼文歸屬小窩及作者；主要媒體與敘述</td><td>單一媒體及純文字卡候選；原件與附加註記分離。</td></tr><tr><td>心情紀錄</td><td>作者、日期及分享範圍</td><td>是否全域共用、日界線與更新衝突待確認。</td></tr><tr><td>回覆／註記</td><td>各自作者，引用目標內容</td><td>共同方向目前只有貼文回覆；心情回覆需確認，不混權。</td></tr><tr><td>主題／活動／參與</td><td>發起者及作品引用</td><td>作品能否另分享、分類與生命週期待議。</td></tr><tr><td>投影／個人狀態／回執</td><td>合法讀取、個人隱藏及操作結果</td><td>個人版、Widget 不成為另一內容權威。</td></tr></tbody></table></div><aside class="discussion"><div><strong>生命週期</strong><p>內容建立、更新、撤回、刪除及失權是不同狀態；原媒體不能被附加註記覆寫，個人隱藏不等於作者撤回。</p></div></aside></div></section><section id="services" class="section alt"><div class="wrap"><div class="intro"><h2>服務與模組設計</h2><p>服務分工應來自領域責任，而不是為每個 App 畫面建立一套後端。</p></div><div class="table-wrap"><table class="matrix"><thead><tr><th scope="col">模組責任</th><th scope="col">處理的資訊</th><th scope="col">主要界線</th></tr></thead><tbody><tr><td>身分／群組</td><td>帳號、成員資格、邀請及治理</td><td>判定目前合法群組範圍。</td></tr><tr><td>生活內容</td><td>貼文及每日心情各自的行為</td><td>不把每日紀錄強行變成貼文。</td></tr><tr><td>媒體／互動</td><td>媒體驗證、附加註記、回覆</td><td>按實際對象和權限共用，保留原件。</td></tr><tr><td>資訊提供</td><td>生活集、作者檢視、日曆、Widget</td><td>依用途取合法資料；不複製內容權威。</td></tr><tr><td>同步／操作協調</td><td>本機待送、操作結果、過期資訊</td><td>重試同一操作、重新驗權、避免重複提交。</td></tr></tbody></table></div><aside class="discussion"><div><strong>不過度抽象</strong><p>現有需求足以共享身分、群組、媒體及互動等能力；未來功能適合才使用，沒有必要預建通用應用平台。</p></div></aside></div></section><section id="contracts" class="section "><div class="wrap"><div class="intro"><h2>前後端需要交換什麼？</h2><p>以使用者操作理解交換責任，重點是資訊的意義、結果與權限，不是程式函式名稱。</p></div><span id="invite-contract"></span><div class="table-wrap"><table class="matrix"><thead><tr><th scope="col">操作</th><th scope="col">前端提供</th><th scope="col">後端回應及設計責任</th></tr></thead><tbody><tr><td>建立／加入小窩</td><td>使用者身分、邀請</td><td>群組、當前成員資格；預覽邀請不等於加入</td></tr><tr><td>分享內容</td><td>目的小窩、媒體、描述</td><td>驗證媒體及權限，確認唯一發布結果</td></tr><tr><td>觀看及 Widget</td><td>小窩、功能、觀看範圍</td><td>合法內容、原發布時間與排序；不混入其他群資料</td></tr><tr><td>回覆／個人控制</td><td>目標內容、回覆或控制意圖</td><td>確認作用範圍，區分本人隱藏、作者撤回及失權</td></tr><tr><td>同步／重入</td><td>待送操作、已知內容狀態</td><td>重驗資格、回覆結果、清理過期資訊</td></tr></tbody></table></div><aside class="discussion"><div><strong>失權與內容消失如何區分？</strong><p>單一貼文被撤回，不應讓整個小窩消失；退出小窩則需要停止讀取該群內容。前後端須能區分這兩種狀況。</p></div></aside></div></section><section id="publish" class="section alt"><div class="wrap"><div class="intro"><h2>本機資料與同步</h2><p>離線創作為菇菇雞重要品質方向，不等於離線資料可任意存取或立即跨端更新。</p></div><div class="architecture"><div class="arch-row"><div class="node ">本機操作<small>建立草稿／讀取已合法快取</small></div><div class="node ">等待同步<small>待傳送≠已發布</small></div><div class="node ">伺服器確認<small>驗權、提交、回執</small></div></div><div class="arrow">↓</div><div class="node core">失敗可恢復<small>重試同一意圖；衝突需調和；失權停止存取</small></div></div><div class="table-wrap"><table class="matrix"><thead><tr><th scope="col">狀態</th><th scope="col">權威與處置</th><th scope="col">反例</th></tr></thead><tbody><tr><td>本機草稿</td><td>保留內容與目的小窩；未分享</td><td>切換小窩不能誤發</td></tr><tr><td>待傳送／待確認</td><td>持久化意圖，重試同一操作；不盲目建立新操作</td><td>回應遺失不能重複貼文</td></tr><tr><td>同步提交</td><td>重驗資格、原子提交內容及回執</td><td>離群後排隊的操作不得成功</td></tr><tr><td>接收／更新</td><td>讀取合法投影；過期回應丟棄</td><td>切帳或重入不能顯示舊資料</td></tr><tr><td>衝突／復原</td><td>心情每日更新衝突、媒體對帳、撤權證據需規格化</td><td>舊備份不能復活已撤權內容</td></tr></tbody></table></div><aside class="discussion"><div><strong>首版離線程度未裁決</strong><p>已合法快取的瀏覽、繪畫、貼文草稿、心情編輯、回覆等待同步、Widget 本機投影為研究方向。不能承諾未下載資料、無網路登入、即時遠端收回或 Android 即時更新。</p></div></aside></div></section><section id="rights" class="section"><div class="wrap"><div class="intro"><h2>安全與信任</h2><p>所有資訊流必須維持小窩邊界。全域帳號不代表內容或成員資訊可以跨群讀取。</p></div><div id="audience" class="topic"><h3>個人狀態與跨群回覆</h3><p>若採跨小窩共用心情，需分別定義狀態的共享範圍及留言的授權；不能以同一狀態 ID 自動授予跨群權限。</p><div class="three"><article class="card"><h3>A · 各小窩獨立</h3><p>每群各自更新心情，回覆只在該群；隔離清楚，可能重複更新。</p></article><article class="card"><h3>B · 共用狀態、分群回覆</h3><p>同一心情可向選定小窩分享，各群留言隔離；需要管理共享及撤回。</p></article><article class="card"><h3>C · 狀態與回覆共用</h3><p>跨群讀到同一狀態和留言；可能暴露其他群的成員與內容。尚未確認，不預設開放。</p></article></div></div><div class="table-wrap"><table class="matrix"><thead><tr><th scope="col">情境</th><th scope="col">安全責任</th></tr></thead><tbody><tr><td>原媒體／附加註記</td><td>原件保留；隱藏只是觀看狀態；作者與創作者管理權待議。</td></tr><tr><td>觀看與發布</td><td>檢查當前身分與資格；私有媒體不可使用永久公開連結。</td></tr><tr><td>單一內容消失／整群失權</td><td>分辨資源撤回與成員資格失效；清理受影響投影。</td></tr><tr><td>離線殘留</td><td>重新連線驗權；不能承諾即時遠端移除已下載資料。</td></tr></tbody></table></div></div></section><section id="maintenance" class="section alt"><div class="wrap"><div class="intro"><h2>基礎設施與運行</h2><p>選擇技術時重視簡化、可靠性與未來維護，而不是把所有候選功能一次實現。</p></div><div class="table-wrap"><table class="matrix"><thead><tr><th scope="col">責任</th><th scope="col">現有技術方向／候選</th><th scope="col">取捨</th></tr></thead><tbody><tr><td>身分</td><td>Supabase Auth</td><td>集中身分驗證；產品成員資格仍由服務負責。</td></tr><tr><td>結構化資料</td><td>PostgreSQL</td><td>關聯及交易一致性；存取需受控。</td></tr><tr><td>媒體</td><td>私有 Storage</td><td>媒體獨立保存；驗證、孤兒清理與撤回需協調。</td></tr><tr><td>運行</td><td>受控 API、模組化單體</td><td>減少服務間交換與部署負擔，維持模組責任。</td></tr><tr><td>備份／復原</td><td>資料庫與媒體對帳</td><td>須核對刪除及失權證據；不能復活已撤回內容。</td></tr></tbody></table></div><aside class="discussion"><div><strong>待深化的技術取捨</strong><p>本機與雲端運行、容量、效能、恢復策略及日後服務拆分以實際需求決定，不在目前預設不必要的複雜度。</p></div></aside></div></section></main><footer class="footer"><div class="wrap"><p>設計呈現 R4 · 霧青版</p><p class="fine"><a href="https://github.com/s10459020/Nooki/blob/main/共同產品認知.md">共同產品方向</a> · <a href="https://github.com/s10459020/Nooki/pull/29">果子的介面提案</a>。其他個人方向與待議方案依內容標示。</p></div></footer></body></html>
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#243b53"><title>Nooki｜Backend architecture</title><meta name="description" content="Nooki 後端架構與介面契約技術文件"><style>
+:root{color-scheme:light;--ink:#1f3044;--muted:#52677d;--line:#d9e2ec;--blue:#244f83;--paper:#fff;--bg:#f5f8fc}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:86px}body{margin:0;font:15px/1.72 system-ui,-apple-system,"Microsoft JhengHei",sans-serif;color:var(--ink);background:var(--bg)}a{color:var(--blue)}.top{position:sticky;top:0;z-index:5;background:#243b53;color:white;border-bottom:1px solid #425a70}.top-inner{max-width:1450px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 24px}.brand{font-weight:800;font-size:21px;text-decoration:none;color:white}.top nav{display:flex;gap:5px;flex-wrap:wrap}.top nav a{color:#e8f0f8;text-decoration:none;padding:5px 12px;border-radius:4px;font-size:14px}.top nav a[aria-current=page]{background:#fff;color:#243b53}.layout{max-width:1450px;margin:auto;display:grid;grid-template-columns:245px minmax(0,1fr);align-items:start}.side{position:sticky;top:64px;max-height:calc(100vh - 64px);overflow:auto;padding:28px 18px;border-right:1px solid var(--line)}.side b{font-size:12px;color:var(--muted);letter-spacing:.07em;text-transform:uppercase}.side a{display:block;text-decoration:none;padding:8px 6px;border-bottom:1px solid #e6edf4;font-size:13px}.main{min-width:0;background:#fff;padding:34px clamp(18px,4vw,58px) 48px}.header{padding-bottom:26px;border-bottom:2px solid #324d69}.header h1{font-size:clamp(30px,4vw,44px);line-height:1.16;letter-spacing:-.035em;margin:12px 0}.header p{margin:8px 0}.kicker{font-size:12px;letter-spacing:.08em;font-weight:750;color:#486480}.doc-section{padding:32px 0;border-bottom:1px solid var(--line);scroll-margin-top:12px}.doc-section h2{font-size:clamp(24px,3vw,30px);line-height:1.3;display:flex;gap:12px;align-items:baseline;margin:0 0 16px}.num{color:#56758f;font:600 14px ui-monospace,monospace}h3{font-size:19px;margin:25px 0 10px}p{margin:8px 0 14px}.table-scroll,.diagram-scroll{overflow-x:auto;max-width:100%}table{border-collapse:collapse;width:100%;font-size:13px;line-height:1.55}th,td{padding:11px 12px;border:1px solid var(--line);text-align:left;vertical-align:top;overflow-wrap:anywhere}th{background:#eaf0f7;font-weight:650;white-space:normal}tbody tr:nth-child(even){background:#f8fafc}code{font:13px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere;color:#21486c}pre{background:#f2f5fa;border:1px solid #dce5ef;border-radius:4px;padding:14px;max-height:480px;overflow:auto;margin:10px 0 20px}pre code{white-space:pre;overflow-wrap:normal;color:#223b54}figure{margin:18px 0 26px}figure svg{width:100%;min-width:650px;height:auto;display:block;background:#fff;border:1px solid var(--line)}figcaption{color:var(--muted);font-size:12px;padding-top:8px}.technical-note{border-left:3px solid #7691b0;background:#f3f7fb;padding:12px 16px;margin:16px 0}.technical-note p{margin:4px 0 0}.op{border:1px solid var(--line);margin:8px 0;border-radius:4px}.op summary{cursor:pointer;padding:10px 12px;background:#f3f6fa;overflow-wrap:anywhere}.op summary span{color:#52677d;font-size:11px;margin-left:12px}.op-body{padding:0 12px 12px}.op>pre{margin:12px}.alias{display:block;position:relative;top:-84px}.small{font-size:12px;color:var(--muted)}button{font:inherit;padding:7px 12px;border:1px solid #8da2b9;background:#fff;color:#244f83;border-radius:4px;cursor:pointer}button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid #547ab3;outline-offset:3px}.footer{color:var(--muted);padding:20px 0;font-size:12px}@media(max-width:850px){.layout{grid-template-columns:minmax(0,1fr)}.side{position:static;max-height:none;border:0;padding:12px 18px;background:#eef3f8;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.side b{grid-column:1/-1}.side a{font-size:12px;padding:6px}.top-inner{padding:10px 14px;flex-wrap:wrap}.main{padding:22px 16px}html{scroll-padding-top:112px}th,td{padding:8px;min-width:105px}.top nav a{padding:5px 8px}}
+</style></head><body><header class="top"><div class="top-inner"><a class="brand" href="index.html">Nooki.</a><nav aria-label="網站導覽"><a href="index.html">產品</a><a href="functions.html">功能</a><a href="frontend.html">前端</a><a href="backend.html" aria-current="page">後端</a></nav></div></header><div class="layout"><aside class="side" aria-label="技術文件目錄"><b>Backend · R5</b><a href="#architecture">01 System architecture</a><a href="#model">02 Data architecture</a><a href="#services">03 Service design</a><a href="#contracts">04 API specification</a><a href="#dynamic">05 Dynamic architecture</a><a href="#publish">06 State & synchronization</a><a href="#rights">07 Security</a><a href="#maintenance">08 Infrastructure</a></aside><main class="main"><header class="header"><div class="kicker">NOOKI / TECHNICAL DESIGN / R5</div><h1>Backend architecture</h1><p>首版範圍：Android 私人群組照片分享、觀看及自願 Widget。</p><p class="small">架構與介面均為待共同確認的技術候選。既有技術方向：Supabase / PostgreSQL、本機優先；服務語言、HTTP 路由、實體 DDL、雲端供應方式未定。契約檢視：MVP-C01-draft.1（JSON Schema 2020-12）。</p></header>
+<section id="architecture" class="doc-section"><h2><span class="num">01</span>System architecture</h2><span id="design-now" class="alias"></span><figure><div class="diagram-scroll"><svg viewBox="0 0 800 410" role="img" aria-label="C4 Container 層級候選 · 通訊通道與信任邊界" xmlns="http://www.w3.org/2000/svg"><defs><marker id="a800410" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#64748b"/></marker></defs><rect x="12" y="8" width="510" height="96" rx="7" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="5 3"/><text x="22" y="24" font-size="11" fill="#64748b">Untrusted client</text><rect x="28" y="34" width="230" height="52" rx="5" fill="#e8eff7" stroke="#8496ad"/><text x="143" y="54" text-anchor="middle" font-size="13" font-weight="650" fill="#23364d">Android App</text><text x="143" y="71" font-size="11" text-anchor="middle" fill="#52657d">Kotlin / Compose</text><rect x="276" y="34" width="230" height="52" rx="5" fill="#e8eff7" stroke="#8496ad"/><text x="391" y="54" text-anchor="middle" font-size="13" font-weight="650" fill="#23364d">App Widget</text><text x="391" y="71" font-size="11" text-anchor="middle" fill="#52657d">Jetpack Glance</text><rect x="568" y="34" width="216" height="52" rx="5" fill="#edf2f7" stroke="#8496ad"/><text x="676" y="54" text-anchor="middle" font-size="13" font-weight="650" fill="#23364d">Supabase Auth</text><text x="676" y="71" font-size="11" text-anchor="middle" fill="#52657d">Identity Provider</text><rect x="12" y="156" width="510" height="112" rx="7" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="5 3"/><text x="22" y="172" font-size="11" fill="#64748b">Trusted service</text><rect x="28" y="185" width="478" height="62" rx="5" fill="#dbeafe" stroke="#8496ad"/><text x="267" y="205" text-anchor="middle" font-size="13" font-weight="650" fill="#23364d">Nooki API</text><text x="267" y="222" font-size="11" text-anchor="middle" fill="#52657d">Modular monolith · JSON / binary</text><rect x="12" y="310" width="772" height="88" rx="7" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="5 3"/><text x="22" y="326" font-size="11" fill="#64748b">Private data</text><rect x="28" y="337" width="360" height="48" rx="5" fill="#e8eff7" stroke="#8496ad"/><text x="208" y="357" text-anchor="middle" font-size="13" font-weight="650" fill="#23364d">PostgreSQL</text><text x="208" y="374" font-size="11" text-anchor="middle" fill="#52657d">Restricted runtime role</text><rect x="412" y="337" width="356" height="48" rx="5" fill="#e8eff7" stroke="#8496ad"/><text x="590" y="357" text-anchor="middle" font-size="13" font-weight="650" fill="#23364d">Private Storage</text><text x="590" y="374" font-size="11" text-anchor="middle" fill="#52657d">Immutable object keys</text><path d="M143 86V185" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#a800410)"/><text x="151" y="132" font-size="10" fill="#475569">HTTPS / JWT</text><path d="M391 86V185" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#a800410)"/><text x="399" y="132" font-size="10" fill="#475569">HTTPS</text><path d="M258 60H568" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#a800410)"/><text x="416" y="53" font-size="10" fill="#475569">Auth SDK / HTTPS</text><path d="M506 215H676V86" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#a800410)"/><text x="685" y="141" font-size="10" fill="#475569">JWT / JWKS</text><path d="M168 247V337" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#a800410)"/><text x="177" y="292" font-size="10" fill="#475569">TLS / SQL</text><path d="M405 247V285H590V337" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#a800410)"/><text x="599" y="302" font-size="10" fill="#475569">Storage API / HTTPS</text></svg></div><figcaption>C4 Container 層級候選 · 通訊通道與信任邊界</figcaption></figure><div class="table-scroll"><table><thead><tr><th scope="col">Container</th><th scope="col">Boundary</th><th scope="col">Technology / channel</th><th scope="col">Responsibility</th></tr></thead><tbody><tr><td>Android App / Widget</td><td>untrusted_client</td><td>Kotlin / Compose / Glance; HTTPS</td><td>local intent, lawful projection</td></tr><tr><td>Supabase Auth</td><td>identity_provider</td><td>Auth SDK; JWT / JWKS</td><td>identity verification</td></tr><tr><td>Nooki API</td><td>trusted_service</td><td>versioned JSON + binary; HTTPS</td><td>authorization, domain, transaction</td></tr><tr><td>PostgreSQL</td><td>private_data</td><td>TLS SQL; restricted runtime role</td><td>authoritative domain rows</td></tr><tr><td>Private Storage</td><td>private_data</td><td>server-side Storage API</td><td>immutable media bytes</td></tr><tr><td>Maintenance command</td><td>trusted_service</td><td>same backend code; bounded claim</td><td>reconciliation / cleanup</td></tr></tbody></table></div><aside class="technical-note"><strong>Architecture decision · candidate</strong><p>採單一受控服務而非直接 client-to-DB / Storage；減少第二授權路徑。Data API 若不用則停用，runtime role 不具 DDL/BYPASSRLS。此為設計，非已部署拓撲。</p></aside></section>
+<section id="model" class="doc-section"><h2><span class="num">02</span>Data architecture</h2><span id="arr" class="alias"></span><figure><div class="diagram-scroll"><svg viewBox="0 0 800 430" role="img" aria-label="Logical ERD · 首版核心關係（非實體 DDL）" xmlns="http://www.w3.org/2000/svg"><defs><marker id="a800430" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#64748b"/></marker></defs><rect x="15" y="18" width="230" height="52" rx="5" fill="#e8eff7" stroke="#8496ad"/><text x="130" y="38" text-anchor="middle" font-size="13" font-weight="650" fill="#23364d">Account</text><text x="130" y="55" font-size="11" text-anchor="middle" fill="#52657d">PK accountId</text><rect x="550" y="18" width="235" height="52" rx="5" fill="#e8eff7" stroke="#8496ad"/><text x="667.5" y="38" text-anchor="middle" font-size="13" font-weight="650" fill="#23364d">Group</text><text x="667.5" y="55" font-size="11" text-anchor="middle" fill="#52657d">PK groupId</text><rect x="285" y="112" width="235" height="52" rx="5" fill="#e8eff7" stroke="#8496ad"/><text x="402.5" y="132" text-anchor="middle" font-size="13" font-weight="650" fill="#23364d">Membership</text><text x="402.5" y="149" font-size="11" text-anchor="middle" fill="#52657d">FK accountId, groupId</text><rect x="550" y="112" width="235" height="52" rx="5" fill="#e8eff7" stroke="#8496ad"/><text x="667.5" y="132" text-anchor="middle" font-size="13" font-weight="650" fill="#23364d">Invitation</text><text x="667.5" y="149" font-size="11" text-anchor="middle" fill="#52657d">FK groupId; inviter scope</text><rect x="285" y="216" width="235" height="52" rx="5" fill="#e8eff7" stroke="#8496ad"/><text x="402.5" y="236" text-anchor="middle" font-size="13" font-weight="650" fill="#23364d">Post</text><text x="402.5" y="253" font-size="11" text-anchor="middle" fill="#52657d">FK groupId, authorId, mediaId</text><rect x="550" y="216" width="235" height="52" rx="5" fill="#e8eff7" stroke="#8496ad"/><text x="667.5" y="236" text-anchor="middle" font-size="13" font-weight="650" fill="#23364d">Media</text><text x="667.5" y="253" font-size="11" text-anchor="middle" fill="#52657d">FK groupId; immutable key</text><rect x="15" y="335" width="230" height="52" rx="5" fill="#e8eff7" stroke="#8496ad"/><text x="130" y="355" text-anchor="middle" font-size="13" font-weight="650" fill="#23364d">OperationReceipt</text><text x="130" y="372" font-size="11" text-anchor="middle" fill="#52657d">PK actorId + operationId</text><rect x="285" y="335" width="235" height="52" rx="5" fill="#e8eff7" stroke="#8496ad"/><text x="402.5" y="355" text-anchor="middle" font-size="13" font-weight="650" fill="#23364d">RecipientState</text><text x="402.5" y="372" font-size="11" text-anchor="middle" fill="#52657d">PK accountId + groupId + postId</text><rect x="550" y="335" width="235" height="52" rx="5" fill="#e8eff7" stroke="#8496ad"/><text x="667.5" y="355" text-anchor="middle" font-size="13" font-weight="650" fill="#23364d">TransferProposal</text><text x="667.5" y="372" font-size="11" text-anchor="middle" fill="#52657d">groupId; epochs + revision</text><path d="M245 44H402V112" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#a800430)"/><text x="409" y="92" font-size="10" fill="#475569">1 : N</text><path d="M668 70V88H450V112" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#a800430)"/><text x="544" y="84" font-size="10" fill="#475569">1 : N</text><path d="M130 70V242H285" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#a800430)"/><text x="143" y="232" font-size="10" fill="#475569">1 : N (author)</text><path d="M785 44H794V192H402V216" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#a800430)"/><text x="590" y="188" font-size="10" fill="#475569">1 : N</text><path d="M668 70V112" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#a800430)"/><text x="675" y="96" font-size="10" fill="#475569">1 : N</text><path d="M520 242H550" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#a800430)"/><text x="534" y="211" text-anchor="middle" font-size="10" fill="#475569">0..1 : 1</text><path d="M402 268V335" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#a800430)"/><text x="409" y="305" font-size="10" fill="#475569">1 : N</text><path d="M130 70V335" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#a800430)"/><text x="139" y="311" font-size="10" fill="#475569">1 : N</text><path d="M15 44H5V414H402V387" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#a800430)"/><text x="25" y="410" font-size="10" fill="#475569">Account 1 : N RecipientState</text><path d="M785 55H797V361H785" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#a800430)"/><text x="671" y="322" font-size="10" fill="#475569">Group 1 : N proposals</text></svg></div><figcaption>Logical ERD · 首版核心關係（非實體 DDL）</figcaption></figure><h3>Logical data dictionary</h3><div class="table-scroll"><table><thead><tr><th scope="col">Entity</th><th scope="col">Fields / keys (logical)</th><th scope="col">Invariant / relationship</th></tr></thead><tbody><tr><td><code>Account</code></td><td><code>accountId PK, authSubject UQ, displayName, state</code></td><td>authSubject binds trusted identity</td></tr><tr><td><code>Group</code></td><td><code>groupId PK, name, state, governanceRevision, createdAt</code></td><td>active / dissolved</td></tr><tr><td><code>Membership</code></td><td><code>membershipId PK, groupId FK, accountId FK, epoch, role, joinedAt, endedAt</code></td><td>active ≤ 1 per (groupId, accountId); epoch never reused</td></tr><tr><td><code>Invitation</code></td><td><code>inviteId PK, groupId FK, inviterAccountId, inviterEpoch, tokenDigest UQ, state, expiresAt?, consumedBy?, consumedAt?</code></td><td>one-time consumption + membership atomic</td></tr><tr><td><code>TransferProposal</code></td><td><code>proposalId PK, groupId FK, ownerId/epoch, targetId/epoch, governanceRevision, state</code></td><td>one effective proposal candidate; epoch/revision bound</td></tr><tr><td><code>Media</code></td><td><code>mediaId PK, groupId FK, creatorAccountId, creatorEpoch, storageKey UQ, type, size, digest, state, expiry?</code></td><td>immutable object; group/creator/epoch checked</td></tr><tr><td><code>Post</code></td><td><code>postId PK, groupId FK, authorId FK, mediaId UQ (PHOTO), kind, createdAt, lastActivityAt, revision, state</code></td><td>1 PHOTO post ↔ 1 attached media; valid / withdrawn</td></tr><tr><td><code>RecipientState</code></td><td><code>(accountId, groupId, postId) PK, hiddenAt</code></td><td>post/group relation constrained; no epoch key</td></tr><tr><td><code>OperationReceipt</code></td><td><code>(actorId, operationId) PK, operationName, canonicalArgsDigest, originalScope, resultRef, outcome, committedAt</code></td><td>same intent; commit with business effect; no bearer</td></tr><tr><td><code>ScopedCursor</code></td><td><code>opaque token: actor, scope, epoch, query/version, order, upperBoundary, lastKey, expiry</code></td><td>not necessarily a table</td></tr><tr><td><code>ProjectionContext</code></td><td><code>account, authGeneration, projectionKey, groupId, membershipEpoch, queryGeneration, requestId</code></td><td>client context only; not authority</td></tr></tbody></table></div><h3>Relational constraint · SQL candidate</h3><pre><code>CREATE UNIQUE INDEX uq_active_membership
+ON membership (group_id, account_id)
+WHERE ended_at IS NULL;</code></pre><aside class="technical-note"><strong>資料約束</strong><p>active group 唯一 owner 的至少一位約束需交易與實體 schema 配合；單一 partial unique index 只保證最多一筆有效 membership。型別與實體表名待 DDL 裁決。</p></aside></section>
+<section id="services" class="doc-section"><h2><span class="num">03</span>Service design</h2><div class="table-scroll"><table><thead><tr><th scope="col">Module</th><th scope="col">Contract responsibility</th><th scope="col">Interfaces</th></tr></thead><tbody><tr><td><code>MOD-API</code></td><td>Transaction boundary; allowlisted command/query dispatch</td><td><code>INT-03, INT-05</code></td></tr><tr><td><code>MOD-AUTH-SDK / MOD-AUTHZ-RULE</code></td><td>JWT verification; pure deny-by-default decision over trusted facts</td><td><code>INT-04, INT-06</code></td></tr><tr><td><code>MOD-GROUP-MEM / INV / GOV</code></td><td>Membership &amp; group authority; invitation consume / governance transition</td><td><code>INT-07</code></td></tr><tr><td><code>MOD-CONTENT-POST / HIDE</code></td><td>Post and recipient-state write authority</td><td><code>INT-05, INT-08</code></td></tr><tr><td><code>MOD-MEDIA-PREP / READ</code></td><td>Immutable media registration/attachment; per-request authorized byte serving</td><td><code>INT-08, INT-11</code></td></tr><tr><td><code>MOD-PROJ-QUERY / SYNC-STATE</code></td><td>Lawful projection, scoped cursor and revalidation; no duplicated Post authority</td><td><code>INT-10, INT-12</code></td></tr><tr><td><code>MOD-RECEIPT</code></td><td>Intent digest, atomic receipt, scope-aware resolve</td><td><code>INT-09</code></td></tr><tr><td><code>MOD-STORE</code></td><td>Scoped repository and shared transaction; no policy ownership</td><td><code>INT-05</code></td></tr></tbody></table></div><h3>Provider / consumer boundaries</h3><div class="table-scroll"><table><thead><tr><th scope="col">Interface</th><th scope="col">Provider → Consumer</th><th scope="col">Operation / invariant</th></tr></thead><tbody><tr><td>INT-03</td><td>API → transport</td><td>invoke(operation, request) + binary adapter; allowlist</td></tr><tr><td>INT-05</td><td>Store → command / query modules</td><td>withTransaction / scoped repository; one transaction</td></tr><tr><td>INT-06</td><td>AuthZ → domain / media / projection</td><td>decide(actor, action, trustedFacts); no external I/O</td></tr><tr><td>INT-07</td><td>Membership → invitation / governance / sync</td><td>readQualification / createMembership / transitionGroup</td></tr><tr><td>INT-08</td><td>Media prep → API / Post</td><td>prepare / verify / claimAttachable / markAttached</td></tr><tr><td>INT-09</td><td>Receipt → API</td><td>beginIntent / commitReceipt / resolve</td></tr><tr><td>INT-10</td><td>Projection → API</td><td>list / get / feed; authorization on read</td></tr><tr><td>INT-11</td><td>Media read → API</td><td>issueRef / consumeRef; recheck every binary request</td></tr><tr><td>INT-12</td><td>Sync → API</td><td>revalidate / resetRequired; contract compatibility</td></tr></tbody></table></div><aside class="technical-note"><strong>Dependency rule</strong><p>API opens transaction; STORE supplies mechanism; RECEIPT persists effect and result. No nested autonomous commit. AuthZ uses transaction-local facts, not cached authorization.</p></aside></section>
+<section id="contracts" class="doc-section"><h2><span class="num">04</span>API specification</h2><span id="invite-contract" class="alias"></span><p>Operation-based JSON contract · <code>MVP-C01-draft.1</code>. 這是交換資料定義而非 HTTP endpoint catalog；尚未確定 route，故不臆造 OpenAPI。personal / candidate policy 未共同採用。</p><div class="table-scroll"><table><thead><tr><th scope="col">Operation</th><th scope="col">Kind</th><th scope="col">Scope</th><th scope="col">Policy</th><th scope="col">Schema</th></tr></thead><tbody><tr><td><code>ListGroups</code></td><td>read</td><td>account</td><td>core</td><td><a href="#op-ListGroups">Request / Response</a></td></tr><tr><td><code>CreateGroup</code></td><td>write</td><td>account</td><td>core</td><td><a href="#op-CreateGroup">Request / Response</a></td></tr><tr><td><code>CreateInvite</code></td><td>write</td><td>group</td><td>personal-invite</td><td><a href="#op-CreateInvite">Request / Response</a></td></tr><tr><td><code>PreviewInvite</code></td><td>read</td><td>account</td><td>personal-invite</td><td><a href="#op-PreviewInvite">Request / Response</a></td></tr><tr><td><code>AcceptInvite</code></td><td>write</td><td>account</td><td>personal-invite</td><td><a href="#op-AcceptInvite">Request / Response</a></td></tr><tr><td><code>LeaveGroup</code></td><td>write</td><td>group</td><td>core</td><td><a href="#op-LeaveGroup">Request / Response</a></td></tr><tr><td><code>ProposeTransfer</code></td><td>write</td><td>group</td><td>personal-governance</td><td><a href="#op-ProposeTransfer">Request / Response</a></td></tr><tr><td><code>AcceptTransfer</code></td><td>write</td><td>group</td><td>personal-governance</td><td><a href="#op-AcceptTransfer">Request / Response</a></td></tr><tr><td><code>CancelTransfer</code></td><td>write</td><td>group</td><td>candidate-governance</td><td><a href="#op-CancelTransfer">Request / Response</a></td></tr><tr><td><code>DissolveGroup</code></td><td>write</td><td>group</td><td>personal-governance</td><td><a href="#op-DissolveGroup">Request / Response</a></td></tr><tr><td><code>RevokeInvite</code></td><td>write</td><td>group</td><td>candidate-invite</td><td><a href="#op-RevokeInvite">Request / Response</a></td></tr><tr><td><code>PrepareMedia</code></td><td>write</td><td>group</td><td>core</td><td><a href="#op-PrepareMedia">Request / Response</a></td></tr><tr><td><code>PublishPost</code></td><td>write</td><td>group</td><td>core</td><td><a href="#op-PublishPost">Request / Response</a></td></tr><tr><td><code>ListGroupPosts</code></td><td>read</td><td>group</td><td>core</td><td><a href="#op-ListGroupPosts">Request / Response</a></td></tr><tr><td><code>GetPost</code></td><td>read</td><td>group</td><td>core</td><td><a href="#op-GetPost">Request / Response</a></td></tr><tr><td><code>GetMedia</code></td><td>read</td><td>group</td><td>core</td><td><a href="#op-GetMedia">Request / Response</a></td></tr><tr><td><code>HideForSelf</code></td><td>write</td><td>group</td><td>core</td><td><a href="#op-HideForSelf">Request / Response</a></td></tr><tr><td><code>WithdrawPost</code></td><td>write</td><td>group</td><td>core</td><td><a href="#op-WithdrawPost">Request / Response</a></td></tr><tr><td><code>GetActiveGroupFeed</code></td><td>read</td><td>group</td><td>core</td><td><a href="#op-GetActiveGroupFeed">Request / Response</a></td></tr><tr><td><code>SyncGroupState</code></td><td>read</td><td>group</td><td>core</td><td><a href="#op-SyncGroupState">Request / Response</a></td></tr><tr><td><code>ResolveOperation</code></td><td>read</td><td>account</td><td>core</td><td><a href="#op-ResolveOperation">Request / Response</a></td></tr></tbody></table></div><p><button id="downloadSchema" type="button">取得 JSON Schema</button> <button id="downloadOps" type="button">取得 operation catalog</button></p><p class="small">兩份 JSON 均從既有結構化來源投影；以下定義由其資料生成，非另一份人工介面規格。Schema 本身不能證明授權或交易語意。</p><h3>Operation definitions</h3><details id="op-ListGroups" class="op"><summary><code>ListGroups</code> <span>READ · account · core</span></summary><div class="op-body"><p>Request: <code>Request_ListGroups</code> · Response: <code>Response_ListGroups</code></p><h3>Request</h3><pre><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;contractVersion&quot;: {
+      &quot;const&quot;: &quot;MVP-C01-draft.1&quot;
+    },
+    &quot;requestId&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+    },
+    &quot;args&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;cursor&quot;: {
+          &quot;anyOf&quot;: [
+            {
+              &quot;$ref&quot;: &quot;#/$defs/Opaque&quot;
+            },
+            {
+              &quot;type&quot;: &quot;null&quot;
+            }
+          ]
+        },
+        &quot;limit&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/PageLimit&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;cursor&quot;,
+        &quot;limit&quot;
+      ],
+      &quot;additionalProperties&quot;: false
+    }
+  },
+  &quot;required&quot;: [
+    &quot;contractVersion&quot;,
+    &quot;requestId&quot;,
+    &quot;args&quot;
+  ],
+  &quot;additionalProperties&quot;: false
+}</code></pre><h3>Response</h3><pre><code>{
+  &quot;oneOf&quot;: [
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;contractVersion&quot;: {
+          &quot;const&quot;: &quot;MVP-C01-draft.1&quot;
+        },
+        &quot;requestId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;object&quot;,
+          &quot;properties&quot;: {
+            &quot;items&quot;: {
+              &quot;type&quot;: &quot;array&quot;,
+              &quot;items&quot;: {
+                &quot;$ref&quot;: &quot;#/$defs/GroupSummary&quot;
+              },
+              &quot;maxItems&quot;: 100
+            },
+            &quot;nextCursor&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;$ref&quot;: &quot;#/$defs/Opaque&quot;
+                },
+                {
+                  &quot;type&quot;: &quot;null&quot;
+                }
+              ]
+            }
+          },
+          &quot;required&quot;: [
+            &quot;items&quot;,
+            &quot;nextCursor&quot;
+          ],
+          &quot;additionalProperties&quot;: false
+        }
+      },
+      &quot;required&quot;: [
+        &quot;contractVersion&quot;,
+        &quot;requestId&quot;,
+        &quot;data&quot;
+      ],
+      &quot;additionalProperties&quot;: false
+    },
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;contractVersion&quot;: {
+          &quot;const&quot;: &quot;MVP-C01-draft.1&quot;
+        },
+        &quot;requestId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;error&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Error&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;contractVersion&quot;,
+        &quot;requestId&quot;,
+        &quot;error&quot;
+      ],
+      &quot;additionalProperties&quot;: false
+    }
+  ]
+}</code></pre></div></details><details id="op-CreateGroup" class="op"><summary><code>CreateGroup</code> <span>WRITE · account · core</span></summary><div class="op-body"><p>Request: <code>Request_CreateGroup</code> · Response: <code>Response_CreateGroup</code></p><h3>Request</h3><pre><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;contractVersion&quot;: {
+      &quot;const&quot;: &quot;MVP-C01-draft.1&quot;
+    },
+    &quot;requestId&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+    },
+    &quot;args&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;operationId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;name&quot;: {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;minLength&quot;: 1,
+          &quot;maxLength&quot;: 120
+        }
+      },
+      &quot;required&quot;: [
+        &quot;operationId&quot;,
+        &quot;name&quot;
+      ],
+      &quot;additionalProperties&quot;: false
+    }
+  },
+  &quot;required&quot;: [
+    &quot;contractVersion&quot;,
+    &quot;requestId&quot;,
+    &quot;args&quot;
+  ],
+  &quot;additionalProperties&quot;: false
+}</code></pre><h3>Response</h3><pre><code>{
+  &quot;oneOf&quot;: [
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;contractVersion&quot;: {
+          &quot;const&quot;: &quot;MVP-C01-draft.1&quot;
+        },
+        &quot;requestId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;object&quot;,
+          &quot;properties&quot;: {
+            &quot;operationId&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+            },
+            &quot;group&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/GroupSummary&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;operationId&quot;,
+            &quot;group&quot;
+          ],
+          &quot;additionalProperties&quot;: false
+        }
+      },
+      &quot;required&quot;: [
+        &quot;contractVersion&quot;,
+        &quot;requestId&quot;,
+        &quot;data&quot;
+      ],
+      &quot;additionalProperties&quot;: false
+    },
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;contractVersion&quot;: {
+          &quot;const&quot;: &quot;MVP-C01-draft.1&quot;
+        },
+        &quot;requestId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;error&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Error&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;contractVersion&quot;,
+        &quot;requestId&quot;,
+        &quot;error&quot;
+      ],
+      &quot;additionalProperties&quot;: false
+    }
+  ]
+}</code></pre></div></details><details id="op-CreateInvite" class="op"><summary><code>CreateInvite</code> <span>WRITE · group · personal-invite</span></summary><div class="op-body"><p>Request: <code>Request_CreateInvite</code> · Response: <code>Response_CreateInvite</code></p><h3>Request</h3><pre><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;contractVersion&quot;: {
+      &quot;const&quot;: &quot;MVP-C01-draft.1&quot;
+    },
+    &quot;requestId&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+    },
+    &quot;args&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;groupId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;membershipEpoch&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Epoch&quot;
+        },
+        &quot;operationId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;groupId&quot;,
+        &quot;membershipEpoch&quot;,
+        &quot;operationId&quot;
+      ],
+      &quot;additionalProperties&quot;: false
+    }
+  },
+  &quot;required&quot;: [
+    &quot;contractVersion&quot;,
+    &quot;requestId&quot;,
+    &quot;args&quot;
+  ],
+  &quot;additionalProperties&quot;: false
+}</code></pre><h3>Response</h3><pre><code>{
+  &quot;oneOf&quot;: [
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;contractVersion&quot;: {
+          &quot;const&quot;: &quot;MVP-C01-draft.1&quot;
+        },
+        &quot;requestId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;object&quot;,
+          &quot;properties&quot;: {
+            &quot;groupId&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+            },
+            &quot;membershipEpoch&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/Epoch&quot;
+            },
+            &quot;operationId&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+            },
+            &quot;inviteId&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+            },
+            &quot;token&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/Opaque&quot;
+            },
+            &quot;expiresAt&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;$ref&quot;: &quot;#/$defs/Time&quot;
+                },
+                {
+                  &quot;type&quot;: &quot;null&quot;
+                }
+              ]
+            }
+          },
+          &quot;required&quot;: [
+            &quot;groupId&quot;,
+            &quot;membershipEpoch&quot;,
+            &quot;operationId&quot;,
+            &quot;inviteId&quot;,
+            &quot;token&quot;,
+            &quot;expiresAt&quot;
+          ],
+          &quot;additionalProperties&quot;: false
+        }
+      },
+      &quot;required&quot;: [
+        &quot;contractVersion&quot;,
+        &quot;requestId&quot;,
+        &quot;data&quot;
+      ],
+      &quot;additionalProperties&quot;: false
+    },
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;contractVersion&quot;: {
+          &quot;const&quot;: &quot;MVP-C01-draft.1&quot;
+        },
+        &quot;requestId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;error&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Error&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;contractVersion&quot;,
+        &quot;requestId&quot;,
+        &quot;error&quot;
+      ],
+      &quot;additionalProperties&quot;: false
+    }
+  ]
+}</code></pre></div></details><details id="op-PreviewInvite" class="op"><summary><code>PreviewInvite</code> <span>READ · account · personal-invite</span></summary><div class="op-body"><p>Request: <code>Request_PreviewInvite</code> · Response: <code>Response_PreviewInvite</code></p><h3>Request</h3><pre><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;contractVersion&quot;: {
+      &quot;const&quot;: &quot;MVP-C01-draft.1&quot;
+    },
+    &quot;requestId&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+    },
+    &quot;args&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;token&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Opaque&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;token&quot;
+      ],
+      &quot;additionalProperties&quot;: false
+    }
+  },
+  &quot;required&quot;: [
+    &quot;contractVersion&quot;,
+    &quot;requestId&quot;,
+    &quot;args&quot;
+  ],
+  &quot;additionalProperties&quot;: false
+}</code></pre><h3>Response</h3><pre><code>{
+  &quot;oneOf&quot;: [
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;contractVersion&quot;: {
+          &quot;const&quot;: &quot;MVP-C01-draft.1&quot;
+        },
+        &quot;requestId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;object&quot;,
+          &quot;properties&quot;: {
+            &quot;state&quot;: {
+              &quot;const&quot;: &quot;available&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;state&quot;
+          ],
+          &quot;additionalProperties&quot;: false
+        }
+      },
+      &quot;required&quot;: [
+        &quot;contractVersion&quot;,
+        &quot;requestId&quot;,
+        &quot;data&quot;
+      ],
+      &quot;additionalProperties&quot;: false
+    },
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;contractVersion&quot;: {
+          &quot;const&quot;: &quot;MVP-C01-draft.1&quot;
+        },
+        &quot;requestId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;error&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Error&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;contractVersion&quot;,
+        &quot;requestId&quot;,
+        &quot;error&quot;
+      ],
+      &quot;additionalProperties&quot;: false
+    }
+  ]
+}</code></pre></div></details><details id="op-AcceptInvite" class="op"><summary><code>AcceptInvite</code> <span>WRITE · account · personal-invite</span></summary><div class="op-body"><p>Request: <code>Request_AcceptInvite</code> · Response: <code>Response_AcceptInvite</code></p><h3>Request</h3><pre><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;contractVersion&quot;: {
+      &quot;const&quot;: &quot;MVP-C01-draft.1&quot;
+    },
+    &quot;requestId&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+    },
+    &quot;args&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;operationId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;token&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Opaque&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;operationId&quot;,
+        &quot;token&quot;
+      ],
+      &quot;additionalProperties&quot;: false
+    }
+  },
+  &quot;required&quot;: [
+    &quot;contractVersion&quot;,
+    &quot;requestId&quot;,
+    &quot;args&quot;
+  ],
+  &quot;additionalProperties&quot;: false
+}</code></pre><h3>Response</h3><pre><code>{
+  &quot;oneOf&quot;: [
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;contractVersion&quot;: {
+          &quot;const&quot;: &quot;MVP-C01-draft.1&quot;
+        },
+        &quot;requestId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;object&quot;,
+          &quot;properties&quot;: {
+            &quot;operationId&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+            },
+            &quot;group&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/GroupSummary&quot;
+            },
+            &quot;state&quot;: {
+              &quot;enum&quot;: [
+                &quot;joined&quot;,
+                &quot;already_member&quot;
+              ]
+            }
+          },
+          &quot;required&quot;: [
+            &quot;operationId&quot;,
+            &quot;group&quot;,
+            &quot;state&quot;
+          ],
+          &quot;additionalProperties&quot;: false
+        }
+      },
+      &quot;required&quot;: [
+        &quot;contractVersion&quot;,
+        &quot;requestId&quot;,
+        &quot;data&quot;
+      ],
+      &quot;additionalProperties&quot;: false
+    },
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;contractVersion&quot;: {
+          &quot;const&quot;: &quot;MVP-C01-draft.1&quot;
+        },
+        &quot;requestId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;error&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Error&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;contractVersion&quot;,
+        &quot;requestId&quot;,
+        &quot;error&quot;
+      ],
+      &quot;additionalProperties&quot;: false
+    }
+  ]
+}</code></pre></div></details><details id="op-LeaveGroup" class="op"><summary><code>LeaveGroup</code> <span>WRITE · group · core</span></summary><div class="op-body"><p>Request: <code>Request_LeaveGroup</code> · Response: <code>Response_LeaveGroup</code></p><h3>Request</h3><pre><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;contractVersion&quot;: {
+      &quot;const&quot;: &quot;MVP-C01-draft.1&quot;
+    },
+    &quot;requestId&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+    },
+    &quot;args&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;groupId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;membershipEpoch&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Epoch&quot;
+        },
+        &quot;operationId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;groupId&quot;,
+        &quot;membershipEpoch&quot;,
+        &quot;operationId&quot;
+      ],
+      &quot;additionalProperties&quot;: false
+    }
+  },
+  &quot;required&quot;: [
+    &quot;contractVersion&quot;,
+    &quot;requestId&quot;,
+    &quot;args&quot;
+  ],
+  &quot;additionalProperties&quot;: false
+}</code></pre><h3>Response</h3><pre><code>{
+  &quot;oneOf&quot;: [
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;contractVersion&quot;: {
+          &quot;const&quot;: &quot;MVP-C01-draft.1&quot;
+        },
+        &quot;requestId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;object&quot;,
+          &quot;properties&quot;: {
+            &quot;groupId&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+            },
+            &quot;operationId&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+            },
+            &quot;state&quot;: {
+              &quot;const&quot;: &quot;left&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;groupId&quot;,
+            &quot;operationId&quot;,
+            &quot;state&quot;
+          ],
+          &quot;additionalProperties&quot;: false
+        }
+      },
+      &quot;required&quot;: [
+        &quot;contractVersion&quot;,
+        &quot;requestId&quot;,
+        &quot;data&quot;
+      ],
+      &quot;additionalProperties&quot;: false
+    },
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;contractVersion&quot;: {
+          &quot;const&quot;: &quot;MVP-C01-draft.1&quot;
+        },
+        &quot;requestId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;error&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Error&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;contractVersion&quot;,
+        &quot;requestId&quot;,
+        &quot;error&quot;
+      ],
+      &quot;additionalProperties&quot;: false
+    }
+  ]
+}</code></pre></div></details><details id="op-ProposeTransfer" class="op"><summary><code>ProposeTransfer</code> <span>WRITE · group · personal-governance</span></summary><div class="op-body"><p>Request: <code>Request_ProposeTransfer</code> · Response: <code>Response_ProposeTransfer</code></p><h3>Request</h3><pre><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;contractVersion&quot;: {
+      &quot;const&quot;: &quot;MVP-C01-draft.1&quot;
+    },
+    &quot;requestId&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+    },
+    &quot;args&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;groupId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;membershipEpoch&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Epoch&quot;
+        },
+        &quot;operationId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;targetAccountId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;targetMembershipEpoch&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Epoch&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;groupId&quot;,
+        &quot;membershipEpoch&quot;,
+        &quot;operationId&quot;,
+        &quot;targetAccountId&quot;,
+        &quot;targetMembershipEpoch&quot;
+      ],
+      &quot;additionalProperties&quot;: false
+    }
+  },
+  &quot;required&quot;: [
+    &quot;contractVersion&quot;,
+    &quot;requestId&quot;,
+    &quot;args&quot;
+  ],
+  &quot;additionalProperties&quot;: false
+}</code></pre><h3>Response</h3><pre><code>{
+  &quot;oneOf&quot;: [
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;contractVersion&quot;: {
+          &quot;const&quot;: &quot;MVP-C01-draft.1&quot;
+        },
+        &quot;requestId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;object&quot;,
+          &quot;properties&quot;: {
+            &quot;groupId&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+            },
+            &quot;membershipEpoch&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/Epoch&quot;
+            },
+            &quot;operationId&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+            },
+            &quot;proposalId&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+            },
+            &quot;state&quot;: {
+              &quot;const&quot;: &quot;proposed&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;groupId&quot;,
+            &quot;membershipEpoch&quot;,
+            &quot;operationId&quot;,
+            &quot;proposalId&quot;,
+            &quot;state&quot;
+          ],
+          &quot;additionalProperties&quot;: false
+        }
+      },
+      &quot;required&quot;: [
+        &quot;contractVersion&quot;,
+        &quot;requestId&quot;,
+        &quot;data&quot;
+      ],
+      &quot;additionalProperties&quot;: false
+    },
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;contractVersion&quot;: {
+          &quot;const&quot;: &quot;MVP-C01-draft.1&quot;
+        },
+        &quot;requestId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;error&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Error&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;contractVersion&quot;,
+        &quot;requestId&quot;,
+        &quot;error&quot;
+      ],
+      &quot;additionalProperties&quot;: false
+    }
+  ]
+}</code></pre></div></details><details id="op-AcceptTransfer" class="op"><summary><code>AcceptTransfer</code> <span>WRITE · group · personal-governance</span></summary><div class="op-body"><p>Request: <code>Request_AcceptTransfer</code> · Response: <code>Response_AcceptTransfer</code></p><h3>Request</h3><pre><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;contractVersion&quot;: {
+      &quot;const&quot;: &quot;MVP-C01-draft.1&quot;
+    },
+    &quot;requestId&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+    },
+    &quot;args&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;groupId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;membershipEpoch&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Epoch&quot;
+        },
+        &quot;operationId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;proposalId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;groupId&quot;,
+        &quot;membershipEpoch&quot;,
+        &quot;operationId&quot;,
+        &quot;proposalId&quot;
+      ],
+      &quot;additionalProperties&quot;: false
+    }
+  },
+  &quot;required&quot;: [
+    &quot;contractVersion&quot;,
+    &quot;requestId&quot;,
+    &quot;args&quot;
+  ],
+  &quot;additionalProperties&quot;: false
+}</code></pre><h3>Response</h3><pre><code>{
+  &quot;oneOf&quot;: [
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;contractVersion&quot;: {
+          &quot;const&quot;: &quot;MVP-C01-draft.1&quot;
+        },
+        &quot;requestId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;object&quot;,
+          &quot;properties&quot;: {
+            &quot;groupId&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+            },
+            &quot;membershipEpoch&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/Epoch&quot;
+            },
+            &quot;operationId&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+            },
+            &quot;proposalId&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+            },
+            &quot;role&quot;: {
+              &quot;const&quot;: &quot;owner&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;groupId&quot;,
+            &quot;membershipEpoch&quot;,
+            &quot;operationId&quot;,
+            &quot;proposalId&quot;,
+            &quot;role&quot;
+          ],
+          &quot;additionalProperties&quot;: false
+        }
+      },
+      &quot;required&quot;: [
+        &quot;contractVersion&quot;,
+        &quot;requestId&quot;,
+        &quot;data&quot;
+      ],
+      &quot;additionalProperties&quot;: false
+    },
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;contractVersion&quot;: {
+          &quot;const&quot;: &quot;MVP-C01-draft.1&quot;
+        },
+        &quot;requestId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;error&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Error&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;contractVersion&quot;,
+        &quot;requestId&quot;,
+        &quot;error&quot;
+      ],
+      &quot;additionalProperties&quot;: false
+    }
+  ]
+}</code></pre></div></details><details id="op-CancelTransfer" class="op"><summary><code>CancelTransfer</code> <span>WRITE · group · candidate-governance</span></summary><div class="op-body"><p>Request: <code>Request_CancelTransfer</code> · Response: <code>Response_CancelTransfer</code></p><h3>Request</h3><pre><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;contractVersion&quot;: {
+      &quot;const&quot;: &quot;MVP-C01-draft.1&quot;
+    },
+    &quot;requestId&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+    },
+    &quot;args&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;groupId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;membershipEpoch&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Epoch&quot;
+        },
+        &quot;operationId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;proposalId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;groupId&quot;,
+        &quot;membershipEpoch&quot;,
+        &quot;operationId&quot;,
+        &quot;proposalId&quot;
+      ],
+      &quot;additionalProperties&quot;: false
+    }
+  },
+  &quot;required&quot;: [
+    &quot;contractVersion&quot;,
+    &quot;requestId&quot;,
+    &quot;args&quot;
+  ],
+  &quot;additionalProperties&quot;: false
+}</code></pre><h3>Response</h3><pre><code>{
+  &quot;oneOf&quot;: [
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;contractVersion&quot;: {
+          &quot;const&quot;: &quot;MVP-C01-draft.1&quot;
+        },
+        &quot;requestId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;object&quot;,
+          &quot;properties&quot;: {
+            &quot;groupId&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+            },
+            &quot;membershipEpoch&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/Epoch&quot;
+            },
+            &quot;operationId&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+            },
+            &quot;proposalId&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+            },
+            &quot;state&quot;: {
+              &quot;const&quot;: &quot;cancelled&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;groupId&quot;,
+            &quot;membershipEpoch&quot;,
+            &quot;operationId&quot;,
+            &quot;proposalId&quot;,
+            &quot;state&quot;
+          ],
+          &quot;additionalProperties&quot;: false
+        }
+      },
+      &quot;required&quot;: [
+        &quot;contractVersion&quot;,
+        &quot;requestId&quot;,
+        &quot;data&quot;
+      ],
+      &quot;additionalProperties&quot;: false
+    },
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;contractVersion&quot;: {
+          &quot;const&quot;: &quot;MVP-C01-draft.1&quot;
+        },
+        &quot;requestId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;error&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Error&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;contractVersion&quot;,
+        &quot;requestId&quot;,
+        &quot;error&quot;
+      ],
+      &quot;additionalProperties&quot;: false
+    }
+  ]
+}</code></pre></div></details><details id="op-DissolveGroup" class="op"><summary><code>DissolveGroup</code> <span>WRITE · group · personal-governance</span></summary><div class="op-body"><p>Request: <code>Request_DissolveGroup</code> · Response: <code>Response_DissolveGroup</code></p><h3>Request</h3><pre><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;contractVersion&quot;: {
+      &quot;const&quot;: &quot;MVP-C01-draft.1&quot;
+    },
+    &quot;requestId&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+    },
+    &quot;args&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;groupId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;membershipEpoch&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Epoch&quot;
+        },
+        &quot;operationId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;confirmed&quot;: {
+          &quot;const&quot;: true
+        }
+      },
+      &quot;required&quot;: [
+        &quot;groupId&quot;,
+        &quot;membershipEpoch&quot;,
+        &quot;operationId&quot;,
+        &quot;confirmed&quot;
+      ],
+      &quot;additionalProperties&quot;: false
+    }
+  },
+  &quot;required&quot;: [
+    &quot;contractVersion&quot;,
+    &quot;requestId&quot;,
+    &quot;args&quot;
+  ],
+  &quot;additionalProperties&quot;: false
+}</code></pre><h3>Response</h3><pre><code>{
+  &quot;oneOf&quot;: [
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;contractVersion&quot;: {
+          &quot;const&quot;: &quot;MVP-C01-draft.1&quot;
+        },
+        &quot;requestId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;object&quot;,
+          &quot;properties&quot;: {
+            &quot;groupId&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+            },
+            &quot;operationId&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+            },
+            &quot;state&quot;: {
+              &quot;const&quot;: &quot;dissolved&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;groupId&quot;,
+            &quot;operationId&quot;,
+            &quot;state&quot;
+          ],
+          &quot;additionalProperties&quot;: false
+        }
+      },
+      &quot;required&quot;: [
+        &quot;contractVersion&quot;,
+        &quot;requestId&quot;,
+        &quot;data&quot;
+      ],
+      &quot;additionalProperties&quot;: false
+    },
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;contractVersion&quot;: {
+          &quot;const&quot;: &quot;MVP-C01-draft.1&quot;
+        },
+        &quot;requestId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;error&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Error&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;contractVersion&quot;,
+        &quot;requestId&quot;,
+        &quot;error&quot;
+      ],
+      &quot;additionalProperties&quot;: false
+    }
+  ]
+}</code></pre></div></details><details id="op-RevokeInvite" class="op"><summary><code>RevokeInvite</code> <span>WRITE · group · candidate-invite</span></summary><div class="op-body"><p>Request: <code>Request_RevokeInvite</code> · Response: <code>Response_RevokeInvite</code></p><h3>Request</h3><pre><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;contractVersion&quot;: {
+      &quot;const&quot;: &quot;MVP-C01-draft.1&quot;
+    },
+    &quot;requestId&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+    },
+    &quot;args&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;groupId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;membershipEpoch&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Epoch&quot;
+        },
+        &quot;operationId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;inviteId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;groupId&quot;,
+        &quot;membershipEpoch&quot;,
+        &quot;operationId&quot;,
+        &quot;inviteId&quot;
+      ],
+      &quot;additionalProperties&quot;: false
+    }
+  },
+  &quot;required&quot;: [
+    &quot;contractVersion&quot;,
+    &quot;requestId&quot;,
+    &quot;args&quot;
+  ],
+  &quot;additionalProperties&quot;: false
+}</code></pre><h3>Response</h3><pre><code>{
+  &quot;oneOf&quot;: [
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;contractVersion&quot;: {
+          &quot;const&quot;: &quot;MVP-C01-draft.1&quot;
+        },
+        &quot;requestId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;object&quot;,
+          &quot;properties&quot;: {
+            &quot;groupId&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+            },
+            &quot;membershipEpoch&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/Epoch&quot;
+            },
+            &quot;operationId&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+            },
+            &quot;inviteId&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+            },
+            &quot;state&quot;: {
+              &quot;const&quot;: &quot;revoked&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;groupId&quot;,
+            &quot;membershipEpoch&quot;,
+            &quot;operationId&quot;,
+            &quot;inviteId&quot;,
+            &quot;state&quot;
+          ],
+          &quot;additionalProperties&quot;: false
+        }
+      },
+      &quot;required&quot;: [
+        &quot;contractVersion&quot;,
+        &quot;requestId&quot;,
+        &quot;data&quot;
+      ],
+      &quot;additionalProperties&quot;: false
+    },
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;contractVersion&quot;: {
+          &quot;const&quot;: &quot;MVP-C01-draft.1&quot;
+        },
+        &quot;requestId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;error&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Error&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;contractVersion&quot;,
+        &quot;requestId&quot;,
+        &quot;error&quot;
+      ],
+      &quot;additionalProperties&quot;: false
+    }
+  ]
+}</code></pre></div></details><details id="op-PrepareMedia" class="op"><summary><code>PrepareMedia</code> <span>WRITE · group · core</span></summary><div class="op-body"><p>Request: <code>Request_PrepareMedia</code> · Response: <code>Response_PrepareMedia</code></p><h3>Request</h3><pre><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;contractVersion&quot;: {
+      &quot;const&quot;: &quot;MVP-C01-draft.1&quot;
+    },
+    &quot;requestId&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+    },
+    &quot;args&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;groupId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;membershipEpoch&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Epoch&quot;
+        },
+        &quot;operationId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;kind&quot;: {
+          &quot;const&quot;: &quot;PHOTO&quot;
+        },
+        &quot;contentType&quot;: {
+          &quot;enum&quot;: [
+            &quot;image/jpeg&quot;,
+            &quot;image/png&quot;,
+            &quot;image/webp&quot;
+          ]
+        },
+        &quot;byteLength&quot;: {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;minimum&quot;: 1,
+          &quot;maximum&quot;: 9007199254740991
+        },
+        &quot;sha256&quot;: {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;pattern&quot;: &quot;^[a-f0-9]{64}(?![\\s\\S])&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;groupId&quot;,
+        &quot;membershipEpoch&quot;,
+        &quot;operationId&quot;,
+        &quot;kind&quot;,
+        &quot;contentType&quot;,
+        &quot;byteLength&quot;,
+        &quot;sha256&quot;
+      ],
+      &quot;additionalProperties&quot;: false
+    }
+  },
+  &quot;required&quot;: [
+    &quot;contractVersion&quot;,
+    &quot;requestId&quot;,
+    &quot;args&quot;
+  ],
+  &quot;additionalProperties&quot;: false
+}</code></pre><h3>Response</h3><pre><code>{
+  &quot;oneOf&quot;: [
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;contractVersion&quot;: {
+          &quot;const&quot;: &quot;MVP-C01-draft.1&quot;
+        },
+        &quot;requestId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;object&quot;,
+          &quot;properties&quot;: {
+            &quot;groupId&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+            },
+            &quot;membershipEpoch&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/Epoch&quot;
+            },
+            &quot;operationId&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+            },
+            &quot;mediaId&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+            },
+            &quot;uploadRef&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/Opaque&quot;
+            },
+            &quot;expiresAt&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/Time&quot;
+            },
+            &quot;state&quot;: {
+              &quot;const&quot;: &quot;prepared&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;groupId&quot;,
+            &quot;membershipEpoch&quot;,
+            &quot;operationId&quot;,
+            &quot;mediaId&quot;,
+            &quot;uploadRef&quot;,
+            &quot;expiresAt&quot;,
+            &quot;state&quot;
+          ],
+          &quot;additionalProperties&quot;: false
+        }
+      },
+      &quot;required&quot;: [
+        &quot;contractVersion&quot;,
+        &quot;requestId&quot;,
+        &quot;data&quot;
+      ],
+      &quot;additionalProperties&quot;: false
+    },
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;contractVersion&quot;: {
+          &quot;const&quot;: &quot;MVP-C01-draft.1&quot;
+        },
+        &quot;requestId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;error&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Error&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;contractVersion&quot;,
+        &quot;requestId&quot;,
+        &quot;error&quot;
+      ],
+      &quot;additionalProperties&quot;: false
+    }
+  ]
+}</code></pre></div></details><details id="op-PublishPost" class="op"><summary><code>PublishPost</code> <span>WRITE · group · core</span></summary><div class="op-body"><p>Request: <code>Request_PublishPost</code> · Response: <code>Response_PublishPost</code></p><h3>Request</h3><pre><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;contractVersion&quot;: {
+      &quot;const&quot;: &quot;MVP-C01-draft.1&quot;
+    },
+    &quot;requestId&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+    },
+    &quot;args&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;groupId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;membershipEpoch&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Epoch&quot;
+        },
+        &quot;operationId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;kind&quot;: {
+          &quot;const&quot;: &quot;PHOTO&quot;
+        },
+        &quot;mediaId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;groupId&quot;,
+        &quot;membershipEpoch&quot;,
+        &quot;operationId&quot;,
+        &quot;kind&quot;,
+        &quot;mediaId&quot;
+      ],
+      &quot;additionalProperties&quot;: false
+    }
+  },
+  &quot;required&quot;: [
+    &quot;contractVersion&quot;,
+    &quot;requestId&quot;,
+    &quot;args&quot;
+  ],
+  &quot;additionalProperties&quot;: false
+}</code></pre><h3>Response</h3><pre><code>{
+  &quot;oneOf&quot;: [
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;contractVersion&quot;: {
+          &quot;const&quot;: &quot;MVP-C01-draft.1&quot;
+        },
+        &quot;requestId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;object&quot;,
+          &quot;properties&quot;: {
+            &quot;groupId&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+            },
+            &quot;membershipEpoch&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/Epoch&quot;
+            },
+            &quot;operationId&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+            },
+            &quot;post&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/Post&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;groupId&quot;,
+            &quot;membershipEpoch&quot;,
+            &quot;operationId&quot;,
+            &quot;post&quot;
+          ],
+          &quot;additionalProperties&quot;: false
+        }
+      },
+      &quot;required&quot;: [
+        &quot;contractVersion&quot;,
+        &quot;requestId&quot;,
+        &quot;data&quot;
+      ],
+      &quot;additionalProperties&quot;: false
+    },
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;contractVersion&quot;: {
+          &quot;const&quot;: &quot;MVP-C01-draft.1&quot;
+        },
+        &quot;requestId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;error&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Error&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;contractVersion&quot;,
+        &quot;requestId&quot;,
+        &quot;error&quot;
+      ],
+      &quot;additionalProperties&quot;: false
+    }
+  ]
+}</code></pre></div></details><details id="op-ListGroupPosts" class="op"><summary><code>ListGroupPosts</code> <span>READ · group · core</span></summary><div class="op-body"><p>Request: <code>Request_ListGroupPosts</code> · Response: <code>Response_ListGroupPosts</code></p><h3>Request</h3><pre><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;contractVersion&quot;: {
+      &quot;const&quot;: &quot;MVP-C01-draft.1&quot;
+    },
+    &quot;requestId&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+    },
+    &quot;args&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;groupId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;membershipEpoch&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Epoch&quot;
+        },
+        &quot;cursor&quot;: {
+          &quot;anyOf&quot;: [
+            {
+              &quot;$ref&quot;: &quot;#/$defs/Opaque&quot;
+            },
+            {
+              &quot;type&quot;: &quot;null&quot;
+            }
+          ]
+        },
+        &quot;limit&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/PageLimit&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;groupId&quot;,
+        &quot;membershipEpoch&quot;,
+        &quot;cursor&quot;,
+        &quot;limit&quot;
+      ],
+      &quot;additionalProperties&quot;: false
+    }
+  },
+  &quot;required&quot;: [
+    &quot;contractVersion&quot;,
+    &quot;requestId&quot;,
+    &quot;args&quot;
+  ],
+  &quot;additionalProperties&quot;: false
+}</code></pre><h3>Response</h3><pre><code>{
+  &quot;oneOf&quot;: [
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;contractVersion&quot;: {
+          &quot;const&quot;: &quot;MVP-C01-draft.1&quot;
+        },
+        &quot;requestId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;object&quot;,
+          &quot;properties&quot;: {
+            &quot;groupId&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+            },
+            &quot;membershipEpoch&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/Epoch&quot;
+            },
+            &quot;items&quot;: {
+              &quot;type&quot;: &quot;array&quot;,
+              &quot;items&quot;: {
+                &quot;$ref&quot;: &quot;#/$defs/Post&quot;
+              },
+              &quot;maxItems&quot;: 100
+            },
+            &quot;nextCursor&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;$ref&quot;: &quot;#/$defs/Opaque&quot;
+                },
+                {
+                  &quot;type&quot;: &quot;null&quot;
+                }
+              ]
+            }
+          },
+          &quot;required&quot;: [
+            &quot;groupId&quot;,
+            &quot;membershipEpoch&quot;,
+            &quot;items&quot;,
+            &quot;nextCursor&quot;
+          ],
+          &quot;additionalProperties&quot;: false
+        }
+      },
+      &quot;required&quot;: [
+        &quot;contractVersion&quot;,
+        &quot;requestId&quot;,
+        &quot;data&quot;
+      ],
+      &quot;additionalProperties&quot;: false
+    },
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;contractVersion&quot;: {
+          &quot;const&quot;: &quot;MVP-C01-draft.1&quot;
+        },
+        &quot;requestId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;error&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Error&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;contractVersion&quot;,
+        &quot;requestId&quot;,
+        &quot;error&quot;
+      ],
+      &quot;additionalProperties&quot;: false
+    }
+  ]
+}</code></pre></div></details><details id="op-GetPost" class="op"><summary><code>GetPost</code> <span>READ · group · core</span></summary><div class="op-body"><p>Request: <code>Request_GetPost</code> · Response: <code>Response_GetPost</code></p><h3>Request</h3><pre><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;contractVersion&quot;: {
+      &quot;const&quot;: &quot;MVP-C01-draft.1&quot;
+    },
+    &quot;requestId&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+    },
+    &quot;args&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;groupId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;membershipEpoch&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Epoch&quot;
+        },
+        &quot;postId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;groupId&quot;,
+        &quot;membershipEpoch&quot;,
+        &quot;postId&quot;
+      ],
+      &quot;additionalProperties&quot;: false
+    }
+  },
+  &quot;required&quot;: [
+    &quot;contractVersion&quot;,
+    &quot;requestId&quot;,
+    &quot;args&quot;
+  ],
+  &quot;additionalProperties&quot;: false
+}</code></pre><h3>Response</h3><pre><code>{
+  &quot;oneOf&quot;: [
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;contractVersion&quot;: {
+          &quot;const&quot;: &quot;MVP-C01-draft.1&quot;
+        },
+        &quot;requestId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;object&quot;,
+          &quot;properties&quot;: {
+            &quot;groupId&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+            },
+            &quot;membershipEpoch&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/Epoch&quot;
+            },
+            &quot;post&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/Post&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;groupId&quot;,
+            &quot;membershipEpoch&quot;,
+            &quot;post&quot;
+          ],
+          &quot;additionalProperties&quot;: false
+        }
+      },
+      &quot;required&quot;: [
+        &quot;contractVersion&quot;,
+        &quot;requestId&quot;,
+        &quot;data&quot;
+      ],
+      &quot;additionalProperties&quot;: false
+    },
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;contractVersion&quot;: {
+          &quot;const&quot;: &quot;MVP-C01-draft.1&quot;
+        },
+        &quot;requestId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;error&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Error&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;contractVersion&quot;,
+        &quot;requestId&quot;,
+        &quot;error&quot;
+      ],
+      &quot;additionalProperties&quot;: false
+    }
+  ]
+}</code></pre></div></details><details id="op-GetMedia" class="op"><summary><code>GetMedia</code> <span>READ · group · core</span></summary><div class="op-body"><p>Request: <code>Request_GetMedia</code> · Response: <code>Response_GetMedia</code></p><h3>Request</h3><pre><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;contractVersion&quot;: {
+      &quot;const&quot;: &quot;MVP-C01-draft.1&quot;
+    },
+    &quot;requestId&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+    },
+    &quot;args&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;groupId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;membershipEpoch&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Epoch&quot;
+        },
+        &quot;postId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;mediaId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;variant&quot;: {
+          &quot;enum&quot;: [
+            &quot;thumbnail&quot;,
+            &quot;original&quot;
+          ]
+        }
+      },
+      &quot;required&quot;: [
+        &quot;groupId&quot;,
+        &quot;membershipEpoch&quot;,
+        &quot;postId&quot;,
+        &quot;mediaId&quot;,
+        &quot;variant&quot;
+      ],
+      &quot;additionalProperties&quot;: false
+    }
+  },
+  &quot;required&quot;: [
+    &quot;contractVersion&quot;,
+    &quot;requestId&quot;,
+    &quot;args&quot;
+  ],
+  &quot;additionalProperties&quot;: false
+}</code></pre><h3>Response</h3><pre><code>{
+  &quot;oneOf&quot;: [
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;contractVersion&quot;: {
+          &quot;const&quot;: &quot;MVP-C01-draft.1&quot;
+        },
+        &quot;requestId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;data&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/MediaResult&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;contractVersion&quot;,
+        &quot;requestId&quot;,
+        &quot;data&quot;
+      ],
+      &quot;additionalProperties&quot;: false
+    },
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;contractVersion&quot;: {
+          &quot;const&quot;: &quot;MVP-C01-draft.1&quot;
+        },
+        &quot;requestId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;error&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Error&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;contractVersion&quot;,
+        &quot;requestId&quot;,
+        &quot;error&quot;
+      ],
+      &quot;additionalProperties&quot;: false
+    }
+  ]
+}</code></pre></div></details><details id="op-HideForSelf" class="op"><summary><code>HideForSelf</code> <span>WRITE · group · core</span></summary><div class="op-body"><p>Request: <code>Request_HideForSelf</code> · Response: <code>Response_HideForSelf</code></p><h3>Request</h3><pre><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;contractVersion&quot;: {
+      &quot;const&quot;: &quot;MVP-C01-draft.1&quot;
+    },
+    &quot;requestId&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+    },
+    &quot;args&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;groupId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;membershipEpoch&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Epoch&quot;
+        },
+        &quot;operationId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;postId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;groupId&quot;,
+        &quot;membershipEpoch&quot;,
+        &quot;operationId&quot;,
+        &quot;postId&quot;
+      ],
+      &quot;additionalProperties&quot;: false
+    }
+  },
+  &quot;required&quot;: [
+    &quot;contractVersion&quot;,
+    &quot;requestId&quot;,
+    &quot;args&quot;
+  ],
+  &quot;additionalProperties&quot;: false
+}</code></pre><h3>Response</h3><pre><code>{
+  &quot;oneOf&quot;: [
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;contractVersion&quot;: {
+          &quot;const&quot;: &quot;MVP-C01-draft.1&quot;
+        },
+        &quot;requestId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;object&quot;,
+          &quot;properties&quot;: {
+            &quot;groupId&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+            },
+            &quot;membershipEpoch&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/Epoch&quot;
+            },
+            &quot;operationId&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+            },
+            &quot;postId&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+            },
+            &quot;state&quot;: {
+              &quot;const&quot;: &quot;hidden&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;groupId&quot;,
+            &quot;membershipEpoch&quot;,
+            &quot;operationId&quot;,
+            &quot;postId&quot;,
+            &quot;state&quot;
+          ],
+          &quot;additionalProperties&quot;: false
+        }
+      },
+      &quot;required&quot;: [
+        &quot;contractVersion&quot;,
+        &quot;requestId&quot;,
+        &quot;data&quot;
+      ],
+      &quot;additionalProperties&quot;: false
+    },
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;contractVersion&quot;: {
+          &quot;const&quot;: &quot;MVP-C01-draft.1&quot;
+        },
+        &quot;requestId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;error&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Error&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;contractVersion&quot;,
+        &quot;requestId&quot;,
+        &quot;error&quot;
+      ],
+      &quot;additionalProperties&quot;: false
+    }
+  ]
+}</code></pre></div></details><details id="op-WithdrawPost" class="op"><summary><code>WithdrawPost</code> <span>WRITE · group · core</span></summary><div class="op-body"><p>Request: <code>Request_WithdrawPost</code> · Response: <code>Response_WithdrawPost</code></p><h3>Request</h3><pre><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;contractVersion&quot;: {
+      &quot;const&quot;: &quot;MVP-C01-draft.1&quot;
+    },
+    &quot;requestId&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+    },
+    &quot;args&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;groupId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;membershipEpoch&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Epoch&quot;
+        },
+        &quot;operationId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;postId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;groupId&quot;,
+        &quot;membershipEpoch&quot;,
+        &quot;operationId&quot;,
+        &quot;postId&quot;
+      ],
+      &quot;additionalProperties&quot;: false
+    }
+  },
+  &quot;required&quot;: [
+    &quot;contractVersion&quot;,
+    &quot;requestId&quot;,
+    &quot;args&quot;
+  ],
+  &quot;additionalProperties&quot;: false
+}</code></pre><h3>Response</h3><pre><code>{
+  &quot;oneOf&quot;: [
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;contractVersion&quot;: {
+          &quot;const&quot;: &quot;MVP-C01-draft.1&quot;
+        },
+        &quot;requestId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;object&quot;,
+          &quot;properties&quot;: {
+            &quot;groupId&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+            },
+            &quot;membershipEpoch&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/Epoch&quot;
+            },
+            &quot;operationId&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+            },
+            &quot;postId&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+            },
+            &quot;state&quot;: {
+              &quot;const&quot;: &quot;withdrawn&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;groupId&quot;,
+            &quot;membershipEpoch&quot;,
+            &quot;operationId&quot;,
+            &quot;postId&quot;,
+            &quot;state&quot;
+          ],
+          &quot;additionalProperties&quot;: false
+        }
+      },
+      &quot;required&quot;: [
+        &quot;contractVersion&quot;,
+        &quot;requestId&quot;,
+        &quot;data&quot;
+      ],
+      &quot;additionalProperties&quot;: false
+    },
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;contractVersion&quot;: {
+          &quot;const&quot;: &quot;MVP-C01-draft.1&quot;
+        },
+        &quot;requestId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;error&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Error&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;contractVersion&quot;,
+        &quot;requestId&quot;,
+        &quot;error&quot;
+      ],
+      &quot;additionalProperties&quot;: false
+    }
+  ]
+}</code></pre></div></details><details id="op-GetActiveGroupFeed" class="op"><summary><code>GetActiveGroupFeed</code> <span>READ · group · core</span></summary><div class="op-body"><p>Request: <code>Request_GetActiveGroupFeed</code> · Response: <code>Response_GetActiveGroupFeed</code></p><h3>Request</h3><pre><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;contractVersion&quot;: {
+      &quot;const&quot;: &quot;MVP-C01-draft.1&quot;
+    },
+    &quot;requestId&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+    },
+    &quot;args&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;groupId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;membershipEpoch&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Epoch&quot;
+        },
+        &quot;limit&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/PageLimit&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;groupId&quot;,
+        &quot;membershipEpoch&quot;,
+        &quot;limit&quot;
+      ],
+      &quot;additionalProperties&quot;: false
+    }
+  },
+  &quot;required&quot;: [
+    &quot;contractVersion&quot;,
+    &quot;requestId&quot;,
+    &quot;args&quot;
+  ],
+  &quot;additionalProperties&quot;: false
+}</code></pre><h3>Response</h3><pre><code>{
+  &quot;oneOf&quot;: [
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;contractVersion&quot;: {
+          &quot;const&quot;: &quot;MVP-C01-draft.1&quot;
+        },
+        &quot;requestId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;object&quot;,
+          &quot;properties&quot;: {
+            &quot;groupId&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+            },
+            &quot;membershipEpoch&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/Epoch&quot;
+            },
+            &quot;items&quot;: {
+              &quot;type&quot;: &quot;array&quot;,
+              &quot;items&quot;: {
+                &quot;$ref&quot;: &quot;#/$defs/Post&quot;
+              },
+              &quot;maxItems&quot;: 100
+            }
+          },
+          &quot;required&quot;: [
+            &quot;groupId&quot;,
+            &quot;membershipEpoch&quot;,
+            &quot;items&quot;
+          ],
+          &quot;additionalProperties&quot;: false
+        }
+      },
+      &quot;required&quot;: [
+        &quot;contractVersion&quot;,
+        &quot;requestId&quot;,
+        &quot;data&quot;
+      ],
+      &quot;additionalProperties&quot;: false
+    },
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;contractVersion&quot;: {
+          &quot;const&quot;: &quot;MVP-C01-draft.1&quot;
+        },
+        &quot;requestId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;error&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Error&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;contractVersion&quot;,
+        &quot;requestId&quot;,
+        &quot;error&quot;
+      ],
+      &quot;additionalProperties&quot;: false
+    }
+  ]
+}</code></pre></div></details><details id="op-SyncGroupState" class="op"><summary><code>SyncGroupState</code> <span>READ · group · core</span></summary><div class="op-body"><p>Request: <code>Request_SyncGroupState</code> · Response: <code>Response_SyncGroupState</code></p><h3>Request</h3><pre><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;contractVersion&quot;: {
+      &quot;const&quot;: &quot;MVP-C01-draft.1&quot;
+    },
+    &quot;requestId&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+    },
+    &quot;args&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;groupId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;membershipEpoch&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Epoch&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;groupId&quot;,
+        &quot;membershipEpoch&quot;
+      ],
+      &quot;additionalProperties&quot;: false
+    }
+  },
+  &quot;required&quot;: [
+    &quot;contractVersion&quot;,
+    &quot;requestId&quot;,
+    &quot;args&quot;
+  ],
+  &quot;additionalProperties&quot;: false
+}</code></pre><h3>Response</h3><pre><code>{
+  &quot;oneOf&quot;: [
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;contractVersion&quot;: {
+          &quot;const&quot;: &quot;MVP-C01-draft.1&quot;
+        },
+        &quot;requestId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;object&quot;,
+          &quot;properties&quot;: {
+            &quot;groupId&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+            },
+            &quot;membershipEpoch&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/Epoch&quot;
+            },
+            &quot;resetRequired&quot;: {
+              &quot;const&quot;: true
+            }
+          },
+          &quot;required&quot;: [
+            &quot;groupId&quot;,
+            &quot;membershipEpoch&quot;,
+            &quot;resetRequired&quot;
+          ],
+          &quot;additionalProperties&quot;: false
+        }
+      },
+      &quot;required&quot;: [
+        &quot;contractVersion&quot;,
+        &quot;requestId&quot;,
+        &quot;data&quot;
+      ],
+      &quot;additionalProperties&quot;: false
+    },
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;contractVersion&quot;: {
+          &quot;const&quot;: &quot;MVP-C01-draft.1&quot;
+        },
+        &quot;requestId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;error&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Error&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;contractVersion&quot;,
+        &quot;requestId&quot;,
+        &quot;error&quot;
+      ],
+      &quot;additionalProperties&quot;: false
+    }
+  ]
+}</code></pre></div></details><details id="op-ResolveOperation" class="op"><summary><code>ResolveOperation</code> <span>READ · account · core</span></summary><div class="op-body"><p>Request: <code>Request_ResolveOperation</code> · Response: <code>Response_ResolveOperation</code></p><h3>Request</h3><pre><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;contractVersion&quot;: {
+      &quot;const&quot;: &quot;MVP-C01-draft.1&quot;
+    },
+    &quot;requestId&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+    },
+    &quot;args&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;operationId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;originalOperation&quot;: {
+          &quot;enum&quot;: [
+            &quot;CreateGroup&quot;,
+            &quot;CreateInvite&quot;,
+            &quot;AcceptInvite&quot;,
+            &quot;LeaveGroup&quot;,
+            &quot;ProposeTransfer&quot;,
+            &quot;AcceptTransfer&quot;,
+            &quot;CancelTransfer&quot;,
+            &quot;DissolveGroup&quot;,
+            &quot;RevokeInvite&quot;,
+            &quot;PrepareMedia&quot;,
+            &quot;PublishPost&quot;,
+            &quot;HideForSelf&quot;,
+            &quot;WithdrawPost&quot;
+          ]
+        },
+        &quot;groupId&quot;: {
+          &quot;anyOf&quot;: [
+            {
+              &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+            },
+            {
+              &quot;type&quot;: &quot;null&quot;
+            }
+          ]
+        },
+        &quot;membershipEpoch&quot;: {
+          &quot;anyOf&quot;: [
+            {
+              &quot;$ref&quot;: &quot;#/$defs/Epoch&quot;
+            },
+            {
+              &quot;type&quot;: &quot;null&quot;
+            }
+          ]
+        }
+      },
+      &quot;required&quot;: [
+        &quot;operationId&quot;,
+        &quot;originalOperation&quot;,
+        &quot;groupId&quot;,
+        &quot;membershipEpoch&quot;
+      ],
+      &quot;additionalProperties&quot;: false
+    }
+  },
+  &quot;required&quot;: [
+    &quot;contractVersion&quot;,
+    &quot;requestId&quot;,
+    &quot;args&quot;
+  ],
+  &quot;additionalProperties&quot;: false
+}</code></pre><h3>Response</h3><pre><code>{
+  &quot;oneOf&quot;: [
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;contractVersion&quot;: {
+          &quot;const&quot;: &quot;MVP-C01-draft.1&quot;
+        },
+        &quot;requestId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;data&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/ResolveResult&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;contractVersion&quot;,
+        &quot;requestId&quot;,
+        &quot;data&quot;
+      ],
+      &quot;additionalProperties&quot;: false
+    },
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;contractVersion&quot;: {
+          &quot;const&quot;: &quot;MVP-C01-draft.1&quot;
+        },
+        &quot;requestId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;error&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Error&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;contractVersion&quot;,
+        &quot;requestId&quot;,
+        &quot;error&quot;
+      ],
+      &quot;additionalProperties&quot;: false
+    }
+  ]
+}</code></pre></div></details><h3>Referenced types</h3><details class="op"><summary><code>Id</code></summary><pre><code>{
+  &quot;type&quot;: &quot;string&quot;,
+  &quot;pattern&quot;: &quot;^[A-Za-z0-9_-]{1,128}(?![\\s\\S])&quot;
+}</code></pre></details><details class="op"><summary><code>Epoch</code></summary><pre><code>{
+  &quot;type&quot;: &quot;string&quot;,
+  &quot;pattern&quot;: &quot;^[A-Za-z0-9_-]{1,128}(?![\\s\\S])&quot;
+}</code></pre></details><details class="op"><summary><code>Opaque</code></summary><pre><code>{
+  &quot;type&quot;: &quot;string&quot;,
+  &quot;minLength&quot;: 1,
+  &quot;maxLength&quot;: 4096
+}</code></pre></details><details class="op"><summary><code>Time</code></summary><pre><code>{
+  &quot;type&quot;: &quot;string&quot;,
+  &quot;format&quot;: &quot;date-time&quot;,
+  &quot;pattern&quot;: &quot;^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$&quot;
+}</code></pre></details><details class="op"><summary><code>Revision</code></summary><pre><code>{
+  &quot;type&quot;: &quot;integer&quot;,
+  &quot;minimum&quot;: 1,
+  &quot;maximum&quot;: 9007199254740991
+}</code></pre></details><details class="op"><summary><code>PageLimit</code></summary><pre><code>{
+  &quot;type&quot;: &quot;integer&quot;,
+  &quot;minimum&quot;: 1,
+  &quot;maximum&quot;: 100
+}</code></pre></details><details class="op"><summary><code>GroupSummary</code></summary><pre><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;groupId&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+    },
+    &quot;membershipEpoch&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/Epoch&quot;
+    },
+    &quot;name&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;minLength&quot;: 1,
+      &quot;maxLength&quot;: 120
+    },
+    &quot;role&quot;: {
+      &quot;enum&quot;: [
+        &quot;owner&quot;,
+        &quot;member&quot;
+      ]
+    }
+  },
+  &quot;required&quot;: [
+    &quot;groupId&quot;,
+    &quot;membershipEpoch&quot;,
+    &quot;name&quot;,
+    &quot;role&quot;
+  ],
+  &quot;additionalProperties&quot;: false
+}</code></pre></details><details class="op"><summary><code>Post</code></summary><pre><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;postId&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+    },
+    &quot;groupId&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+    },
+    &quot;authorId&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+    },
+    &quot;kind&quot;: {
+      &quot;const&quot;: &quot;PHOTO&quot;
+    },
+    &quot;mediaId&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+    },
+    &quot;createdAt&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/Time&quot;
+    },
+    &quot;lastActivityAt&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/Time&quot;
+    },
+    &quot;revision&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/Revision&quot;
+    },
+    &quot;displayState&quot;: {
+      &quot;enum&quot;: [
+        &quot;available&quot;,
+        &quot;expired&quot;
+      ]
+    }
+  },
+  &quot;required&quot;: [
+    &quot;postId&quot;,
+    &quot;groupId&quot;,
+    &quot;authorId&quot;,
+    &quot;kind&quot;,
+    &quot;mediaId&quot;,
+    &quot;createdAt&quot;,
+    &quot;lastActivityAt&quot;,
+    &quot;revision&quot;,
+    &quot;displayState&quot;
+  ],
+  &quot;additionalProperties&quot;: false
+}</code></pre></details><details class="op"><summary><code>Session</code></summary><pre><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;accountId&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+    },
+    &quot;state&quot;: {
+      &quot;const&quot;: &quot;authenticated&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;accountId&quot;,
+    &quot;state&quot;
+  ],
+  &quot;additionalProperties&quot;: false
+}</code></pre></details><details class="op"><summary><code>Error</code></summary><pre><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;code&quot;: {
+      &quot;enum&quot;: [
+        &quot;NOT_AVAILABLE&quot;,
+        &quot;UNAUTHENTICATED&quot;,
+        &quot;RETRYABLE&quot;,
+        &quot;UNKNOWN_COMMIT&quot;,
+        &quot;CONFLICT&quot;,
+        &quot;INVALID_INPUT&quot;
+      ]
+    }
+  },
+  &quot;required&quot;: [
+    &quot;code&quot;
+  ],
+  &quot;additionalProperties&quot;: false
+}</code></pre></details><details class="op"><summary><code>MediaResult</code></summary><pre><code>{
+  &quot;oneOf&quot;: [
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;groupId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;membershipEpoch&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Epoch&quot;
+        },
+        &quot;postId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;mediaId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;variant&quot;: {
+          &quot;enum&quot;: [
+            &quot;thumbnail&quot;,
+            &quot;original&quot;
+          ]
+        },
+        &quot;state&quot;: {
+          &quot;const&quot;: &quot;available&quot;
+        },
+        &quot;resourceRef&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Opaque&quot;
+        },
+        &quot;expiresAt&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Time&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;groupId&quot;,
+        &quot;membershipEpoch&quot;,
+        &quot;postId&quot;,
+        &quot;mediaId&quot;,
+        &quot;variant&quot;,
+        &quot;state&quot;,
+        &quot;resourceRef&quot;,
+        &quot;expiresAt&quot;
+      ],
+      &quot;additionalProperties&quot;: false
+    },
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;groupId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;membershipEpoch&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Epoch&quot;
+        },
+        &quot;postId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;mediaId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        &quot;variant&quot;: {
+          &quot;enum&quot;: [
+            &quot;thumbnail&quot;,
+            &quot;original&quot;
+          ]
+        },
+        &quot;state&quot;: {
+          &quot;const&quot;: &quot;expired&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;groupId&quot;,
+        &quot;membershipEpoch&quot;,
+        &quot;postId&quot;,
+        &quot;mediaId&quot;,
+        &quot;variant&quot;,
+        &quot;state&quot;
+      ],
+      &quot;additionalProperties&quot;: false
+    }
+  ]
+}</code></pre></details><details class="op"><summary><code>ResolveResult</code></summary><pre><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;operationId&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+    },
+    &quot;originalOperation&quot;: {
+      &quot;enum&quot;: [
+        &quot;CreateGroup&quot;,
+        &quot;CreateInvite&quot;,
+        &quot;AcceptInvite&quot;,
+        &quot;LeaveGroup&quot;,
+        &quot;ProposeTransfer&quot;,
+        &quot;AcceptTransfer&quot;,
+        &quot;CancelTransfer&quot;,
+        &quot;DissolveGroup&quot;,
+        &quot;RevokeInvite&quot;,
+        &quot;PrepareMedia&quot;,
+        &quot;PublishPost&quot;,
+        &quot;HideForSelf&quot;,
+        &quot;WithdrawPost&quot;
+      ]
+    },
+    &quot;state&quot;: {
+      &quot;enum&quot;: [
+        &quot;committed&quot;,
+        &quot;unknown&quot;,
+        &quot;retry_same&quot;
+      ]
+    },
+    &quot;groupId&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/Id&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;membershipEpoch&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/Epoch&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    }
+  },
+  &quot;required&quot;: [
+    &quot;operationId&quot;,
+    &quot;originalOperation&quot;,
+    &quot;state&quot;,
+    &quot;groupId&quot;,
+    &quot;membershipEpoch&quot;
+  ],
+  &quot;additionalProperties&quot;: false
+}</code></pre></details><aside class="technical-note"><strong>ResolveOperation scope</strong><p>操作目錄分類為 account；除 CreateGroup / AcceptInvite 的受限未知群組查核，群組操作仍須原 groupId / epoch 並重新驗權。不得把 catalog 欄位理解為全域讀取權。</p></aside></section>
+<section id="dynamic" class="doc-section"><h2><span class="num">05</span>Dynamic architecture</h2><figure><div class="diagram-scroll"><svg viewBox="0 0 800 590" role="img" aria-label="UML sequence 風格 · PublishPost 與媒體前置流程（候選）" xmlns="http://www.w3.org/2000/svg"><defs><marker id="a800590" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#64748b"/></marker></defs><rect x="16" y="10" width="148" height="38" rx="5" fill="#e8eff7" stroke="#8496ad"/><text x="90" y="30" text-anchor="middle" font-size="13" font-weight="650" fill="#23364d">Client</text><rect x="221" y="10" width="148" height="38" rx="5" fill="#e8eff7" stroke="#8496ad"/><text x="295" y="30" text-anchor="middle" font-size="13" font-weight="650" fill="#23364d">API</text><rect x="426" y="10" width="148" height="38" rx="5" fill="#e8eff7" stroke="#8496ad"/><text x="500" y="30" text-anchor="middle" font-size="13" font-weight="650" fill="#23364d">DB</text><rect x="631" y="10" width="148" height="38" rx="5" fill="#e8eff7" stroke="#8496ad"/><text x="705" y="30" text-anchor="middle" font-size="13" font-weight="650" fill="#23364d">Storage</text><path d="M90 48V570" stroke="#94a3b8" stroke-dasharray="4 3"/><path d="M295 48V570" stroke="#94a3b8" stroke-dasharray="4 3"/><path d="M500 48V570" stroke="#94a3b8" stroke-dasharray="4 3"/><path d="M705 48V570" stroke="#94a3b8" stroke-dasharray="4 3"/><path d="M90 87H295" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#a800590)"/><text x="192.5" y="79" text-anchor="middle" font-size="10" fill="#334155">PrepareMedia (operationId, scope, digest)</text><path d="M295 134H500" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#a800590)"/><text x="397.5" y="126" text-anchor="middle" font-size="10" fill="#334155">BEGIN · reserve Media + receipt · COMMIT</text><path d="M295 181H90" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#a800590)"/><text x="192.5" y="173" text-anchor="middle" font-size="10" fill="#334155">mediaId + uploadRef</text><path d="M90 228H295" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#a800590)"/><text x="192.5" y="220" text-anchor="middle" font-size="10" fill="#334155">Upload bytes via controlled adapter</text><path d="M295 275H705" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#a800590)"/><text x="500" y="267" text-anchor="middle" font-size="10" fill="#334155">Write immutable key; verify actual bytes</text><path d="M295 322H500" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#a800590)"/><text x="397.5" y="314" text-anchor="middle" font-size="10" fill="#334155">CAS current attempt → verified</text><path d="M90 369H295" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#a800590)"/><text x="192.5" y="361" text-anchor="middle" font-size="10" fill="#334155">PublishPost (same intent on retry)</text><path d="M295 416H500" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#a800590)"/><text x="397.5" y="408" text-anchor="middle" font-size="10" fill="#334155">BEGIN · revalidate membership and lock media</text><path d="M295 463H500" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#a800590)"/><text x="397.5" y="455" text-anchor="middle" font-size="10" fill="#334155">Insert Post + attach Media + receipt · COMMIT</text><path d="M295 510H90" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#a800590)"/><text x="192.5" y="502" text-anchor="middle" font-size="10" fill="#334155">Committed response (or resolve unknown result)</text></svg></div><figcaption>UML sequence 風格 · PublishPost 與媒體前置流程（候選）</figcaption></figure><h3>Atomic commit boundaries</h3><div class="table-scroll"><table><thead><tr><th scope="col">Command</th><th scope="col">Same DB transaction</th></tr></thead><tbody><tr><td>CreateGroup</td><td>Group + initial owner Membership + receipt</td></tr><tr><td>AcceptInvite</td><td>consume Invitation + create Membership + receipt</td></tr><tr><td>PublishPost</td><td>verified Media → attached + Post + receipt</td></tr><tr><td>AcceptTransfer</td><td>proposal accepted + old/new role + governanceRevision + receipt</td></tr><tr><td>Leave / Dissolve</td><td>qualification / group invalidation + receipt</td></tr></tbody></table></div><aside class="technical-note"><strong>Failure semantics</strong><p>Remote Storage I/O is outside DB transaction. Lost commit response → resolve or retry same intent; no new operationId automatically. Receipt re-read is subject to current authorization.</p></aside></section>
+<section id="publish" class="doc-section"><h2><span class="num">06</span>State & synchronization</h2><figure><div class="diagram-scroll"><svg viewBox="0 0 800 400" role="img" aria-label="Media state machine · 內部狀態候選（不等同 wire enum）" xmlns="http://www.w3.org/2000/svg"><defs><marker id="a800400" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#64748b"/></marker></defs><rect x="10" y="30" width="175" height="45" rx="5" fill="#e8eff7" stroke="#8496ad"/><text x="97.5" y="50" text-anchor="middle" font-size="13" font-weight="650" fill="#23364d">prepared</text><rect x="210" y="30" width="175" height="45" rx="5" fill="#e8eff7" stroke="#8496ad"/><text x="297.5" y="50" text-anchor="middle" font-size="13" font-weight="650" fill="#23364d">upload_pending</text><rect x="410" y="30" width="175" height="45" rx="5" fill="#e8eff7" stroke="#8496ad"/><text x="497.5" y="50" text-anchor="middle" font-size="13" font-weight="650" fill="#23364d">verified</text><rect x="610" y="30" width="175" height="45" rx="5" fill="#e8eff7" stroke="#8496ad"/><text x="697.5" y="50" text-anchor="middle" font-size="13" font-weight="650" fill="#23364d">attached</text><rect x="610" y="135" width="175" height="45" rx="5" fill="#e8eff7" stroke="#8496ad"/><text x="697.5" y="155" text-anchor="middle" font-size="13" font-weight="650" fill="#23364d">retired</text><rect x="300" y="240" width="200" height="45" rx="5" fill="#e8eff7" stroke="#8496ad"/><text x="400" y="260" text-anchor="middle" font-size="13" font-weight="650" fill="#23364d">cleanup_claimed</text><rect x="300" y="340" width="200" height="45" rx="5" fill="#e8eff7" stroke="#8496ad"/><text x="400" y="360" text-anchor="middle" font-size="13" font-weight="650" fill="#23364d">deleted</text><path d="M185 52H210" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#a800400)"/><path d="M385 52H410" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#a800400)"/><path d="M585 52H610" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#a800400)"/><path d="M698 75V135" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#a800400)"/><path d="M98 75V210H340V240" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#a800400)"/><path d="M298 75V190H375V240" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#a800400)"/><path d="M498 75V190H435V240" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#a800400)"/><path d="M698 180V210H470V240" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#a800400)"/><path d="M400 285V340" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#a800400)"/></svg></div><figcaption>Media state machine · 內部狀態候選（不等同 wire enum）</figcaption></figure><div class="table-scroll"><table><thead><tr><th scope="col">From</th><th scope="col">To</th><th scope="col">Guard / effect</th></tr></thead><tbody><tr><td>prepared</td><td>upload_pending</td><td>reserve key + metadata + receipt</td></tr><tr><td>upload_pending</td><td>verified</td><td>actual bytes/type/digest/size; CAS current attempt</td></tr><tr><td>verified</td><td>attached</td><td>lock and reauthorize; Post + attachment + receipt in one transaction</td></tr><tr><td>prepared</td><td>cleanup_claimed</td><td>expired; no reference</td></tr><tr><td>upload_pending</td><td>cleanup_claimed</td><td>expired; no live lease; ambiguous remote writes reconciled</td></tr><tr><td>verified</td><td>cleanup_claimed</td><td>unattached; serialize with attach</td></tr><tr><td>attached</td><td>retired</td><td>approved withdrawal/retention policy; stop new lawful access</td></tr><tr><td>retired</td><td>cleanup_claimed</td><td>no lawful reference; retention satisfied</td></tr><tr><td>cleanup_claimed</td><td>deleted</td><td>confirmed object absent; idempotent delete; tombstone/reconciliation</td></tr></tbody></table></div><h3>Client intent and read context</h3><div class="table-scroll"><table><thead><tr><th scope="col">State / guard</th><th scope="col">Effect</th></tr></thead><tbody><tr><td>Local intent</td><td>Persist actor, group, membership epoch, operationId, args; not published</td></tr><tr><td>Pending / unknown</td><td>Retry same intent or resolve; unknown ≠ not committed</td></tr><tr><td>Committed</td><td>Effect receipt; separately re-read lawful projection</td></tr><tr><td>Context mismatch</td><td>Reject old session / group / epoch / query / request response</td></tr><tr><td>Known revoked</td><td>Invalidate affected authorized cache; no replay using old epoch</td></tr><tr><td>Offline</td><td>Only lawful cached data; cannot fetch unseen data or guarantee immediate remote revocation</td></tr></tbody></table></div><h3>Unresolved protocol decisions</h3><div class="table-scroll"><table><thead><tr><th scope="col">Current limitation</th><th scope="col">Candidate / constraint</th></tr></thead><tbody><tr><td>Media upload ambiguity</td><td>New attempt immutable key; same mediaId; only current attempt CAS verified; tombstone / rescan</td></tr><tr><td>Receipt retention</td><td>Finite detailed receipt + replay guard or server-verifiable intent expiry; no arbitrary reissue</td></tr><tr><td>Pagination</td><td>Scoped keyset cursor + stable ordering; timestamp alone does not guarantee snapshot</td></tr><tr><td>Invalidation granularity</td><td>draft.1 group-scoped NOT_AVAILABLE triggers group clear/recheck; resource-local cleanup needs explicit compatible version / adapter</td></tr></tbody></table></div></section>
+<section id="rights" class="doc-section"><h2><span class="num">07</span>Security architecture</h2><div class="table-scroll"><table><thead><tr><th scope="col">Principal / condition</th><th scope="col">Operation</th><th scope="col">Constraint</th></tr></thead><tbody><tr><td>Authenticated current member</td><td>Group read / feed</td><td>actor + current group membership + resource relation + hidden / state checks</td></tr><tr><td>Current authorized creator</td><td>Prepare / attach media</td><td>same group, creator, epoch, verified immutable asset</td></tr><tr><td>Post author</td><td>Withdraw</td><td>current policy / authorization; author rights after leaving unresolved</td></tr><tr><td>Recipient</td><td>HideForSelf</td><td>own recipient state only; no mutation of other readers</td></tr><tr><td>Current owner / target</td><td>Governance</td><td>governance policy candidate; epoch and revision check; explicit consent</td></tr><tr><td>Invalid / stale scope</td><td>Any protected operation</td><td>deny; no bearer / private resource existence leakage</td></tr><tr><td>API runtime</td><td>Domain SQL / Storage</td><td>least privilege; no client DB/Storage access; no BYPASSRLS</td></tr></tbody></table></div><h3>Trust boundary & credential handling</h3><div class="table-scroll"><table><thead><tr><th scope="col">Boundary</th><th scope="col">Rule</th></tr></thead><tbody><tr><td>JWT</td><td>verify issuer, signature, expiry, audience as applicable; derive actor from trusted claims</td></tr><tr><td>PostgreSQL</td><td>transaction-local trusted actor scope; pooled connection isolation; separate migration credentials</td></tr><tr><td>Private Storage</td><td>server-only credential; per-request authorized byte serving; no reusable public URL</td></tr><tr><td>Receipts & cursors</td><td>opaque scoped identifiers ≠ authorization; no plaintext bearer in logs or receipts</td></tr><tr><td>Recovery</td><td>fail closed when revocation or replay evidence insufficient</td></tr></tbody></table></div><aside class="technical-note"><strong>Security limitations</strong><p>已傳送位元、截圖、離線裝置上的舊像素不能保證遠端即時撤回；真正撤權窗口需環境實證。</p></aside></section>
+<section id="maintenance" class="doc-section"><h2><span class="num">08</span>Infrastructure & unresolved decisions</h2><div class="table-scroll"><table><thead><tr><th scope="col">Concern</th><th scope="col">Current direction / candidate</th><th scope="col">Not specified</th></tr></thead><tbody><tr><td>Runtime</td><td>single modular API + maintenance command</td><td>service language, hosting, capacity</td></tr><tr><td>Database</td><td>PostgreSQL; restricted runtime role</td><td>DDL, isolation/locking evidence, migration</td></tr><tr><td>Media</td><td>private Storage; immutable objects</td><td>upload size / lease / retention numbers</td></tr><tr><td>Recovery</td><td>DB + object restore; independent revocation / replay evidence; recovery fence</td><td>RPO/RTO and provider guarantees</td></tr><tr><td>Client sync</td><td>local-first; Widget platform schedule</td><td>offline window, refresh timing, conflict policy</td></tr></tbody></table></div><aside class="technical-note"><strong>Scope boundary</strong><p>MoodEntry、留言、主題、Tag 等後續擴充尚無共同確認契約；保留於功能設計，不預造 schema、route 或實體表。技術文件只維護現有可確定的設計及明示候選。</p></aside></section>
+<footer class="footer">Nooki · Backend design documentation · R5</footer></main></div><script type="application/json" id="contractData">{"operations":{"version":"MVP-C01-draft.1","operations":{"ListGroups":{"nsd":"IF-GROUP-LIST","kind":"read","scope":"account","policy":"core","requestDef":"Request_ListGroups","responseDef":"Response_ListGroups"},"CreateGroup":{"nsd":"IF-GROUP-CREATE","kind":"write","scope":"account","policy":"core","requestDef":"Request_CreateGroup","responseDef":"Response_CreateGroup"},"CreateInvite":{"nsd":"IF-INV","kind":"write","scope":"group","policy":"personal-invite","requestDef":"Request_CreateInvite","responseDef":"Response_CreateInvite"},"PreviewInvite":{"nsd":"IF-INV","kind":"read","scope":"account","policy":"personal-invite","requestDef":"Request_PreviewInvite","responseDef":"Response_PreviewInvite"},"AcceptInvite":{"nsd":"IF-INV","kind":"write","scope":"account","policy":"personal-invite","requestDef":"Request_AcceptInvite","responseDef":"Response_AcceptInvite"},"LeaveGroup":{"nsd":"IF-LEAVE","kind":"write","scope":"group","policy":"core","requestDef":"Request_LeaveGroup","responseDef":"Response_LeaveGroup"},"ProposeTransfer":{"nsd":"IF-GOV","kind":"write","scope":"group","policy":"personal-governance","requestDef":"Request_ProposeTransfer","responseDef":"Response_ProposeTransfer"},"AcceptTransfer":{"nsd":"IF-GOV","kind":"write","scope":"group","policy":"personal-governance","requestDef":"Request_AcceptTransfer","responseDef":"Response_AcceptTransfer"},"CancelTransfer":{"nsd":"IF-GOV","kind":"write","scope":"group","policy":"candidate-governance","requestDef":"Request_CancelTransfer","responseDef":"Response_CancelTransfer"},"DissolveGroup":{"nsd":"IF-GOV","kind":"write","scope":"group","policy":"personal-governance","requestDef":"Request_DissolveGroup","responseDef":"Response_DissolveGroup"},"RevokeInvite":{"nsd":"IF-INV","kind":"write","scope":"group","policy":"candidate-invite","requestDef":"Request_RevokeInvite","responseDef":"Response_RevokeInvite"},"PrepareMedia":{"nsd":"IF-PHOTO","kind":"write","scope":"group","policy":"core","requestDef":"Request_PrepareMedia","responseDef":"Response_PrepareMedia"},"PublishPost":{"nsd":"IF-PHOTO","kind":"write","scope":"group","policy":"core","requestDef":"Request_PublishPost","responseDef":"Response_PublishPost"},"ListGroupPosts":{"nsd":"IF-HISTORY","kind":"read","scope":"group","policy":"core","requestDef":"Request_ListGroupPosts","responseDef":"Response_ListGroupPosts"},"GetPost":{"nsd":"IF-HISTORY","kind":"read","scope":"group","policy":"core","requestDef":"Request_GetPost","responseDef":"Response_GetPost"},"GetMedia":{"nsd":"IF-GET-MEDIA","kind":"read","scope":"group","policy":"core","requestDef":"Request_GetMedia","responseDef":"Response_GetMedia"},"HideForSelf":{"nsd":"IF-HIDE","kind":"write","scope":"group","policy":"core","requestDef":"Request_HideForSelf","responseDef":"Response_HideForSelf"},"WithdrawPost":{"nsd":"IF-WITHDRAW","kind":"write","scope":"group","policy":"core","requestDef":"Request_WithdrawPost","responseDef":"Response_WithdrawPost"},"GetActiveGroupFeed":{"nsd":"IF-FEED","kind":"read","scope":"group","policy":"core","requestDef":"Request_GetActiveGroupFeed","responseDef":"Response_GetActiveGroupFeed"},"SyncGroupState":{"nsd":"IF-SYNC","kind":"read","scope":"group","policy":"core","requestDef":"Request_SyncGroupState","responseDef":"Response_SyncGroupState"},"ResolveOperation":{"nsd":"IF-RESOLVE","kind":"read","scope":"account","policy":"core","requestDef":"Request_ResolveOperation","responseDef":"Response_ResolveOperation"}}},"schema":{"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"urn:nooki:mvp-c01:draft-1","title":"MVP-C01-draft.1","$defs":{"Id":{"type":"string","pattern":"^[A-Za-z0-9_-]{1,128}(?![\\s\\S])"},"Epoch":{"type":"string","pattern":"^[A-Za-z0-9_-]{1,128}(?![\\s\\S])"},"Opaque":{"type":"string","minLength":1,"maxLength":4096},"Time":{"type":"string","format":"date-time","pattern":"^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$"},"Revision":{"type":"integer","minimum":1,"maximum":9007199254740991},"PageLimit":{"type":"integer","minimum":1,"maximum":100},"GroupSummary":{"type":"object","properties":{"groupId":{"$ref":"#/$defs/Id"},"membershipEpoch":{"$ref":"#/$defs/Epoch"},"name":{"type":"string","minLength":1,"maxLength":120},"role":{"enum":["owner","member"]}},"required":["groupId","membershipEpoch","name","role"],"additionalProperties":false},"Post":{"type":"object","properties":{"postId":{"$ref":"#/$defs/Id"},"groupId":{"$ref":"#/$defs/Id"},"authorId":{"$ref":"#/$defs/Id"},"kind":{"const":"PHOTO"},"mediaId":{"$ref":"#/$defs/Id"},"createdAt":{"$ref":"#/$defs/Time"},"lastActivityAt":{"$ref":"#/$defs/Time"},"revision":{"$ref":"#/$defs/Revision"},"displayState":{"enum":["available","expired"]}},"required":["postId","groupId","authorId","kind","mediaId","createdAt","lastActivityAt","revision","displayState"],"additionalProperties":false},"Session":{"type":"object","properties":{"accountId":{"$ref":"#/$defs/Id"},"state":{"const":"authenticated"}},"required":["accountId","state"],"additionalProperties":false},"Error":{"type":"object","properties":{"code":{"enum":["NOT_AVAILABLE","UNAUTHENTICATED","RETRYABLE","UNKNOWN_COMMIT","CONFLICT","INVALID_INPUT"]}},"required":["code"],"additionalProperties":false},"MediaResult":{"oneOf":[{"type":"object","properties":{"groupId":{"$ref":"#/$defs/Id"},"membershipEpoch":{"$ref":"#/$defs/Epoch"},"postId":{"$ref":"#/$defs/Id"},"mediaId":{"$ref":"#/$defs/Id"},"variant":{"enum":["thumbnail","original"]},"state":{"const":"available"},"resourceRef":{"$ref":"#/$defs/Opaque"},"expiresAt":{"$ref":"#/$defs/Time"}},"required":["groupId","membershipEpoch","postId","mediaId","variant","state","resourceRef","expiresAt"],"additionalProperties":false},{"type":"object","properties":{"groupId":{"$ref":"#/$defs/Id"},"membershipEpoch":{"$ref":"#/$defs/Epoch"},"postId":{"$ref":"#/$defs/Id"},"mediaId":{"$ref":"#/$defs/Id"},"variant":{"enum":["thumbnail","original"]},"state":{"const":"expired"}},"required":["groupId","membershipEpoch","postId","mediaId","variant","state"],"additionalProperties":false}]},"Request_ListGroups":{"type":"object","properties":{"contractVersion":{"const":"MVP-C01-draft.1"},"requestId":{"$ref":"#/$defs/Id"},"args":{"type":"object","properties":{"cursor":{"anyOf":[{"$ref":"#/$defs/Opaque"},{"type":"null"}]},"limit":{"$ref":"#/$defs/PageLimit"}},"required":["cursor","limit"],"additionalProperties":false}},"required":["contractVersion","requestId","args"],"additionalProperties":false},"Response_ListGroups":{"oneOf":[{"type":"object","properties":{"contractVersion":{"const":"MVP-C01-draft.1"},"requestId":{"$ref":"#/$defs/Id"},"data":{"type":"object","properties":{"items":{"type":"array","items":{"$ref":"#/$defs/GroupSummary"},"maxItems":100},"nextCursor":{"anyOf":[{"$ref":"#/$defs/Opaque"},{"type":"null"}]}},"required":["items","nextCursor"],"additionalProperties":false}},"required":["contractVersion","requestId","data"],"additionalProperties":false},{"type":"object","properties":{"contractVersion":{"const":"MVP-C01-draft.1"},"requestId":{"$ref":"#/$defs/Id"},"error":{"$ref":"#/$defs/Error"}},"required":["contractVersion","requestId","error"],"additionalProperties":false}]},"Request_CreateGroup":{"type":"object","properties":{"contractVersion":{"const":"MVP-C01-draft.1"},"requestId":{"$ref":"#/$defs/Id"},"args":{"type":"object","properties":{"operationId":{"$ref":"#/$defs/Id"},"name":{"type":"string","minLength":1,"maxLength":120}},"required":["operationId","name"],"additionalProperties":false}},"required":["contractVersion","requestId","args"],"additionalProperties":false},"Response_CreateGroup":{"oneOf":[{"type":"object","properties":{"contractVersion":{"const":"MVP-C01-draft.1"},"requestId":{"$ref":"#/$defs/Id"},"data":{"type":"object","properties":{"operationId":{"$ref":"#/$defs/Id"},"group":{"$ref":"#/$defs/GroupSummary"}},"required":["operationId","group"],"additionalProperties":false}},"required":["contractVersion","requestId","data"],"additionalProperties":false},{"type":"object","properties":{"contractVersion":{"const":"MVP-C01-draft.1"},"requestId":{"$ref":"#/$defs/Id"},"error":{"$ref":"#/$defs/Error"}},"required":["contractVersion","requestId","error"],"additionalProperties":false}]},"Request_CreateInvite":{"type":"object","properties":{"contractVersion":{"const":"MVP-C01-draft.1"},"requestId":{"$ref":"#/$defs/Id"},"args":{"type":"object","properties":{"groupId":{"$ref":"#/$defs/Id"},"membershipEpoch":{"$ref":"#/$defs/Epoch"},"operationId":{"$ref":"#/$defs/Id"}},"required":["groupId","membershipEpoch","operationId"],"additionalProperties":false}},"required":["contractVersion","requestId","args"],"additionalProperties":false},"Response_CreateInvite":{"oneOf":[{"type":"object","properties":{"contractVersion":{"const":"MVP-C01-draft.1"},"requestId":{"$ref":"#/$defs/Id"},"data":{"type":"object","properties":{"groupId":{"$ref":"#/$defs/Id"},"membershipEpoch":{"$ref":"#/$defs/Epoch"},"operationId":{"$ref":"#/$defs/Id"},"inviteId":{"$ref":"#/$defs/Id"},"token":{"$ref":"#/$defs/Opaque"},"expiresAt":{"anyOf":[{"$ref":"#/$defs/Time"},{"type":"null"}]}},"required":["groupId","membershipEpoch","operationId","inviteId","token","expiresAt"],"additionalProperties":false}},"required":["contractVersion","requestId","data"],"additionalProperties":false},{"type":"object","properties":{"contractVersion":{"const":"MVP-C01-draft.1"},"requestId":{"$ref":"#/$defs/Id"},"error":{"$ref":"#/$defs/Error"}},"required":["contractVersion","requestId","error"],"additionalProperties":false}]},"Request_PreviewInvite":{"type":"object","properties":{"contractVersion":{"const":"MVP-C01-draft.1"},"requestId":{"$ref":"#/$defs/Id"},"args":{"type":"object","properties":{"token":{"$ref":"#/$defs/Opaque"}},"required":["token"],"additionalProperties":false}},"required":["contractVersion","requestId","args"],"additionalProperties":false},"Response_PreviewInvite":{"oneOf":[{"type":"object","properties":{"contractVersion":{"const":"MVP-C01-draft.1"},"requestId":{"$ref":"#/$defs/Id"},"data":{"type":"object","properties":{"state":{"const":"available"}},"required":["state"],"additionalProperties":false}},"required":["contractVersion","requestId","data"],"additionalProperties":false},{"type":"object","properties":{"contractVersion":{"const":"MVP-C01-draft.1"},"requestId":{"$ref":"#/$defs/Id"},"error":{"$ref":"#/$defs/Error"}},"required":["contractVersion","requestId","error"],"additionalProperties":false}]},"Request_AcceptInvite":{"type":"object","properties":{"contractVersion":{"const":"MVP-C01-draft.1"},"requestId":{"$ref":"#/$defs/Id"},"args":{"type":"object","properties":{"operationId":{"$ref":"#/$defs/Id"},"token":{"$ref":"#/$defs/Opaque"}},"required":["operationId","token"],"additionalProperties":false}},"required":["contractVersion","requestId","args"],"additionalProperties":false},"Response_AcceptInvite":{"oneOf":[{"type":"object","properties":{"contractVersion":{"const":"MVP-C01-draft.1"},"requestId":{"$ref":"#/$defs/Id"},"data":{"type":"object","properties":{"operationId":{"$ref":"#/$defs/Id"},"group":{"$ref":"#/$defs/GroupSummary"},"state":{"enum":["joined","already_member"]}},"required":["operationId","group","state"],"additionalProperties":false}},"required":["contractVersion","requestId","data"],"additionalProperties":false},{"type":"object","properties":{"contractVersion":{"const":"MVP-C01-draft.1"},"requestId":{"$ref":"#/$defs/Id"},"error":{"$ref":"#/$defs/Error"}},"required":["contractVersion","requestId","error"],"additionalProperties":false}]},"Request_LeaveGroup":{"type":"object","properties":{"contractVersion":{"const":"MVP-C01-draft.1"},"requestId":{"$ref":"#/$defs/Id"},"args":{"type":"object","properties":{"groupId":{"$ref":"#/$defs/Id"},"membershipEpoch":{"$ref":"#/$defs/Epoch"},"operationId":{"$ref":"#/$defs/Id"}},"required":["groupId","membershipEpoch","operationId"],"additionalProperties":false}},"required":["contractVersion","requestId","args"],"additionalProperties":false},"Response_LeaveGroup":{"oneOf":[{"type":"object","properties":{"contractVersion":{"const":"MVP-C01-draft.1"},"requestId":{"$ref":"#/$defs/Id"},"data":{"type":"object","properties":{"groupId":{"$ref":"#/$defs/Id"},"operationId":{"$ref":"#/$defs/Id"},"state":{"const":"left"}},"required":["groupId","operationId","state"],"additionalProperties":false}},"required":["contractVersion","requestId","data"],"additionalProperties":false},{"type":"object","properties":{"contractVersion":{"const":"MVP-C01-draft.1"},"requestId":{"$ref":"#/$defs/Id"},"error":{"$ref":"#/$defs/Error"}},"required":["contractVersion","requestId","error"],"additionalProperties":false}]},"Request_ProposeTransfer":{"type":"object","properties":{"contractVersion":{"const":"MVP-C01-draft.1"},"requestId":{"$ref":"#/$defs/Id"},"args":{"type":"object","properties":{"groupId":{"$ref":"#/$defs/Id"},"membershipEpoch":{"$ref":"#/$defs/Epoch"},"operationId":{"$ref":"#/$defs/Id"},"targetAccountId":{"$ref":"#/$defs/Id"},"targetMembershipEpoch":{"$ref":"#/$defs/Epoch"}},"required":["groupId","membershipEpoch","operationId","targetAccountId","targetMembershipEpoch"],"additionalProperties":false}},"required":["contractVersion","requestId","args"],"additionalProperties":false},"Response_ProposeTransfer":{"oneOf":[{"type":"object","properties":{"contractVersion":{"const":"MVP-C01-draft.1"},"requestId":{"$ref":"#/$defs/Id"},"data":{"type":"object","properties":{"groupId":{"$ref":"#/$defs/Id"},"membershipEpoch":{"$ref":"#/$defs/Epoch"},"operationId":{"$ref":"#/$defs/Id"},"proposalId":{"$ref":"#/$defs/Id"},"state":{"const":"proposed"}},"required":["groupId","membershipEpoch","operationId","proposalId","state"],"additionalProperties":false}},"required":["contractVersion","requestId","data"],"additionalProperties":false},{"type":"object","properties":{"contractVersion":{"const":"MVP-C01-draft.1"},"requestId":{"$ref":"#/$defs/Id"},"error":{"$ref":"#/$defs/Error"}},"required":["contractVersion","requestId","error"],"additionalProperties":false}]},"Request_AcceptTransfer":{"type":"object","properties":{"contractVersion":{"const":"MVP-C01-draft.1"},"requestId":{"$ref":"#/$defs/Id"},"args":{"type":"object","properties":{"groupId":{"$ref":"#/$defs/Id"},"membershipEpoch":{"$ref":"#/$defs/Epoch"},"operationId":{"$ref":"#/$defs/Id"},"proposalId":{"$ref":"#/$defs/Id"}},"required":["groupId","membershipEpoch","operationId","proposalId"],"additionalProperties":false}},"required":["contractVersion","requestId","args"],"additionalProperties":false},"Response_AcceptTransfer":{"oneOf":[{"type":"object","properties":{"contractVersion":{"const":"MVP-C01-draft.1"},"requestId":{"$ref":"#/$defs/Id"},"data":{"type":"object","properties":{"groupId":{"$ref":"#/$defs/Id"},"membershipEpoch":{"$ref":"#/$defs/Epoch"},"operationId":{"$ref":"#/$defs/Id"},"proposalId":{"$ref":"#/$defs/Id"},"role":{"const":"owner"}},"required":["groupId","membershipEpoch","operationId","proposalId","role"],"additionalProperties":false}},"required":["contractVersion","requestId","data"],"additionalProperties":false},{"type":"object","properties":{"contractVersion":{"const":"MVP-C01-draft.1"},"requestId":{"$ref":"#/$defs/Id"},"error":{"$ref":"#/$defs/Error"}},"required":["contractVersion","requestId","error"],"additionalProperties":false}]},"Request_CancelTransfer":{"type":"object","properties":{"contractVersion":{"const":"MVP-C01-draft.1"},"requestId":{"$ref":"#/$defs/Id"},"args":{"type":"object","properties":{"groupId":{"$ref":"#/$defs/Id"},"membershipEpoch":{"$ref":"#/$defs/Epoch"},"operationId":{"$ref":"#/$defs/Id"},"proposalId":{"$ref":"#/$defs/Id"}},"required":["groupId","membershipEpoch","operationId","proposalId"],"additionalProperties":false}},"required":["contractVersion","requestId","args"],"additionalProperties":false},"Response_CancelTransfer":{"oneOf":[{"type":"object","properties":{"contractVersion":{"const":"MVP-C01-draft.1"},"requestId":{"$ref":"#/$defs/Id"},"data":{"type":"object","properties":{"groupId":{"$ref":"#/$defs/Id"},"membershipEpoch":{"$ref":"#/$defs/Epoch"},"operationId":{"$ref":"#/$defs/Id"},"proposalId":{"$ref":"#/$defs/Id"},"state":{"const":"cancelled"}},"required":["groupId","membershipEpoch","operationId","proposalId","state"],"additionalProperties":false}},"required":["contractVersion","requestId","data"],"additionalProperties":false},{"type":"object","properties":{"contractVersion":{"const":"MVP-C01-draft.1"},"requestId":{"$ref":"#/$defs/Id"},"error":{"$ref":"#/$defs/Error"}},"required":["contractVersion","requestId","error"],"additionalProperties":false}]},"Request_DissolveGroup":{"type":"object","properties":{"contractVersion":{"const":"MVP-C01-draft.1"},"requestId":{"$ref":"#/$defs/Id"},"args":{"type":"object","properties":{"groupId":{"$ref":"#/$defs/Id"},"membershipEpoch":{"$ref":"#/$defs/Epoch"},"operationId":{"$ref":"#/$defs/Id"},"confirmed":{"const":true}},"required":["groupId","membershipEpoch","operationId","confirmed"],"additionalProperties":false}},"required":["contractVersion","requestId","args"],"additionalProperties":false},"Response_DissolveGroup":{"oneOf":[{"type":"object","properties":{"contractVersion":{"const":"MVP-C01-draft.1"},"requestId":{"$ref":"#/$defs/Id"},"data":{"type":"object","properties":{"groupId":{"$ref":"#/$defs/Id"},"operationId":{"$ref":"#/$defs/Id"},"state":{"const":"dissolved"}},"required":["groupId","operationId","state"],"additionalProperties":false}},"required":["contractVersion","requestId","data"],"additionalProperties":false},{"type":"object","properties":{"contractVersion":{"const":"MVP-C01-draft.1"},"requestId":{"$ref":"#/$defs/Id"},"error":{"$ref":"#/$defs/Error"}},"required":["contractVersion","requestId","error"],"additionalProperties":false}]},"Request_RevokeInvite":{"type":"object","properties":{"contractVersion":{"const":"MVP-C01-draft.1"},"requestId":{"$ref":"#/$defs/Id"},"args":{"type":"object","properties":{"groupId":{"$ref":"#/$defs/Id"},"membershipEpoch":{"$ref":"#/$defs/Epoch"},"operationId":{"$ref":"#/$defs/Id"},"inviteId":{"$ref":"#/$defs/Id"}},"required":["groupId","membershipEpoch","operationId","inviteId"],"additionalProperties":false}},"required":["contractVersion","requestId","args"],"additionalProperties":false},"Response_RevokeInvite":{"oneOf":[{"type":"object","properties":{"contractVersion":{"const":"MVP-C01-draft.1"},"requestId":{"$ref":"#/$defs/Id"},"data":{"type":"object","properties":{"groupId":{"$ref":"#/$defs/Id"},"membershipEpoch":{"$ref":"#/$defs/Epoch"},"operationId":{"$ref":"#/$defs/Id"},"inviteId":{"$ref":"#/$defs/Id"},"state":{"const":"revoked"}},"required":["groupId","membershipEpoch","operationId","inviteId","state"],"additionalProperties":false}},"required":["contractVersion","requestId","data"],"additionalProperties":false},{"type":"object","properties":{"contractVersion":{"const":"MVP-C01-draft.1"},"requestId":{"$ref":"#/$defs/Id"},"error":{"$ref":"#/$defs/Error"}},"required":["contractVersion","requestId","error"],"additionalProperties":false}]},"Request_PrepareMedia":{"type":"object","properties":{"contractVersion":{"const":"MVP-C01-draft.1"},"requestId":{"$ref":"#/$defs/Id"},"args":{"type":"object","properties":{"groupId":{"$ref":"#/$defs/Id"},"membershipEpoch":{"$ref":"#/$defs/Epoch"},"operationId":{"$ref":"#/$defs/Id"},"kind":{"const":"PHOTO"},"contentType":{"enum":["image/jpeg","image/png","image/webp"]},"byteLength":{"type":"integer","minimum":1,"maximum":9007199254740991},"sha256":{"type":"string","pattern":"^[a-f0-9]{64}(?![\\s\\S])"}},"required":["groupId","membershipEpoch","operationId","kind","contentType","byteLength","sha256"],"additionalProperties":false}},"required":["contractVersion","requestId","args"],"additionalProperties":false},"Response_PrepareMedia":{"oneOf":[{"type":"object","properties":{"contractVersion":{"const":"MVP-C01-draft.1"},"requestId":{"$ref":"#/$defs/Id"},"data":{"type":"object","properties":{"groupId":{"$ref":"#/$defs/Id"},"membershipEpoch":{"$ref":"#/$defs/Epoch"},"operationId":{"$ref":"#/$defs/Id"},"mediaId":{"$ref":"#/$defs/Id"},"uploadRef":{"$ref":"#/$defs/Opaque"},"expiresAt":{"$ref":"#/$defs/Time"},"state":{"const":"prepared"}},"required":["groupId","membershipEpoch","operationId","mediaId","uploadRef","expiresAt","state"],"additionalProperties":false}},"required":["contractVersion","requestId","data"],"additionalProperties":false},{"type":"object","properties":{"contractVersion":{"const":"MVP-C01-draft.1"},"requestId":{"$ref":"#/$defs/Id"},"error":{"$ref":"#/$defs/Error"}},"required":["contractVersion","requestId","error"],"additionalProperties":false}]},"Request_PublishPost":{"type":"object","properties":{"contractVersion":{"const":"MVP-C01-draft.1"},"requestId":{"$ref":"#/$defs/Id"},"args":{"type":"object","properties":{"groupId":{"$ref":"#/$defs/Id"},"membershipEpoch":{"$ref":"#/$defs/Epoch"},"operationId":{"$ref":"#/$defs/Id"},"kind":{"const":"PHOTO"},"mediaId":{"$ref":"#/$defs/Id"}},"required":["groupId","membershipEpoch","operationId","kind","mediaId"],"additionalProperties":false}},"required":["contractVersion","requestId","args"],"additionalProperties":false},"Response_PublishPost":{"oneOf":[{"type":"object","properties":{"contractVersion":{"const":"MVP-C01-draft.1"},"requestId":{"$ref":"#/$defs/Id"},"data":{"type":"object","properties":{"groupId":{"$ref":"#/$defs/Id"},"membershipEpoch":{"$ref":"#/$defs/Epoch"},"operationId":{"$ref":"#/$defs/Id"},"post":{"$ref":"#/$defs/Post"}},"required":["groupId","membershipEpoch","operationId","post"],"additionalProperties":false}},"required":["contractVersion","requestId","data"],"additionalProperties":false},{"type":"object","properties":{"contractVersion":{"const":"MVP-C01-draft.1"},"requestId":{"$ref":"#/$defs/Id"},"error":{"$ref":"#/$defs/Error"}},"required":["contractVersion","requestId","error"],"additionalProperties":false}]},"Request_ListGroupPosts":{"type":"object","properties":{"contractVersion":{"const":"MVP-C01-draft.1"},"requestId":{"$ref":"#/$defs/Id"},"args":{"type":"object","properties":{"groupId":{"$ref":"#/$defs/Id"},"membershipEpoch":{"$ref":"#/$defs/Epoch"},"cursor":{"anyOf":[{"$ref":"#/$defs/Opaque"},{"type":"null"}]},"limit":{"$ref":"#/$defs/PageLimit"}},"required":["groupId","membershipEpoch","cursor","limit"],"additionalProperties":false}},"required":["contractVersion","requestId","args"],"additionalProperties":false},"Response_ListGroupPosts":{"oneOf":[{"type":"object","properties":{"contractVersion":{"const":"MVP-C01-draft.1"},"requestId":{"$ref":"#/$defs/Id"},"data":{"type":"object","properties":{"groupId":{"$ref":"#/$defs/Id"},"membershipEpoch":{"$ref":"#/$defs/Epoch"},"items":{"type":"array","items":{"$ref":"#/$defs/Post"},"maxItems":100},"nextCursor":{"anyOf":[{"$ref":"#/$defs/Opaque"},{"type":"null"}]}},"required":["groupId","membershipEpoch","items","nextCursor"],"additionalProperties":false}},"required":["contractVersion","requestId","data"],"additionalProperties":false},{"type":"object","properties":{"contractVersion":{"const":"MVP-C01-draft.1"},"requestId":{"$ref":"#/$defs/Id"},"error":{"$ref":"#/$defs/Error"}},"required":["contractVersion","requestId","error"],"additionalProperties":false}]},"Request_GetPost":{"type":"object","properties":{"contractVersion":{"const":"MVP-C01-draft.1"},"requestId":{"$ref":"#/$defs/Id"},"args":{"type":"object","properties":{"groupId":{"$ref":"#/$defs/Id"},"membershipEpoch":{"$ref":"#/$defs/Epoch"},"postId":{"$ref":"#/$defs/Id"}},"required":["groupId","membershipEpoch","postId"],"additionalProperties":false}},"required":["contractVersion","requestId","args"],"additionalProperties":false},"Response_GetPost":{"oneOf":[{"type":"object","properties":{"contractVersion":{"const":"MVP-C01-draft.1"},"requestId":{"$ref":"#/$defs/Id"},"data":{"type":"object","properties":{"groupId":{"$ref":"#/$defs/Id"},"membershipEpoch":{"$ref":"#/$defs/Epoch"},"post":{"$ref":"#/$defs/Post"}},"required":["groupId","membershipEpoch","post"],"additionalProperties":false}},"required":["contractVersion","requestId","data"],"additionalProperties":false},{"type":"object","properties":{"contractVersion":{"const":"MVP-C01-draft.1"},"requestId":{"$ref":"#/$defs/Id"},"error":{"$ref":"#/$defs/Error"}},"required":["contractVersion","requestId","error"],"additionalProperties":false}]},"Request_GetMedia":{"type":"object","properties":{"contractVersion":{"const":"MVP-C01-draft.1"},"requestId":{"$ref":"#/$defs/Id"},"args":{"type":"object","properties":{"groupId":{"$ref":"#/$defs/Id"},"membershipEpoch":{"$ref":"#/$defs/Epoch"},"postId":{"$ref":"#/$defs/Id"},"mediaId":{"$ref":"#/$defs/Id"},"variant":{"enum":["thumbnail","original"]}},"required":["groupId","membershipEpoch","postId","mediaId","variant"],"additionalProperties":false}},"required":["contractVersion","requestId","args"],"additionalProperties":false},"Response_GetMedia":{"oneOf":[{"type":"object","properties":{"contractVersion":{"const":"MVP-C01-draft.1"},"requestId":{"$ref":"#/$defs/Id"},"data":{"$ref":"#/$defs/MediaResult"}},"required":["contractVersion","requestId","data"],"additionalProperties":false},{"type":"object","properties":{"contractVersion":{"const":"MVP-C01-draft.1"},"requestId":{"$ref":"#/$defs/Id"},"error":{"$ref":"#/$defs/Error"}},"required":["contractVersion","requestId","error"],"additionalProperties":false}]},"Request_HideForSelf":{"type":"object","properties":{"contractVersion":{"const":"MVP-C01-draft.1"},"requestId":{"$ref":"#/$defs/Id"},"args":{"type":"object","properties":{"groupId":{"$ref":"#/$defs/Id"},"membershipEpoch":{"$ref":"#/$defs/Epoch"},"operationId":{"$ref":"#/$defs/Id"},"postId":{"$ref":"#/$defs/Id"}},"required":["groupId","membershipEpoch","operationId","postId"],"additionalProperties":false}},"required":["contractVersion","requestId","args"],"additionalProperties":false},"Response_HideForSelf":{"oneOf":[{"type":"object","properties":{"contractVersion":{"const":"MVP-C01-draft.1"},"requestId":{"$ref":"#/$defs/Id"},"data":{"type":"object","properties":{"groupId":{"$ref":"#/$defs/Id"},"membershipEpoch":{"$ref":"#/$defs/Epoch"},"operationId":{"$ref":"#/$defs/Id"},"postId":{"$ref":"#/$defs/Id"},"state":{"const":"hidden"}},"required":["groupId","membershipEpoch","operationId","postId","state"],"additionalProperties":false}},"required":["contractVersion","requestId","data"],"additionalProperties":false},{"type":"object","properties":{"contractVersion":{"const":"MVP-C01-draft.1"},"requestId":{"$ref":"#/$defs/Id"},"error":{"$ref":"#/$defs/Error"}},"required":["contractVersion","requestId","error"],"additionalProperties":false}]},"Request_WithdrawPost":{"type":"object","properties":{"contractVersion":{"const":"MVP-C01-draft.1"},"requestId":{"$ref":"#/$defs/Id"},"args":{"type":"object","properties":{"groupId":{"$ref":"#/$defs/Id"},"membershipEpoch":{"$ref":"#/$defs/Epoch"},"operationId":{"$ref":"#/$defs/Id"},"postId":{"$ref":"#/$defs/Id"}},"required":["groupId","membershipEpoch","operationId","postId"],"additionalProperties":false}},"required":["contractVersion","requestId","args"],"additionalProperties":false},"Response_WithdrawPost":{"oneOf":[{"type":"object","properties":{"contractVersion":{"const":"MVP-C01-draft.1"},"requestId":{"$ref":"#/$defs/Id"},"data":{"type":"object","properties":{"groupId":{"$ref":"#/$defs/Id"},"membershipEpoch":{"$ref":"#/$defs/Epoch"},"operationId":{"$ref":"#/$defs/Id"},"postId":{"$ref":"#/$defs/Id"},"state":{"const":"withdrawn"}},"required":["groupId","membershipEpoch","operationId","postId","state"],"additionalProperties":false}},"required":["contractVersion","requestId","data"],"additionalProperties":false},{"type":"object","properties":{"contractVersion":{"const":"MVP-C01-draft.1"},"requestId":{"$ref":"#/$defs/Id"},"error":{"$ref":"#/$defs/Error"}},"required":["contractVersion","requestId","error"],"additionalProperties":false}]},"Request_GetActiveGroupFeed":{"type":"object","properties":{"contractVersion":{"const":"MVP-C01-draft.1"},"requestId":{"$ref":"#/$defs/Id"},"args":{"type":"object","properties":{"groupId":{"$ref":"#/$defs/Id"},"membershipEpoch":{"$ref":"#/$defs/Epoch"},"limit":{"$ref":"#/$defs/PageLimit"}},"required":["groupId","membershipEpoch","limit"],"additionalProperties":false}},"required":["contractVersion","requestId","args"],"additionalProperties":false},"Response_GetActiveGroupFeed":{"oneOf":[{"type":"object","properties":{"contractVersion":{"const":"MVP-C01-draft.1"},"requestId":{"$ref":"#/$defs/Id"},"data":{"type":"object","properties":{"groupId":{"$ref":"#/$defs/Id"},"membershipEpoch":{"$ref":"#/$defs/Epoch"},"items":{"type":"array","items":{"$ref":"#/$defs/Post"},"maxItems":100}},"required":["groupId","membershipEpoch","items"],"additionalProperties":false}},"required":["contractVersion","requestId","data"],"additionalProperties":false},{"type":"object","properties":{"contractVersion":{"const":"MVP-C01-draft.1"},"requestId":{"$ref":"#/$defs/Id"},"error":{"$ref":"#/$defs/Error"}},"required":["contractVersion","requestId","error"],"additionalProperties":false}]},"Request_SyncGroupState":{"type":"object","properties":{"contractVersion":{"const":"MVP-C01-draft.1"},"requestId":{"$ref":"#/$defs/Id"},"args":{"type":"object","properties":{"groupId":{"$ref":"#/$defs/Id"},"membershipEpoch":{"$ref":"#/$defs/Epoch"}},"required":["groupId","membershipEpoch"],"additionalProperties":false}},"required":["contractVersion","requestId","args"],"additionalProperties":false},"Response_SyncGroupState":{"oneOf":[{"type":"object","properties":{"contractVersion":{"const":"MVP-C01-draft.1"},"requestId":{"$ref":"#/$defs/Id"},"data":{"type":"object","properties":{"groupId":{"$ref":"#/$defs/Id"},"membershipEpoch":{"$ref":"#/$defs/Epoch"},"resetRequired":{"const":true}},"required":["groupId","membershipEpoch","resetRequired"],"additionalProperties":false}},"required":["contractVersion","requestId","data"],"additionalProperties":false},{"type":"object","properties":{"contractVersion":{"const":"MVP-C01-draft.1"},"requestId":{"$ref":"#/$defs/Id"},"error":{"$ref":"#/$defs/Error"}},"required":["contractVersion","requestId","error"],"additionalProperties":false}]},"ResolveResult":{"type":"object","properties":{"operationId":{"$ref":"#/$defs/Id"},"originalOperation":{"enum":["CreateGroup","CreateInvite","AcceptInvite","LeaveGroup","ProposeTransfer","AcceptTransfer","CancelTransfer","DissolveGroup","RevokeInvite","PrepareMedia","PublishPost","HideForSelf","WithdrawPost"]},"state":{"enum":["committed","unknown","retry_same"]},"groupId":{"anyOf":[{"$ref":"#/$defs/Id"},{"type":"null"}]},"membershipEpoch":{"anyOf":[{"$ref":"#/$defs/Epoch"},{"type":"null"}]}},"required":["operationId","originalOperation","state","groupId","membershipEpoch"],"additionalProperties":false},"Request_ResolveOperation":{"type":"object","properties":{"contractVersion":{"const":"MVP-C01-draft.1"},"requestId":{"$ref":"#/$defs/Id"},"args":{"type":"object","properties":{"operationId":{"$ref":"#/$defs/Id"},"originalOperation":{"enum":["CreateGroup","CreateInvite","AcceptInvite","LeaveGroup","ProposeTransfer","AcceptTransfer","CancelTransfer","DissolveGroup","RevokeInvite","PrepareMedia","PublishPost","HideForSelf","WithdrawPost"]},"groupId":{"anyOf":[{"$ref":"#/$defs/Id"},{"type":"null"}]},"membershipEpoch":{"anyOf":[{"$ref":"#/$defs/Epoch"},{"type":"null"}]}},"required":["operationId","originalOperation","groupId","membershipEpoch"],"additionalProperties":false}},"required":["contractVersion","requestId","args"],"additionalProperties":false},"Response_ResolveOperation":{"oneOf":[{"type":"object","properties":{"contractVersion":{"const":"MVP-C01-draft.1"},"requestId":{"$ref":"#/$defs/Id"},"data":{"$ref":"#/$defs/ResolveResult"}},"required":["contractVersion","requestId","data"],"additionalProperties":false},{"type":"object","properties":{"contractVersion":{"const":"MVP-C01-draft.1"},"requestId":{"$ref":"#/$defs/Id"},"error":{"$ref":"#/$defs/Error"}},"required":["contractVersion","requestId","error"],"additionalProperties":false}]}},"oneOf":[{"type":"object","properties":{"operation":{"const":"ListGroups"},"request":{"$ref":"#/$defs/Request_ListGroups"},"response":{"$ref":"#/$defs/Response_ListGroups"}},"required":["operation","request","response"],"additionalProperties":false},{"type":"object","properties":{"operation":{"const":"CreateGroup"},"request":{"$ref":"#/$defs/Request_CreateGroup"},"response":{"$ref":"#/$defs/Response_CreateGroup"}},"required":["operation","request","response"],"additionalProperties":false},{"type":"object","properties":{"operation":{"const":"CreateInvite"},"request":{"$ref":"#/$defs/Request_CreateInvite"},"response":{"$ref":"#/$defs/Response_CreateInvite"}},"required":["operation","request","response"],"additionalProperties":false},{"type":"object","properties":{"operation":{"const":"PreviewInvite"},"request":{"$ref":"#/$defs/Request_PreviewInvite"},"response":{"$ref":"#/$defs/Response_PreviewInvite"}},"required":["operation","request","response"],"additionalProperties":false},{"type":"object","properties":{"operation":{"const":"AcceptInvite"},"request":{"$ref":"#/$defs/Request_AcceptInvite"},"response":{"$ref":"#/$defs/Response_AcceptInvite"}},"required":["operation","request","response"],"additionalProperties":false},{"type":"object","properties":{"operation":{"const":"LeaveGroup"},"request":{"$ref":"#/$defs/Request_LeaveGroup"},"response":{"$ref":"#/$defs/Response_LeaveGroup"}},"required":["operation","request","response"],"additionalProperties":false},{"type":"object","properties":{"operation":{"const":"ProposeTransfer"},"request":{"$ref":"#/$defs/Request_ProposeTransfer"},"response":{"$ref":"#/$defs/Response_ProposeTransfer"}},"required":["operation","request","response"],"additionalProperties":false},{"type":"object","properties":{"operation":{"const":"AcceptTransfer"},"request":{"$ref":"#/$defs/Request_AcceptTransfer"},"response":{"$ref":"#/$defs/Response_AcceptTransfer"}},"required":["operation","request","response"],"additionalProperties":false},{"type":"object","properties":{"operation":{"const":"CancelTransfer"},"request":{"$ref":"#/$defs/Request_CancelTransfer"},"response":{"$ref":"#/$defs/Response_CancelTransfer"}},"required":["operation","request","response"],"additionalProperties":false},{"type":"object","properties":{"operation":{"const":"DissolveGroup"},"request":{"$ref":"#/$defs/Request_DissolveGroup"},"response":{"$ref":"#/$defs/Response_DissolveGroup"}},"required":["operation","request","response"],"additionalProperties":false},{"type":"object","properties":{"operation":{"const":"RevokeInvite"},"request":{"$ref":"#/$defs/Request_RevokeInvite"},"response":{"$ref":"#/$defs/Response_RevokeInvite"}},"required":["operation","request","response"],"additionalProperties":false},{"type":"object","properties":{"operation":{"const":"PrepareMedia"},"request":{"$ref":"#/$defs/Request_PrepareMedia"},"response":{"$ref":"#/$defs/Response_PrepareMedia"}},"required":["operation","request","response"],"additionalProperties":false},{"type":"object","properties":{"operation":{"const":"PublishPost"},"request":{"$ref":"#/$defs/Request_PublishPost"},"response":{"$ref":"#/$defs/Response_PublishPost"}},"required":["operation","request","response"],"additionalProperties":false},{"type":"object","properties":{"operation":{"const":"ListGroupPosts"},"request":{"$ref":"#/$defs/Request_ListGroupPosts"},"response":{"$ref":"#/$defs/Response_ListGroupPosts"}},"required":["operation","request","response"],"additionalProperties":false},{"type":"object","properties":{"operation":{"const":"GetPost"},"request":{"$ref":"#/$defs/Request_GetPost"},"response":{"$ref":"#/$defs/Response_GetPost"}},"required":["operation","request","response"],"additionalProperties":false},{"type":"object","properties":{"operation":{"const":"GetMedia"},"request":{"$ref":"#/$defs/Request_GetMedia"},"response":{"$ref":"#/$defs/Response_GetMedia"}},"required":["operation","request","response"],"additionalProperties":false},{"type":"object","properties":{"operation":{"const":"HideForSelf"},"request":{"$ref":"#/$defs/Request_HideForSelf"},"response":{"$ref":"#/$defs/Response_HideForSelf"}},"required":["operation","request","response"],"additionalProperties":false},{"type":"object","properties":{"operation":{"const":"WithdrawPost"},"request":{"$ref":"#/$defs/Request_WithdrawPost"},"response":{"$ref":"#/$defs/Response_WithdrawPost"}},"required":["operation","request","response"],"additionalProperties":false},{"type":"object","properties":{"operation":{"const":"GetActiveGroupFeed"},"request":{"$ref":"#/$defs/Request_GetActiveGroupFeed"},"response":{"$ref":"#/$defs/Response_GetActiveGroupFeed"}},"required":["operation","request","response"],"additionalProperties":false},{"type":"object","properties":{"operation":{"const":"SyncGroupState"},"request":{"$ref":"#/$defs/Request_SyncGroupState"},"response":{"$ref":"#/$defs/Response_SyncGroupState"}},"required":["operation","request","response"],"additionalProperties":false},{"type":"object","properties":{"operation":{"const":"ResolveOperation"},"request":{"$ref":"#/$defs/Request_ResolveOperation"},"response":{"$ref":"#/$defs/Response_ResolveOperation"}},"required":["operation","request","response"],"additionalProperties":false}]}}</script><script>(()=>{const data=JSON.parse(document.getElementById('contractData').textContent);function save(v,n){const url=URL.createObjectURL(new Blob([JSON.stringify(v,null,2)+'\n'],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}document.getElementById('downloadSchema').addEventListener('click',()=>save(data.schema,'mvp-contract.schema.json'));document.getElementById('downloadOps').addEventListener('click',()=>save(data.operations,'mvp-operations.json'));function reveal(){const id=location.hash.slice(1);const e=document.getElementById(id);if(e&&e.tagName==='DETAILS'){e.open=true;e.scrollIntoView()}}window.addEventListener('hashchange',reveal);reveal()})();</script></body></html>
