@@ -15,7 +15,7 @@
 2. 從最新 `develop` 建立 `feature/<主題>`，只修改該工作需要的文件與程式。
 3. 開 Pull Request：`feature/<主題>` → `develop`，明確列出內容、風險及實際驗證。
 4. 整合通過後開 `develop` → `main` PR；核對對外描述、可用性與敏感資訊。
-5. 合併 `main` 後，把通過驗收的 `main` 內容快轉同步到 `gh-pages`，由 GitHub Pages 自動建置與發布；`develop` 與 `feature/*` 的內容不直接向外發布。
+5. 合併 `main` 後，僅將通過驗收且獲授權的網站資產同步到 `gh-pages`，由 GitHub Pages 自動建置與發布；`develop` 與 `feature/*` 的內容不直接向外發布。
 
 ## 發布 GitHub Pages
 Nooki 已在 2026-12-10 以 `gh-pages` 分支成功自動啟用 GitHub Pages，實際發布來源是 **`gh-pages`／root**，不是 `main`。正式網址為 https://s10459020.github.io/Nooki/ 。發版需將已驗收之 `main` 同步至 `gh-pages`，核對 GitHub Pages Actions Build／Deploy 結果；單純合併 `main` 不代表新站已發布。
@@ -39,4 +39,6 @@ Nooki 已在 2026-12-10 以 `gh-pages` 分支成功自動啟用 GitHub Pages，�
 
 ## 官網資產發布邊界
 
-官網固定來源為根目錄 `index.html`、`functions.html`、`frontend.html`、`backend.html`、`design.css` 及必要網站資產。舊網站入口僅作相容轉址；發布時只同步核可的網站資產到 `gh-pages`，不複製整個 Monorepo 或工程與研究原件。官網由菇菇雞維護；不改變共同產品核可規則。
+官網固定來源為根目錄 `index.html`、`functions.html`、`frontend.html`、`backend.html`、`design.css` 及必要網站資產。舊網站入口僅作相容轉址；發布時只同步核可的網站資產到 `gh-pages`，不複製整個 Monorepo 或工程與研究原件。官網依分頁責任維護；不改變共同產品核可規則。
+
+菇菇雞日常維護 `index.html`（產品）、`functions.html`（功能）、`backend.html`（後端）；果子維護 `frontend.html`（前端）。菇菇雞提出更新頁面或官網時，預設只涵蓋前三者。雙方完成討論並有當次明確管理員全面同步授權時，才可同時更新前端。公開前端成果可作產品與功能的研究輸入，不延伸至私人研究資料夾；後端成果亦可回饋產品與功能，未共同確認的改變不得冒稱共識。共用樣式、腳本、導覽及其他資產若影響前端，日常不得擅改；使用隔離資產或取得相應授權。發布前核對最新 main/develop/gh-pages 的前端及相依資產，保留果子同期成果；未獲授權的前端候選不得隨整體分支同步發布。發現分支衝突或未核可變更即停止該發布，不強制覆蓋。此為協作權限規則，不表示 GitHub 技術存取控制已設定。
