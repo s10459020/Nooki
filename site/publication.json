@@ -1,0 +1,391 @@
+{
+  "sourceVersions": {
+    "B1": "局部架構候選，2026-12-11",
+    "B2": "Revision 1，2026-12-11"
+  },
+  "note": "當次授權的公開閱讀投影，不是另一規格權威。修改應回核原件、候選狀態及受影響頁面。",
+  "blocks": {
+    "pm-membership": {
+      "page": "functions.html",
+      "section": "groups",
+      "refs": [
+        "B1-F02",
+        "B1-F03",
+        "B1-F04",
+        "B1-F05",
+        "B1-F06",
+        "B1-F07",
+        "B1-F08",
+        "B1-F09"
+      ],
+      "title": "小窩的成員與治理規則",
+      "lead": "帳號是身分，成員資格是特定小窩的權利，群主是治理責任而非其他成員作品的所有權。承接菇菇雞既有方向及細化候選。",
+      "authority": "candidate",
+      "headers": [
+        "行為",
+        "推薦設計及結果"
+      ],
+      "rows": [
+        [
+          "建立／加入",
+          "建立時取得初始群主資格；有效邀請需登入後明示接受，預覽及取消不消耗邀請。"
+        ],
+        [
+          "邀請",
+          "全員一次性免審核為既有個人方向；有界效期、原邀請者撤銷、遺失憑據先查核再替換原邀請為候選。"
+        ],
+        [
+          "歷史",
+          "新人可看仍有效且合法的歷史為既有個人方向；邀請前提示擴大歷史受眾。"
+        ],
+        [
+          "退出／重入",
+          "普通退出終止本群資格、不自動撤回有效作品；重入新資格不恢復舊待送權，本人隱藏保留為候選。"
+        ],
+        [
+          "交接",
+          "目標本人接受才移轉；拒絕、取消或逾期不改原群主。正常群主退出先交接或明示解散。"
+        ],
+        [
+          "永久失效",
+          "保留暫行隨機接任方向；新候選從合格且事先同意者隨機接任，無人則停止普通運作並隔離。離線不是永久失效。"
+        ]
+      ],
+      "tail": "效期、永久失效例外及離群作者權利仍待共同確認；不新增好友、管理員或踢人功能。"
+    },
+    "pm-publish": {
+      "page": "functions.html",
+      "section": "posts",
+      "refs": [
+        "B2-F01",
+        "B2-F03",
+        "B2-F04",
+        "B2-F05",
+        "B2-F06",
+        "B2-F07",
+        "B2-F08"
+      ],
+      "title": "照片從草稿到正式分享",
+      "lead": "貼文是已提交且可獨立閱讀的分享；草稿與暫存媒體不等於貼文。",
+      "authority": "candidate",
+      "headers": [
+        "階段",
+        "可觀察行為"
+      ],
+      "rows": [
+        [
+          "草稿",
+          "選圖、預覽與目的小窩；未分享，可取消。"
+        ],
+        [
+          "明示送出",
+          "固定照片與目的小窩；切換畫面不改原意圖。離線時保留待送狀態。"
+        ],
+        [
+          "上傳及校驗",
+          "上傳成功不等於發布；服務端校驗後才可提交。"
+        ],
+        [
+          "發布結果",
+          "確認提交才顯示已發布；回應遺失查原操作或安全重試同一意圖，不另發。"
+        ],
+        [
+          "取消／撤回",
+          "確定未提交且無在途發布才可取消後續發布；未知只能停止等待，已發布須另起合法撤回。"
+        ],
+        [
+          "觀看",
+          "獨立重新取得合法內容；Widget 自願刷新，不承諾所有人已看見。"
+        ]
+      ],
+      "tail": "不擴大首版媒體範圍；自動續送、照片處理及保存政策待確認。"
+    },
+    "pm-control": {
+      "page": "functions.html",
+      "section": "control",
+      "refs": [
+        "B1-F10",
+        "B2-F10"
+      ],
+      "title": "本人作品權利候選",
+      "lead": "離群作者建議有受限的本人已分享作品管理入口，只顯示本人可處理的必要識別、時間與狀態並可明示撤回；不恢復小窩、他人作品或成員資料的瀏覽。刪帳另行裁決。",
+      "authority": "candidate"
+    },
+    "fe-membership": {
+      "page": "frontend.html",
+      "section": "screens",
+      "refs": [
+        "B1-F03",
+        "B1-F04",
+        "B1-F05",
+        "B1-F07",
+        "B1-F08",
+        "B1-F10"
+      ],
+      "title": "小窩資訊與成員管理",
+      "lead": "從整體小窩切換進入當前小窩資訊，不增全域管理入口。以下供前端責任人回饋。",
+      "authority": "candidate",
+      "headers": [
+        "位置",
+        "操作",
+        "異常與回復"
+      ],
+      "rows": [
+        [
+          "無群／選群",
+          "合法群組、建立及接受邀請；區分無群與群內無貼文",
+          "切帳失權回合法列表"
+        ],
+        [
+          "小窩資訊／邀請",
+          "一次性及歷史受眾提示；分享、本人撤銷／替換候選",
+          "先查原操作；替換明示舊連結失效"
+        ],
+        [
+          "外部邀請",
+          "登入、泛化預覽、確認加入；核對傳送者",
+          "現有契約不回群名；取消不消耗"
+        ],
+        [
+          "成員與治理",
+          "本人角色、合法成員；提出／接受／拒絕交接候選",
+          "待接受不先改角色；群主退出先交接或確認解散"
+        ],
+        [
+          "退出／失權",
+          "確認存取終止及有效作品保留候選",
+          "未知退出暫停群寫入，重驗權；重入不復活舊意圖"
+        ],
+        [
+          "本人作品管理",
+          "受限本人撤回候選，不是私人個人版",
+          "不恢復群內容瀏覽"
+        ]
+      ]
+    },
+    "fe-intent": {
+      "page": "frontend.html",
+      "section": "journey",
+      "refs": [
+        "B2-F01",
+        "B2-F03",
+        "B2-F05",
+        "B2-F06",
+        "B2-F07"
+      ],
+      "title": "送出前後的操作差異",
+      "lead": "預覽時可改照片及目的小窩；明示送出後固定意圖，切群或重啟不改目的。上傳完成仍未發布，確認提交後刷新合法生活集。已送出且結果未知只能停止等待、查核或安全重試同一意圖，不能宣稱取消發布。",
+      "authority": "candidate"
+    },
+    "fe-states": {
+      "page": "frontend.html",
+      "section": "offline-ui",
+      "refs": [
+        "B2-F01",
+        "B2-F02",
+        "B2-F03",
+        "B2-F04",
+        "B2-F05",
+        "B2-F06",
+        "B2-F07",
+        "B2-F09"
+      ],
+      "title": "照片發布狀態與可用操作",
+      "lead": "以文字辨認各狀態；進度 100% 不等於發布完成。候選不指定最終元件與版型。",
+      "authority": "candidate",
+      "headers": [
+        "狀態",
+        "呈現與操作"
+      ],
+      "rows": [
+        [
+          "Draft 本機草稿",
+          "未分享；預覽、目的、編輯及取消"
+        ],
+        [
+          "Queued 待傳送",
+          "尚未分享；取消確定未送出的意圖"
+        ],
+        [
+          "準備／上傳",
+          "顯示可知進度，不顯示已發布"
+        ],
+        [
+          "校驗／可提交",
+          "等待可信校驗"
+        ],
+        [
+          "Publishing 發布中",
+          "已送發布，不保證取消遠端效果"
+        ],
+        [
+          "Unknown 待確認",
+          "查原意圖或安全重試，不另發"
+        ],
+        [
+          "Committed 已提交",
+          "確認後顯示成功，再刷新合法內容"
+        ],
+        [
+          "拒絕／失權",
+          "已知失權停止重送，丟棄舊範圍回應"
+        ]
+      ],
+      "tail": "本機草稿不是跨裝置備份；裝置儲存、URI 存取、背景排程及圖片處理須真機驗證。"
+    },
+    "be-model": {
+      "page": "backend.html",
+      "section": "model",
+      "refs": [
+        "B1-F06",
+        "B1-F07",
+        "B1-F09",
+        "B2-I01"
+      ],
+      "title": "資格世代、憑據世代與媒體嘗試",
+      "lead": "邏輯細化候選，不是 draft.1 欄位或實體 DDL。Membership epoch、邀請及上傳 generation 具有不同用途。",
+      "authority": "candidate",
+      "headers": [
+        "邏輯對象",
+        "深化責任",
+        "不變條件"
+      ],
+      "rows": [
+        [
+          "Membership",
+          "epoch、role",
+          "重入新 epoch；交接僅改角色"
+        ],
+        [
+          "Invitation",
+          "inviteId、credential generation",
+          "有效憑據唯一；終止不可重開"
+        ],
+        [
+          "TransferProposal",
+          "雙方 epoch、governanceRevision",
+          "接受時重驗；pending 不改角色"
+        ],
+        [
+          "Group",
+          "governance_unavailable 例外候選",
+          "活躍群恰一名有效 owner；無適當人選不得維持可用無主群"
+        ],
+        [
+          "UploadAttempt",
+          "(mediaId, generation)、private objectKey、verification、writer fence",
+          "鍵不可重用；僅當前未認領清理且已校驗 attempt 可附著"
+        ],
+        [
+          "OperationReceipt / replay guard",
+          "(actorId, operationId)、canonicalArgsDigest、originalScope",
+          "效果及回執同交易；明細清除不消除必要防重放證據"
+        ]
+      ]
+    },
+    "be-gaps": {
+      "page": "backend.html",
+      "section": "contracts",
+      "refs": [
+        "B1-D02",
+        "B1-D03",
+        "B1-D04",
+        "B1-D05",
+        "B2-D03",
+        "B2-D04"
+      ],
+      "title": "現行契約的消費缺口與候選界面",
+      "lead": "這些是實際語意缺口，不屬於上方 21 個現有操作；未裁決前不新增 route、欄位或 enum。",
+      "authority": "candidate",
+      "headers": [
+        "現有契約／缺口",
+        "推薦語意與邊界"
+      ],
+      "rows": [
+        [
+          "PreviewInvite / CreateInvite",
+          "泛化預覽不回群名；本人邀請查詢、原邀請憑據替換候選"
+        ],
+        [
+          "ProposeTransfer / AcceptTransfer",
+          "提案查詢、拒絕及到期語意待新版；核對當前資格及治理版本"
+        ],
+        [
+          "離群作者／治理隔離",
+          "受限本人撤回及本人退出候選，不能沿用一般群權限"
+        ],
+        [
+          "PrepareMedia / 上傳",
+          "prepared 非 verified；需可信 adapter 結果與合法狀態查詢"
+        ],
+        [
+          "RecoverUpload（語意候選）",
+          "同 mediaId、新 immutable attempt、expectedGeneration；舊 attempt 不可附著"
+        ],
+        [
+          "ResolveOperation",
+          "只返回結果知識，不含 Post、mediaId、bearer；不能藉 committed 恢復這些資料"
+        ]
+      ]
+    },
+    "be-transactions": {
+      "page": "backend.html",
+      "section": "dynamic",
+      "refs": [
+        "B1-F04",
+        "B1-F07",
+        "B2-I01",
+        "B2-D03",
+        "B2-D04"
+      ],
+      "title": "交易邊界與競爭裁決",
+      "lead": "正常發布流程沿用上圖。當邀請、資格變更、上傳晚到或清理競爭時，須由可信資料、鎖及條件更新決定唯一結果。",
+      "authority": "candidate",
+      "headers": [
+        "交易／競爭",
+        "Guard 與原子效果"
+      ],
+      "rows": [
+        [
+          "AcceptInvite",
+          "有效邀請至多一個非成員消耗；消耗＋資格＋回執同交易"
+        ],
+        [
+          "AcceptTransfer",
+          "重驗雙方 epoch、治理版本；角色＋revision＋回執同交易"
+        ],
+        [
+          "TX1 PrepareMedia",
+          "預約原意圖、media／attempt 與回執；Storage I/O 不在 SQL transaction 內"
+        ],
+        [
+          "TX2 Verify",
+          "可信 bytes 校驗；當前 generation、未 claim、有效資格才 CAS verified"
+        ],
+        [
+          "TX3 PublishPost",
+          "receipt guard＋group lock＋權利／媒體核對；Post＋attached＋receipt 一起提交"
+        ],
+        [
+          "Leave vs Publish / Cleanup vs Publish",
+          "退出先勝拒絕發布；發布先勝按內容權利處置；清理先勝禁止附著，附著先勝禁止暫存清理"
+        ]
+      ],
+      "tail": "實際鎖序、隔離層級、Storage 憑據與晚到寫入尚需真實驗證。"
+    },
+    "be-rights": {
+      "page": "backend.html",
+      "section": "rights",
+      "refs": [
+        "B1-F05",
+        "B1-F06",
+        "B1-F09",
+        "B1-F10",
+        "B2-I01"
+      ],
+      "title": "資格失效與受限本人權利",
+      "lead": "持有邀請不等於群組讀權；群主不獲他人作品撤回權。離群後普通群操作拒絕，新 epoch 不復活舊意圖；回執結果知識與可讀內容分離。永久失效須可信事件；隔離、本人退出與本人作品管理須另經共同裁決。",
+      "authority": "candidate"
+    }
+  }
+}
