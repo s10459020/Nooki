@@ -19,3 +19,6 @@
 
 /* R3.1 玫瑰陶版 */
 :root{--deep:#80525b;--ink:#4a3c40;--sub:#756269;--paper:#fcf9f8;--mint:#efe1e4;--line:#e4d6da}.top{background:#fcf9f8f5}.hero{background:radial-gradient(ellipse at 82% 20%,#ac7b82 0%,transparent 58%),var(--deep)}.alt,.workspace-head{background:#f4e9ec}.footer{background:#eee3e7}.matrix th,.diagram-node{background:#efe1e4}.design-tabs a[aria-current=page]{background:#80525b;color:white}.technical-start{border-top-color:#b98d97}
+
+/* R4 霧青，領域導向頁面 */
+:root{--deep:#3e6569;--ink:#29474b;--sub:#567378;--paper:#f8fbfa;--mint:#e0eeeb;--line:#d4e4e2;--sand:#f2e7d3;--blue:#e0edf2}.top{background:#f8fbfaf5}.hero{background:radial-gradient(ellipse at 82% 20%,#709a9a 0%,transparent 58%),var(--deep)}.hero p,.hero .minor,.hero .eyebrow,.hero .phone-label{color:#eaf6f3}.alt,.workspace-head{background:#eaf3f1}.footer{background:#e3eeec}.matrix th,.diagram-node{background:#e0eeeb}.design-tabs a[aria-current=page]{background:#3e6569;color:white}.technical-start{border-top-color:#82aaa8}.topic{margin:28px 0 42px}.topic>h3{font-size:clamp(22px,3vw,30px);margin-bottom:12px}.topic+.topic{border-top:1px solid var(--line);padding-top:30px}.anchor-alias{display:block;position:relative;top:-78px;visibility:hidden}.topic .architecture{margin:14px 0 22px}.topic .scene,.topic .card{min-width:0}.hero .product-status{display:none}.node.core small{color:#f1f9f6}
