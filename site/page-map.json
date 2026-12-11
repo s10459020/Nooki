@@ -1,0 +1,414 @@
+{
+  "version": "R7",
+  "baseline": "R6.1",
+  "baselineBlobs": {
+    "index.html": "7e5a94b27c2e29d968a8dc18323f82ce3622956c",
+    "functions.html": "4baf289fbf0a9fff32d4fbe43f4ffa555a249821",
+    "frontend.html": "dc1ae8000d1a1cb8b0a41ef1abaad5b3749558b0",
+    "backend.html": "88c6b1a40615faa8707522c1be7cb2afc8045785",
+    "design.css": "78015de3826190231458b080f65cab5283b33e94"
+  },
+  "contractHashes": {
+    "mvp-contract.schema.json": "8bffa2e360c583c753e8658b070d5802758fdc48cc9c9455b28d1a0fe39275ed",
+    "mvp-operations.json": "bc0613339be3078ced6a3fcf6e175180220911b1ad2ab0e628a5dddcf8e113cc"
+  },
+  "operationOrder": [
+    "ListGroups",
+    "CreateGroup",
+    "CreateInvite",
+    "PreviewInvite",
+    "AcceptInvite",
+    "LeaveGroup",
+    "ProposeTransfer",
+    "AcceptTransfer",
+    "CancelTransfer",
+    "DissolveGroup",
+    "RevokeInvite",
+    "PrepareMedia",
+    "PublishPost",
+    "ListGroupPosts",
+    "GetPost",
+    "GetMedia",
+    "HideForSelf",
+    "WithdrawPost",
+    "GetActiveGroupFeed",
+    "SyncGroupState",
+    "ResolveOperation"
+  ],
+  "definitionOrder": [
+    "Id",
+    "Epoch",
+    "Opaque",
+    "Time",
+    "Revision",
+    "PageLimit",
+    "GroupSummary",
+    "Post",
+    "Session",
+    "Error",
+    "MediaResult",
+    "Request_ListGroups",
+    "Response_ListGroups",
+    "Request_CreateGroup",
+    "Response_CreateGroup",
+    "Request_CreateInvite",
+    "Response_CreateInvite",
+    "Request_PreviewInvite",
+    "Response_PreviewInvite",
+    "Request_AcceptInvite",
+    "Response_AcceptInvite",
+    "Request_LeaveGroup",
+    "Response_LeaveGroup",
+    "Request_ProposeTransfer",
+    "Response_ProposeTransfer",
+    "Request_AcceptTransfer",
+    "Response_AcceptTransfer",
+    "Request_CancelTransfer",
+    "Response_CancelTransfer",
+    "Request_DissolveGroup",
+    "Response_DissolveGroup",
+    "Request_RevokeInvite",
+    "Response_RevokeInvite",
+    "Request_PrepareMedia",
+    "Response_PrepareMedia",
+    "Request_PublishPost",
+    "Response_PublishPost",
+    "Request_ListGroupPosts",
+    "Response_ListGroupPosts",
+    "Request_GetPost",
+    "Response_GetPost",
+    "Request_GetMedia",
+    "Response_GetMedia",
+    "Request_HideForSelf",
+    "Response_HideForSelf",
+    "Request_WithdrawPost",
+    "Response_WithdrawPost",
+    "Request_GetActiveGroupFeed",
+    "Response_GetActiveGroupFeed",
+    "Request_SyncGroupState",
+    "Response_SyncGroupState",
+    "ResolveResult",
+    "Request_ResolveOperation",
+    "Response_ResolveOperation"
+  ],
+  "operationDescriptor": {
+    "ListGroups": {
+      "nsd": "IF-GROUP-LIST",
+      "kind": "read",
+      "scope": "account",
+      "policy": "core",
+      "requestDef": "Request_ListGroups",
+      "responseDef": "Response_ListGroups"
+    },
+    "CreateGroup": {
+      "nsd": "IF-GROUP-CREATE",
+      "kind": "write",
+      "scope": "account",
+      "policy": "core",
+      "requestDef": "Request_CreateGroup",
+      "responseDef": "Response_CreateGroup"
+    },
+    "CreateInvite": {
+      "nsd": "IF-INV",
+      "kind": "write",
+      "scope": "group",
+      "policy": "personal-invite",
+      "requestDef": "Request_CreateInvite",
+      "responseDef": "Response_CreateInvite"
+    },
+    "PreviewInvite": {
+      "nsd": "IF-INV",
+      "kind": "read",
+      "scope": "account",
+      "policy": "personal-invite",
+      "requestDef": "Request_PreviewInvite",
+      "responseDef": "Response_PreviewInvite"
+    },
+    "AcceptInvite": {
+      "nsd": "IF-INV",
+      "kind": "write",
+      "scope": "account",
+      "policy": "personal-invite",
+      "requestDef": "Request_AcceptInvite",
+      "responseDef": "Response_AcceptInvite"
+    },
+    "LeaveGroup": {
+      "nsd": "IF-LEAVE",
+      "kind": "write",
+      "scope": "group",
+      "policy": "core",
+      "requestDef": "Request_LeaveGroup",
+      "responseDef": "Response_LeaveGroup"
+    },
+    "ProposeTransfer": {
+      "nsd": "IF-GOV",
+      "kind": "write",
+      "scope": "group",
+      "policy": "personal-governance",
+      "requestDef": "Request_ProposeTransfer",
+      "responseDef": "Response_ProposeTransfer"
+    },
+    "AcceptTransfer": {
+      "nsd": "IF-GOV",
+      "kind": "write",
+      "scope": "group",
+      "policy": "personal-governance",
+      "requestDef": "Request_AcceptTransfer",
+      "responseDef": "Response_AcceptTransfer"
+    },
+    "CancelTransfer": {
+      "nsd": "IF-GOV",
+      "kind": "write",
+      "scope": "group",
+      "policy": "candidate-governance",
+      "requestDef": "Request_CancelTransfer",
+      "responseDef": "Response_CancelTransfer"
+    },
+    "DissolveGroup": {
+      "nsd": "IF-GOV",
+      "kind": "write",
+      "scope": "group",
+      "policy": "personal-governance",
+      "requestDef": "Request_DissolveGroup",
+      "responseDef": "Response_DissolveGroup"
+    },
+    "RevokeInvite": {
+      "nsd": "IF-INV",
+      "kind": "write",
+      "scope": "group",
+      "policy": "candidate-invite",
+      "requestDef": "Request_RevokeInvite",
+      "responseDef": "Response_RevokeInvite"
+    },
+    "PrepareMedia": {
+      "nsd": "IF-PHOTO",
+      "kind": "write",
+      "scope": "group",
+      "policy": "core",
+      "requestDef": "Request_PrepareMedia",
+      "responseDef": "Response_PrepareMedia"
+    },
+    "PublishPost": {
+      "nsd": "IF-PHOTO",
+      "kind": "write",
+      "scope": "group",
+      "policy": "core",
+      "requestDef": "Request_PublishPost",
+      "responseDef": "Response_PublishPost"
+    },
+    "ListGroupPosts": {
+      "nsd": "IF-HISTORY",
+      "kind": "read",
+      "scope": "group",
+      "policy": "core",
+      "requestDef": "Request_ListGroupPosts",
+      "responseDef": "Response_ListGroupPosts"
+    },
+    "GetPost": {
+      "nsd": "IF-HISTORY",
+      "kind": "read",
+      "scope": "group",
+      "policy": "core",
+      "requestDef": "Request_GetPost",
+      "responseDef": "Response_GetPost"
+    },
+    "GetMedia": {
+      "nsd": "IF-GET-MEDIA",
+      "kind": "read",
+      "scope": "group",
+      "policy": "core",
+      "requestDef": "Request_GetMedia",
+      "responseDef": "Response_GetMedia"
+    },
+    "HideForSelf": {
+      "nsd": "IF-HIDE",
+      "kind": "write",
+      "scope": "group",
+      "policy": "core",
+      "requestDef": "Request_HideForSelf",
+      "responseDef": "Response_HideForSelf"
+    },
+    "WithdrawPost": {
+      "nsd": "IF-WITHDRAW",
+      "kind": "write",
+      "scope": "group",
+      "policy": "core",
+      "requestDef": "Request_WithdrawPost",
+      "responseDef": "Response_WithdrawPost"
+    },
+    "GetActiveGroupFeed": {
+      "nsd": "IF-FEED",
+      "kind": "read",
+      "scope": "group",
+      "policy": "core",
+      "requestDef": "Request_GetActiveGroupFeed",
+      "responseDef": "Response_GetActiveGroupFeed"
+    },
+    "SyncGroupState": {
+      "nsd": "IF-SYNC",
+      "kind": "read",
+      "scope": "group",
+      "policy": "core",
+      "requestDef": "Request_SyncGroupState",
+      "responseDef": "Response_SyncGroupState"
+    },
+    "ResolveOperation": {
+      "nsd": "IF-RESOLVE",
+      "kind": "read",
+      "scope": "account",
+      "policy": "core",
+      "requestDef": "Request_ResolveOperation",
+      "responseDef": "Response_ResolveOperation"
+    }
+  },
+  "operationLabels": {
+    "ListGroups": [
+      "列出本人群組",
+      "Request / Response"
+    ],
+    "CreateGroup": [
+      "建立群組",
+      "Request / Response"
+    ],
+    "CreateInvite": [
+      "建立邀請",
+      "Request / Response"
+    ],
+    "PreviewInvite": [
+      "預覽邀請",
+      "Request / Response"
+    ],
+    "AcceptInvite": [
+      "接受邀請",
+      "Request / Response"
+    ],
+    "LeaveGroup": [
+      "退出群組",
+      "Request / Response"
+    ],
+    "ProposeTransfer": [
+      "提出交接",
+      "Request / Response"
+    ],
+    "AcceptTransfer": [
+      "接受交接",
+      "Request / Response"
+    ],
+    "CancelTransfer": [
+      "取消交接",
+      "Request / Response"
+    ],
+    "DissolveGroup": [
+      "解散群組",
+      "Request / Response"
+    ],
+    "RevokeInvite": [
+      "撤銷邀請",
+      "Request / Response"
+    ],
+    "PrepareMedia": [
+      "準備媒體",
+      "Request / Response"
+    ],
+    "PublishPost": [
+      "發布貼文",
+      "Request / Response"
+    ],
+    "ListGroupPosts": [
+      "列出群組貼文",
+      "Request / Response"
+    ],
+    "GetPost": [
+      "取得貼文",
+      "Request / Response"
+    ],
+    "GetMedia": [
+      "取得媒體",
+      "Request / Response"
+    ],
+    "HideForSelf": [
+      "本人隱藏",
+      "Request / Response"
+    ],
+    "WithdrawPost": [
+      "作者撤回",
+      "Request / Response"
+    ],
+    "GetActiveGroupFeed": [
+      "取得近期活躍貼文",
+      "Request / Response"
+    ],
+    "SyncGroupState": [
+      "同步群組狀態",
+      "Request / Response"
+    ],
+    "ResolveOperation": [
+      "查核未知結果",
+      "Request / Response"
+    ]
+  },
+  "pages": {
+    "index.html": {
+      "audience": "public",
+      "template": "templates/index.html",
+      "components": "components/index.json",
+      "readingOrder": [
+        "hero",
+        "concept",
+        "expression",
+        "experience",
+        "rhythm",
+        "trust",
+        "scope"
+      ]
+    },
+    "functions.html": {
+      "audience": "functional-design",
+      "template": "templates/functions.html",
+      "components": "components/functions.json",
+      "readingOrder": [
+        "overview",
+        "design-now",
+        "groups",
+        "posts",
+        "interaction",
+        "rhythm",
+        "control"
+      ]
+    },
+    "frontend.html": {
+      "audience": "frontend-design",
+      "template": "templates/frontend.html",
+      "components": "components/frontend.json",
+      "readingOrder": [
+        "overview",
+        "visual-language",
+        "navigation",
+        "screens",
+        "journey",
+        "drawing",
+        "tag-discussion",
+        "components",
+        "widget",
+        "widget-options",
+        "states",
+        "offline-ui"
+      ]
+    },
+    "backend.html": {
+      "audience": "backend-design",
+      "template": "templates/backend.html",
+      "components": "components/backend.json",
+      "readingOrder": [
+        "architecture",
+        "model",
+        "services",
+        "contracts",
+        "dynamic",
+        "publish",
+        "rights",
+        "maintenance"
+      ]
+    }
+  }
+}

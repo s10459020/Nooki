@@ -1,0 +1,2940 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:nooki:mvp-c01:draft-1",
+  "title": "MVP-C01-draft.1",
+  "$defs": {
+    "Id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,128}(?![\\s\\S])"
+    },
+    "Epoch": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,128}(?![\\s\\S])"
+    },
+    "Opaque": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "Time": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$"
+    },
+    "Revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "PageLimit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100
+    },
+    "GroupSummary": {
+      "type": "object",
+      "properties": {
+        "groupId": {
+          "$ref": "#/$defs/Id"
+        },
+        "membershipEpoch": {
+          "$ref": "#/$defs/Epoch"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "role": {
+          "enum": [
+            "owner",
+            "member"
+          ]
+        }
+      },
+      "required": [
+        "groupId",
+        "membershipEpoch",
+        "name",
+        "role"
+      ],
+      "additionalProperties": false
+    },
+    "Post": {
+      "type": "object",
+      "properties": {
+        "postId": {
+          "$ref": "#/$defs/Id"
+        },
+        "groupId": {
+          "$ref": "#/$defs/Id"
+        },
+        "authorId": {
+          "$ref": "#/$defs/Id"
+        },
+        "kind": {
+          "const": "PHOTO"
+        },
+        "mediaId": {
+          "$ref": "#/$defs/Id"
+        },
+        "createdAt": {
+          "$ref": "#/$defs/Time"
+        },
+        "lastActivityAt": {
+          "$ref": "#/$defs/Time"
+        },
+        "revision": {
+          "$ref": "#/$defs/Revision"
+        },
+        "displayState": {
+          "enum": [
+            "available",
+            "expired"
+          ]
+        }
+      },
+      "required": [
+        "postId",
+        "groupId",
+        "authorId",
+        "kind",
+        "mediaId",
+        "createdAt",
+        "lastActivityAt",
+        "revision",
+        "displayState"
+      ],
+      "additionalProperties": false
+    },
+    "Session": {
+      "type": "object",
+      "properties": {
+        "accountId": {
+          "$ref": "#/$defs/Id"
+        },
+        "state": {
+          "const": "authenticated"
+        }
+      },
+      "required": [
+        "accountId",
+        "state"
+      ],
+      "additionalProperties": false
+    },
+    "Error": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "enum": [
+            "NOT_AVAILABLE",
+            "UNAUTHENTICATED",
+            "RETRYABLE",
+            "UNKNOWN_COMMIT",
+            "CONFLICT",
+            "INVALID_INPUT"
+          ]
+        }
+      },
+      "required": [
+        "code"
+      ],
+      "additionalProperties": false
+    },
+    "MediaResult": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "groupId": {
+              "$ref": "#/$defs/Id"
+            },
+            "membershipEpoch": {
+              "$ref": "#/$defs/Epoch"
+            },
+            "postId": {
+              "$ref": "#/$defs/Id"
+            },
+            "mediaId": {
+              "$ref": "#/$defs/Id"
+            },
+            "variant": {
+              "enum": [
+                "thumbnail",
+                "original"
+              ]
+            },
+            "state": {
+              "const": "available"
+            },
+            "resourceRef": {
+              "$ref": "#/$defs/Opaque"
+            },
+            "expiresAt": {
+              "$ref": "#/$defs/Time"
+            }
+          },
+          "required": [
+            "groupId",
+            "membershipEpoch",
+            "postId",
+            "mediaId",
+            "variant",
+            "state",
+            "resourceRef",
+            "expiresAt"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "groupId": {
+              "$ref": "#/$defs/Id"
+            },
+            "membershipEpoch": {
+              "$ref": "#/$defs/Epoch"
+            },
+            "postId": {
+              "$ref": "#/$defs/Id"
+            },
+            "mediaId": {
+              "$ref": "#/$defs/Id"
+            },
+            "variant": {
+              "enum": [
+                "thumbnail",
+                "original"
+              ]
+            },
+            "state": {
+              "const": "expired"
+            }
+          },
+          "required": [
+            "groupId",
+            "membershipEpoch",
+            "postId",
+            "mediaId",
+            "variant",
+            "state"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "Request_ListGroups": {
+      "type": "object",
+      "properties": {
+        "contractVersion": {
+          "const": "MVP-C01-draft.1"
+        },
+        "requestId": {
+          "$ref": "#/$defs/Id"
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "cursor": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Opaque"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "limit": {
+              "$ref": "#/$defs/PageLimit"
+            }
+          },
+          "required": [
+            "cursor",
+            "limit"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "contractVersion",
+        "requestId",
+        "args"
+      ],
+      "additionalProperties": false
+    },
+    "Response_ListGroups": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "contractVersion": {
+              "const": "MVP-C01-draft.1"
+            },
+            "requestId": {
+              "$ref": "#/$defs/Id"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/GroupSummary"
+                  },
+                  "maxItems": 100
+                },
+                "nextCursor": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/Opaque"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "items",
+                "nextCursor"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "contractVersion",
+            "requestId",
+            "data"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "contractVersion": {
+              "const": "MVP-C01-draft.1"
+            },
+            "requestId": {
+              "$ref": "#/$defs/Id"
+            },
+            "error": {
+              "$ref": "#/$defs/Error"
+            }
+          },
+          "required": [
+            "contractVersion",
+            "requestId",
+            "error"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "Request_CreateGroup": {
+      "type": "object",
+      "properties": {
+        "contractVersion": {
+          "const": "MVP-C01-draft.1"
+        },
+        "requestId": {
+          "$ref": "#/$defs/Id"
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "operationId": {
+              "$ref": "#/$defs/Id"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120
+            }
+          },
+          "required": [
+            "operationId",
+            "name"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "contractVersion",
+        "requestId",
+        "args"
+      ],
+      "additionalProperties": false
+    },
+    "Response_CreateGroup": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "contractVersion": {
+              "const": "MVP-C01-draft.1"
+            },
+            "requestId": {
+              "$ref": "#/$defs/Id"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "operationId": {
+                  "$ref": "#/$defs/Id"
+                },
+                "group": {
+                  "$ref": "#/$defs/GroupSummary"
+                }
+              },
+              "required": [
+                "operationId",
+                "group"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "contractVersion",
+            "requestId",
+            "data"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "contractVersion": {
+              "const": "MVP-C01-draft.1"
+            },
+            "requestId": {
+              "$ref": "#/$defs/Id"
+            },
+            "error": {
+              "$ref": "#/$defs/Error"
+            }
+          },
+          "required": [
+            "contractVersion",
+            "requestId",
+            "error"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "Request_CreateInvite": {
+      "type": "object",
+      "properties": {
+        "contractVersion": {
+          "const": "MVP-C01-draft.1"
+        },
+        "requestId": {
+          "$ref": "#/$defs/Id"
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "groupId": {
+              "$ref": "#/$defs/Id"
+            },
+            "membershipEpoch": {
+              "$ref": "#/$defs/Epoch"
+            },
+            "operationId": {
+              "$ref": "#/$defs/Id"
+            }
+          },
+          "required": [
+            "groupId",
+            "membershipEpoch",
+            "operationId"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "contractVersion",
+        "requestId",
+        "args"
+      ],
+      "additionalProperties": false
+    },
+    "Response_CreateInvite": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "contractVersion": {
+              "const": "MVP-C01-draft.1"
+            },
+            "requestId": {
+              "$ref": "#/$defs/Id"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "groupId": {
+                  "$ref": "#/$defs/Id"
+                },
+                "membershipEpoch": {
+                  "$ref": "#/$defs/Epoch"
+                },
+                "operationId": {
+                  "$ref": "#/$defs/Id"
+                },
+                "inviteId": {
+                  "$ref": "#/$defs/Id"
+                },
+                "token": {
+                  "$ref": "#/$defs/Opaque"
+                },
+                "expiresAt": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/Time"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "groupId",
+                "membershipEpoch",
+                "operationId",
+                "inviteId",
+                "token",
+                "expiresAt"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "contractVersion",
+            "requestId",
+            "data"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "contractVersion": {
+              "const": "MVP-C01-draft.1"
+            },
+            "requestId": {
+              "$ref": "#/$defs/Id"
+            },
+            "error": {
+              "$ref": "#/$defs/Error"
+            }
+          },
+          "required": [
+            "contractVersion",
+            "requestId",
+            "error"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "Request_PreviewInvite": {
+      "type": "object",
+      "properties": {
+        "contractVersion": {
+          "const": "MVP-C01-draft.1"
+        },
+        "requestId": {
+          "$ref": "#/$defs/Id"
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "token": {
+              "$ref": "#/$defs/Opaque"
+            }
+          },
+          "required": [
+            "token"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "contractVersion",
+        "requestId",
+        "args"
+      ],
+      "additionalProperties": false
+    },
+    "Response_PreviewInvite": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "contractVersion": {
+              "const": "MVP-C01-draft.1"
+            },
+            "requestId": {
+              "$ref": "#/$defs/Id"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "state": {
+                  "const": "available"
+                }
+              },
+              "required": [
+                "state"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "contractVersion",
+            "requestId",
+            "data"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "contractVersion": {
+              "const": "MVP-C01-draft.1"
+            },
+            "requestId": {
+              "$ref": "#/$defs/Id"
+            },
+            "error": {
+              "$ref": "#/$defs/Error"
+            }
+          },
+          "required": [
+            "contractVersion",
+            "requestId",
+            "error"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "Request_AcceptInvite": {
+      "type": "object",
+      "properties": {
+        "contractVersion": {
+          "const": "MVP-C01-draft.1"
+        },
+        "requestId": {
+          "$ref": "#/$defs/Id"
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "operationId": {
+              "$ref": "#/$defs/Id"
+            },
+            "token": {
+              "$ref": "#/$defs/Opaque"
+            }
+          },
+          "required": [
+            "operationId",
+            "token"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "contractVersion",
+        "requestId",
+        "args"
+      ],
+      "additionalProperties": false
+    },
+    "Response_AcceptInvite": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "contractVersion": {
+              "const": "MVP-C01-draft.1"
+            },
+            "requestId": {
+              "$ref": "#/$defs/Id"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "operationId": {
+                  "$ref": "#/$defs/Id"
+                },
+                "group": {
+                  "$ref": "#/$defs/GroupSummary"
+                },
+                "state": {
+                  "enum": [
+                    "joined",
+                    "already_member"
+                  ]
+                }
+              },
+              "required": [
+                "operationId",
+                "group",
+                "state"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "contractVersion",
+            "requestId",
+            "data"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "contractVersion": {
+              "const": "MVP-C01-draft.1"
+            },
+            "requestId": {
+              "$ref": "#/$defs/Id"
+            },
+            "error": {
+              "$ref": "#/$defs/Error"
+            }
+          },
+          "required": [
+            "contractVersion",
+            "requestId",
+            "error"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "Request_LeaveGroup": {
+      "type": "object",
+      "properties": {
+        "contractVersion": {
+          "const": "MVP-C01-draft.1"
+        },
+        "requestId": {
+          "$ref": "#/$defs/Id"
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "groupId": {
+              "$ref": "#/$defs/Id"
+            },
+            "membershipEpoch": {
+              "$ref": "#/$defs/Epoch"
+            },
+            "operationId": {
+              "$ref": "#/$defs/Id"
+            }
+          },
+          "required": [
+            "groupId",
+            "membershipEpoch",
+            "operationId"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "contractVersion",
+        "requestId",
+        "args"
+      ],
+      "additionalProperties": false
+    },
+    "Response_LeaveGroup": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "contractVersion": {
+              "const": "MVP-C01-draft.1"
+            },
+            "requestId": {
+              "$ref": "#/$defs/Id"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "groupId": {
+                  "$ref": "#/$defs/Id"
+                },
+                "operationId": {
+                  "$ref": "#/$defs/Id"
+                },
+                "state": {
+                  "const": "left"
+                }
+              },
+              "required": [
+                "groupId",
+                "operationId",
+                "state"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "contractVersion",
+            "requestId",
+            "data"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "contractVersion": {
+              "const": "MVP-C01-draft.1"
+            },
+            "requestId": {
+              "$ref": "#/$defs/Id"
+            },
+            "error": {
+              "$ref": "#/$defs/Error"
+            }
+          },
+          "required": [
+            "contractVersion",
+            "requestId",
+            "error"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "Request_ProposeTransfer": {
+      "type": "object",
+      "properties": {
+        "contractVersion": {
+          "const": "MVP-C01-draft.1"
+        },
+        "requestId": {
+          "$ref": "#/$defs/Id"
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "groupId": {
+              "$ref": "#/$defs/Id"
+            },
+            "membershipEpoch": {
+              "$ref": "#/$defs/Epoch"
+            },
+            "operationId": {
+              "$ref": "#/$defs/Id"
+            },
+            "targetAccountId": {
+              "$ref": "#/$defs/Id"
+            },
+            "targetMembershipEpoch": {
+              "$ref": "#/$defs/Epoch"
+            }
+          },
+          "required": [
+            "groupId",
+            "membershipEpoch",
+            "operationId",
+            "targetAccountId",
+            "targetMembershipEpoch"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "contractVersion",
+        "requestId",
+        "args"
+      ],
+      "additionalProperties": false
+    },
+    "Response_ProposeTransfer": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "contractVersion": {
+              "const": "MVP-C01-draft.1"
+            },
+            "requestId": {
+              "$ref": "#/$defs/Id"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "groupId": {
+                  "$ref": "#/$defs/Id"
+                },
+                "membershipEpoch": {
+                  "$ref": "#/$defs/Epoch"
+                },
+                "operationId": {
+                  "$ref": "#/$defs/Id"
+                },
+                "proposalId": {
+                  "$ref": "#/$defs/Id"
+                },
+                "state": {
+                  "const": "proposed"
+                }
+              },
+              "required": [
+                "groupId",
+                "membershipEpoch",
+                "operationId",
+                "proposalId",
+                "state"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "contractVersion",
+            "requestId",
+            "data"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "contractVersion": {
+              "const": "MVP-C01-draft.1"
+            },
+            "requestId": {
+              "$ref": "#/$defs/Id"
+            },
+            "error": {
+              "$ref": "#/$defs/Error"
+            }
+          },
+          "required": [
+            "contractVersion",
+            "requestId",
+            "error"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "Request_AcceptTransfer": {
+      "type": "object",
+      "properties": {
+        "contractVersion": {
+          "const": "MVP-C01-draft.1"
+        },
+        "requestId": {
+          "$ref": "#/$defs/Id"
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "groupId": {
+              "$ref": "#/$defs/Id"
+            },
+            "membershipEpoch": {
+              "$ref": "#/$defs/Epoch"
+            },
+            "operationId": {
+              "$ref": "#/$defs/Id"
+            },
+            "proposalId": {
+              "$ref": "#/$defs/Id"
+            }
+          },
+          "required": [
+            "groupId",
+            "membershipEpoch",
+            "operationId",
+            "proposalId"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "contractVersion",
+        "requestId",
+        "args"
+      ],
+      "additionalProperties": false
+    },
+    "Response_AcceptTransfer": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "contractVersion": {
+              "const": "MVP-C01-draft.1"
+            },
+            "requestId": {
+              "$ref": "#/$defs/Id"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "groupId": {
+                  "$ref": "#/$defs/Id"
+                },
+                "membershipEpoch": {
+                  "$ref": "#/$defs/Epoch"
+                },
+                "operationId": {
+                  "$ref": "#/$defs/Id"
+                },
+                "proposalId": {
+                  "$ref": "#/$defs/Id"
+                },
+                "role": {
+                  "const": "owner"
+                }
+              },
+              "required": [
+                "groupId",
+                "membershipEpoch",
+                "operationId",
+                "proposalId",
+                "role"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "contractVersion",
+            "requestId",
+            "data"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "contractVersion": {
+              "const": "MVP-C01-draft.1"
+            },
+            "requestId": {
+              "$ref": "#/$defs/Id"
+            },
+            "error": {
+              "$ref": "#/$defs/Error"
+            }
+          },
+          "required": [
+            "contractVersion",
+            "requestId",
+            "error"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "Request_CancelTransfer": {
+      "type": "object",
+      "properties": {
+        "contractVersion": {
+          "const": "MVP-C01-draft.1"
+        },
+        "requestId": {
+          "$ref": "#/$defs/Id"
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "groupId": {
+              "$ref": "#/$defs/Id"
+            },
+            "membershipEpoch": {
+              "$ref": "#/$defs/Epoch"
+            },
+            "operationId": {
+              "$ref": "#/$defs/Id"
+            },
+            "proposalId": {
+              "$ref": "#/$defs/Id"
+            }
+          },
+          "required": [
+            "groupId",
+            "membershipEpoch",
+            "operationId",
+            "proposalId"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "contractVersion",
+        "requestId",
+        "args"
+      ],
+      "additionalProperties": false
+    },
+    "Response_CancelTransfer": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "contractVersion": {
+              "const": "MVP-C01-draft.1"
+            },
+            "requestId": {
+              "$ref": "#/$defs/Id"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "groupId": {
+                  "$ref": "#/$defs/Id"
+                },
+                "membershipEpoch": {
+                  "$ref": "#/$defs/Epoch"
+                },
+                "operationId": {
+                  "$ref": "#/$defs/Id"
+                },
+                "proposalId": {
+                  "$ref": "#/$defs/Id"
+                },
+                "state": {
+                  "const": "cancelled"
+                }
+              },
+              "required": [
+                "groupId",
+                "membershipEpoch",
+                "operationId",
+                "proposalId",
+                "state"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "contractVersion",
+            "requestId",
+            "data"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "contractVersion": {
+              "const": "MVP-C01-draft.1"
+            },
+            "requestId": {
+              "$ref": "#/$defs/Id"
+            },
+            "error": {
+              "$ref": "#/$defs/Error"
+            }
+          },
+          "required": [
+            "contractVersion",
+            "requestId",
+            "error"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "Request_DissolveGroup": {
+      "type": "object",
+      "properties": {
+        "contractVersion": {
+          "const": "MVP-C01-draft.1"
+        },
+        "requestId": {
+          "$ref": "#/$defs/Id"
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "groupId": {
+              "$ref": "#/$defs/Id"
+            },
+            "membershipEpoch": {
+              "$ref": "#/$defs/Epoch"
+            },
+            "operationId": {
+              "$ref": "#/$defs/Id"
+            },
+            "confirmed": {
+              "const": true
+            }
+          },
+          "required": [
+            "groupId",
+            "membershipEpoch",
+            "operationId",
+            "confirmed"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "contractVersion",
+        "requestId",
+        "args"
+      ],
+      "additionalProperties": false
+    },
+    "Response_DissolveGroup": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "contractVersion": {
+              "const": "MVP-C01-draft.1"
+            },
+            "requestId": {
+              "$ref": "#/$defs/Id"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "groupId": {
+                  "$ref": "#/$defs/Id"
+                },
+                "operationId": {
+                  "$ref": "#/$defs/Id"
+                },
+                "state": {
+                  "const": "dissolved"
+                }
+              },
+              "required": [
+                "groupId",
+                "operationId",
+                "state"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "contractVersion",
+            "requestId",
+            "data"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "contractVersion": {
+              "const": "MVP-C01-draft.1"
+            },
+            "requestId": {
+              "$ref": "#/$defs/Id"
+            },
+            "error": {
+              "$ref": "#/$defs/Error"
+            }
+          },
+          "required": [
+            "contractVersion",
+            "requestId",
+            "error"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "Request_RevokeInvite": {
+      "type": "object",
+      "properties": {
+        "contractVersion": {
+          "const": "MVP-C01-draft.1"
+        },
+        "requestId": {
+          "$ref": "#/$defs/Id"
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "groupId": {
+              "$ref": "#/$defs/Id"
+            },
+            "membershipEpoch": {
+              "$ref": "#/$defs/Epoch"
+            },
+            "operationId": {
+              "$ref": "#/$defs/Id"
+            },
+            "inviteId": {
+              "$ref": "#/$defs/Id"
+            }
+          },
+          "required": [
+            "groupId",
+            "membershipEpoch",
+            "operationId",
+            "inviteId"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "contractVersion",
+        "requestId",
+        "args"
+      ],
+      "additionalProperties": false
+    },
+    "Response_RevokeInvite": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "contractVersion": {
+              "const": "MVP-C01-draft.1"
+            },
+            "requestId": {
+              "$ref": "#/$defs/Id"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "groupId": {
+                  "$ref": "#/$defs/Id"
+                },
+                "membershipEpoch": {
+                  "$ref": "#/$defs/Epoch"
+                },
+                "operationId": {
+                  "$ref": "#/$defs/Id"
+                },
+                "inviteId": {
+                  "$ref": "#/$defs/Id"
+                },
+                "state": {
+                  "const": "revoked"
+                }
+              },
+              "required": [
+                "groupId",
+                "membershipEpoch",
+                "operationId",
+                "inviteId",
+                "state"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "contractVersion",
+            "requestId",
+            "data"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "contractVersion": {
+              "const": "MVP-C01-draft.1"
+            },
+            "requestId": {
+              "$ref": "#/$defs/Id"
+            },
+            "error": {
+              "$ref": "#/$defs/Error"
+            }
+          },
+          "required": [
+            "contractVersion",
+            "requestId",
+            "error"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "Request_PrepareMedia": {
+      "type": "object",
+      "properties": {
+        "contractVersion": {
+          "const": "MVP-C01-draft.1"
+        },
+        "requestId": {
+          "$ref": "#/$defs/Id"
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "groupId": {
+              "$ref": "#/$defs/Id"
+            },
+            "membershipEpoch": {
+              "$ref": "#/$defs/Epoch"
+            },
+            "operationId": {
+              "$ref": "#/$defs/Id"
+            },
+            "kind": {
+              "const": "PHOTO"
+            },
+            "contentType": {
+              "enum": [
+                "image/jpeg",
+                "image/png",
+                "image/webp"
+              ]
+            },
+            "byteLength": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}(?![\\s\\S])"
+            }
+          },
+          "required": [
+            "groupId",
+            "membershipEpoch",
+            "operationId",
+            "kind",
+            "contentType",
+            "byteLength",
+            "sha256"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "contractVersion",
+        "requestId",
+        "args"
+      ],
+      "additionalProperties": false
+    },
+    "Response_PrepareMedia": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "contractVersion": {
+              "const": "MVP-C01-draft.1"
+            },
+            "requestId": {
+              "$ref": "#/$defs/Id"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "groupId": {
+                  "$ref": "#/$defs/Id"
+                },
+                "membershipEpoch": {
+                  "$ref": "#/$defs/Epoch"
+                },
+                "operationId": {
+                  "$ref": "#/$defs/Id"
+                },
+                "mediaId": {
+                  "$ref": "#/$defs/Id"
+                },
+                "uploadRef": {
+                  "$ref": "#/$defs/Opaque"
+                },
+                "expiresAt": {
+                  "$ref": "#/$defs/Time"
+                },
+                "state": {
+                  "const": "prepared"
+                }
+              },
+              "required": [
+                "groupId",
+                "membershipEpoch",
+                "operationId",
+                "mediaId",
+                "uploadRef",
+                "expiresAt",
+                "state"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "contractVersion",
+            "requestId",
+            "data"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "contractVersion": {
+              "const": "MVP-C01-draft.1"
+            },
+            "requestId": {
+              "$ref": "#/$defs/Id"
+            },
+            "error": {
+              "$ref": "#/$defs/Error"
+            }
+          },
+          "required": [
+            "contractVersion",
+            "requestId",
+            "error"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "Request_PublishPost": {
+      "type": "object",
+      "properties": {
+        "contractVersion": {
+          "const": "MVP-C01-draft.1"
+        },
+        "requestId": {
+          "$ref": "#/$defs/Id"
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "groupId": {
+              "$ref": "#/$defs/Id"
+            },
+            "membershipEpoch": {
+              "$ref": "#/$defs/Epoch"
+            },
+            "operationId": {
+              "$ref": "#/$defs/Id"
+            },
+            "kind": {
+              "const": "PHOTO"
+            },
+            "mediaId": {
+              "$ref": "#/$defs/Id"
+            }
+          },
+          "required": [
+            "groupId",
+            "membershipEpoch",
+            "operationId",
+            "kind",
+            "mediaId"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "contractVersion",
+        "requestId",
+        "args"
+      ],
+      "additionalProperties": false
+    },
+    "Response_PublishPost": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "contractVersion": {
+              "const": "MVP-C01-draft.1"
+            },
+            "requestId": {
+              "$ref": "#/$defs/Id"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "groupId": {
+                  "$ref": "#/$defs/Id"
+                },
+                "membershipEpoch": {
+                  "$ref": "#/$defs/Epoch"
+                },
+                "operationId": {
+                  "$ref": "#/$defs/Id"
+                },
+                "post": {
+                  "$ref": "#/$defs/Post"
+                }
+              },
+              "required": [
+                "groupId",
+                "membershipEpoch",
+                "operationId",
+                "post"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "contractVersion",
+            "requestId",
+            "data"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "contractVersion": {
+              "const": "MVP-C01-draft.1"
+            },
+            "requestId": {
+              "$ref": "#/$defs/Id"
+            },
+            "error": {
+              "$ref": "#/$defs/Error"
+            }
+          },
+          "required": [
+            "contractVersion",
+            "requestId",
+            "error"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "Request_ListGroupPosts": {
+      "type": "object",
+      "properties": {
+        "contractVersion": {
+          "const": "MVP-C01-draft.1"
+        },
+        "requestId": {
+          "$ref": "#/$defs/Id"
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "groupId": {
+              "$ref": "#/$defs/Id"
+            },
+            "membershipEpoch": {
+              "$ref": "#/$defs/Epoch"
+            },
+            "cursor": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Opaque"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "limit": {
+              "$ref": "#/$defs/PageLimit"
+            }
+          },
+          "required": [
+            "groupId",
+            "membershipEpoch",
+            "cursor",
+            "limit"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "contractVersion",
+        "requestId",
+        "args"
+      ],
+      "additionalProperties": false
+    },
+    "Response_ListGroupPosts": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "contractVersion": {
+              "const": "MVP-C01-draft.1"
+            },
+            "requestId": {
+              "$ref": "#/$defs/Id"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "groupId": {
+                  "$ref": "#/$defs/Id"
+                },
+                "membershipEpoch": {
+                  "$ref": "#/$defs/Epoch"
+                },
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/Post"
+                  },
+                  "maxItems": 100
+                },
+                "nextCursor": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/Opaque"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "groupId",
+                "membershipEpoch",
+                "items",
+                "nextCursor"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "contractVersion",
+            "requestId",
+            "data"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "contractVersion": {
+              "const": "MVP-C01-draft.1"
+            },
+            "requestId": {
+              "$ref": "#/$defs/Id"
+            },
+            "error": {
+              "$ref": "#/$defs/Error"
+            }
+          },
+          "required": [
+            "contractVersion",
+            "requestId",
+            "error"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "Request_GetPost": {
+      "type": "object",
+      "properties": {
+        "contractVersion": {
+          "const": "MVP-C01-draft.1"
+        },
+        "requestId": {
+          "$ref": "#/$defs/Id"
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "groupId": {
+              "$ref": "#/$defs/Id"
+            },
+            "membershipEpoch": {
+              "$ref": "#/$defs/Epoch"
+            },
+            "postId": {
+              "$ref": "#/$defs/Id"
+            }
+          },
+          "required": [
+            "groupId",
+            "membershipEpoch",
+            "postId"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "contractVersion",
+        "requestId",
+        "args"
+      ],
+      "additionalProperties": false
+    },
+    "Response_GetPost": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "contractVersion": {
+              "const": "MVP-C01-draft.1"
+            },
+            "requestId": {
+              "$ref": "#/$defs/Id"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "groupId": {
+                  "$ref": "#/$defs/Id"
+                },
+                "membershipEpoch": {
+                  "$ref": "#/$defs/Epoch"
+                },
+                "post": {
+                  "$ref": "#/$defs/Post"
+                }
+              },
+              "required": [
+                "groupId",
+                "membershipEpoch",
+                "post"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "contractVersion",
+            "requestId",
+            "data"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "contractVersion": {
+              "const": "MVP-C01-draft.1"
+            },
+            "requestId": {
+              "$ref": "#/$defs/Id"
+            },
+            "error": {
+              "$ref": "#/$defs/Error"
+            }
+          },
+          "required": [
+            "contractVersion",
+            "requestId",
+            "error"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "Request_GetMedia": {
+      "type": "object",
+      "properties": {
+        "contractVersion": {
+          "const": "MVP-C01-draft.1"
+        },
+        "requestId": {
+          "$ref": "#/$defs/Id"
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "groupId": {
+              "$ref": "#/$defs/Id"
+            },
+            "membershipEpoch": {
+              "$ref": "#/$defs/Epoch"
+            },
+            "postId": {
+              "$ref": "#/$defs/Id"
+            },
+            "mediaId": {
+              "$ref": "#/$defs/Id"
+            },
+            "variant": {
+              "enum": [
+                "thumbnail",
+                "original"
+              ]
+            }
+          },
+          "required": [
+            "groupId",
+            "membershipEpoch",
+            "postId",
+            "mediaId",
+            "variant"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "contractVersion",
+        "requestId",
+        "args"
+      ],
+      "additionalProperties": false
+    },
+    "Response_GetMedia": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "contractVersion": {
+              "const": "MVP-C01-draft.1"
+            },
+            "requestId": {
+              "$ref": "#/$defs/Id"
+            },
+            "data": {
+              "$ref": "#/$defs/MediaResult"
+            }
+          },
+          "required": [
+            "contractVersion",
+            "requestId",
+            "data"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "contractVersion": {
+              "const": "MVP-C01-draft.1"
+            },
+            "requestId": {
+              "$ref": "#/$defs/Id"
+            },
+            "error": {
+              "$ref": "#/$defs/Error"
+            }
+          },
+          "required": [
+            "contractVersion",
+            "requestId",
+            "error"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "Request_HideForSelf": {
+      "type": "object",
+      "properties": {
+        "contractVersion": {
+          "const": "MVP-C01-draft.1"
+        },
+        "requestId": {
+          "$ref": "#/$defs/Id"
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "groupId": {
+              "$ref": "#/$defs/Id"
+            },
+            "membershipEpoch": {
+              "$ref": "#/$defs/Epoch"
+            },
+            "operationId": {
+              "$ref": "#/$defs/Id"
+            },
+            "postId": {
+              "$ref": "#/$defs/Id"
+            }
+          },
+          "required": [
+            "groupId",
+            "membershipEpoch",
+            "operationId",
+            "postId"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "contractVersion",
+        "requestId",
+        "args"
+      ],
+      "additionalProperties": false
+    },
+    "Response_HideForSelf": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "contractVersion": {
+              "const": "MVP-C01-draft.1"
+            },
+            "requestId": {
+              "$ref": "#/$defs/Id"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "groupId": {
+                  "$ref": "#/$defs/Id"
+                },
+                "membershipEpoch": {
+                  "$ref": "#/$defs/Epoch"
+                },
+                "operationId": {
+                  "$ref": "#/$defs/Id"
+                },
+                "postId": {
+                  "$ref": "#/$defs/Id"
+                },
+                "state": {
+                  "const": "hidden"
+                }
+              },
+              "required": [
+                "groupId",
+                "membershipEpoch",
+                "operationId",
+                "postId",
+                "state"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "contractVersion",
+            "requestId",
+            "data"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "contractVersion": {
+              "const": "MVP-C01-draft.1"
+            },
+            "requestId": {
+              "$ref": "#/$defs/Id"
+            },
+            "error": {
+              "$ref": "#/$defs/Error"
+            }
+          },
+          "required": [
+            "contractVersion",
+            "requestId",
+            "error"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "Request_WithdrawPost": {
+      "type": "object",
+      "properties": {
+        "contractVersion": {
+          "const": "MVP-C01-draft.1"
+        },
+        "requestId": {
+          "$ref": "#/$defs/Id"
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "groupId": {
+              "$ref": "#/$defs/Id"
+            },
+            "membershipEpoch": {
+              "$ref": "#/$defs/Epoch"
+            },
+            "operationId": {
+              "$ref": "#/$defs/Id"
+            },
+            "postId": {
+              "$ref": "#/$defs/Id"
+            }
+          },
+          "required": [
+            "groupId",
+            "membershipEpoch",
+            "operationId",
+            "postId"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "contractVersion",
+        "requestId",
+        "args"
+      ],
+      "additionalProperties": false
+    },
+    "Response_WithdrawPost": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "contractVersion": {
+              "const": "MVP-C01-draft.1"
+            },
+            "requestId": {
+              "$ref": "#/$defs/Id"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "groupId": {
+                  "$ref": "#/$defs/Id"
+                },
+                "membershipEpoch": {
+                  "$ref": "#/$defs/Epoch"
+                },
+                "operationId": {
+                  "$ref": "#/$defs/Id"
+                },
+                "postId": {
+                  "$ref": "#/$defs/Id"
+                },
+                "state": {
+                  "const": "withdrawn"
+                }
+              },
+              "required": [
+                "groupId",
+                "membershipEpoch",
+                "operationId",
+                "postId",
+                "state"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "contractVersion",
+            "requestId",
+            "data"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "contractVersion": {
+              "const": "MVP-C01-draft.1"
+            },
+            "requestId": {
+              "$ref": "#/$defs/Id"
+            },
+            "error": {
+              "$ref": "#/$defs/Error"
+            }
+          },
+          "required": [
+            "contractVersion",
+            "requestId",
+            "error"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "Request_GetActiveGroupFeed": {
+      "type": "object",
+      "properties": {
+        "contractVersion": {
+          "const": "MVP-C01-draft.1"
+        },
+        "requestId": {
+          "$ref": "#/$defs/Id"
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "groupId": {
+              "$ref": "#/$defs/Id"
+            },
+            "membershipEpoch": {
+              "$ref": "#/$defs/Epoch"
+            },
+            "limit": {
+              "$ref": "#/$defs/PageLimit"
+            }
+          },
+          "required": [
+            "groupId",
+            "membershipEpoch",
+            "limit"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "contractVersion",
+        "requestId",
+        "args"
+      ],
+      "additionalProperties": false
+    },
+    "Response_GetActiveGroupFeed": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "contractVersion": {
+              "const": "MVP-C01-draft.1"
+            },
+            "requestId": {
+              "$ref": "#/$defs/Id"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "groupId": {
+                  "$ref": "#/$defs/Id"
+                },
+                "membershipEpoch": {
+                  "$ref": "#/$defs/Epoch"
+                },
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/Post"
+                  },
+                  "maxItems": 100
+                }
+              },
+              "required": [
+                "groupId",
+                "membershipEpoch",
+                "items"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "contractVersion",
+            "requestId",
+            "data"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "contractVersion": {
+              "const": "MVP-C01-draft.1"
+            },
+            "requestId": {
+              "$ref": "#/$defs/Id"
+            },
+            "error": {
+              "$ref": "#/$defs/Error"
+            }
+          },
+          "required": [
+            "contractVersion",
+            "requestId",
+            "error"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "Request_SyncGroupState": {
+      "type": "object",
+      "properties": {
+        "contractVersion": {
+          "const": "MVP-C01-draft.1"
+        },
+        "requestId": {
+          "$ref": "#/$defs/Id"
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "groupId": {
+              "$ref": "#/$defs/Id"
+            },
+            "membershipEpoch": {
+              "$ref": "#/$defs/Epoch"
+            }
+          },
+          "required": [
+            "groupId",
+            "membershipEpoch"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "contractVersion",
+        "requestId",
+        "args"
+      ],
+      "additionalProperties": false
+    },
+    "Response_SyncGroupState": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "contractVersion": {
+              "const": "MVP-C01-draft.1"
+            },
+            "requestId": {
+              "$ref": "#/$defs/Id"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "groupId": {
+                  "$ref": "#/$defs/Id"
+                },
+                "membershipEpoch": {
+                  "$ref": "#/$defs/Epoch"
+                },
+                "resetRequired": {
+                  "const": true
+                }
+              },
+              "required": [
+                "groupId",
+                "membershipEpoch",
+                "resetRequired"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "contractVersion",
+            "requestId",
+            "data"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "contractVersion": {
+              "const": "MVP-C01-draft.1"
+            },
+            "requestId": {
+              "$ref": "#/$defs/Id"
+            },
+            "error": {
+              "$ref": "#/$defs/Error"
+            }
+          },
+          "required": [
+            "contractVersion",
+            "requestId",
+            "error"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "ResolveResult": {
+      "type": "object",
+      "properties": {
+        "operationId": {
+          "$ref": "#/$defs/Id"
+        },
+        "originalOperation": {
+          "enum": [
+            "CreateGroup",
+            "CreateInvite",
+            "AcceptInvite",
+            "LeaveGroup",
+            "ProposeTransfer",
+            "AcceptTransfer",
+            "CancelTransfer",
+            "DissolveGroup",
+            "RevokeInvite",
+            "PrepareMedia",
+            "PublishPost",
+            "HideForSelf",
+            "WithdrawPost"
+          ]
+        },
+        "state": {
+          "enum": [
+            "committed",
+            "unknown",
+            "retry_same"
+          ]
+        },
+        "groupId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "membershipEpoch": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Epoch"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "operationId",
+        "originalOperation",
+        "state",
+        "groupId",
+        "membershipEpoch"
+      ],
+      "additionalProperties": false
+    },
+    "Request_ResolveOperation": {
+      "type": "object",
+      "properties": {
+        "contractVersion": {
+          "const": "MVP-C01-draft.1"
+        },
+        "requestId": {
+          "$ref": "#/$defs/Id"
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "operationId": {
+              "$ref": "#/$defs/Id"
+            },
+            "originalOperation": {
+              "enum": [
+                "CreateGroup",
+                "CreateInvite",
+                "AcceptInvite",
+                "LeaveGroup",
+                "ProposeTransfer",
+                "AcceptTransfer",
+                "CancelTransfer",
+                "DissolveGroup",
+                "RevokeInvite",
+                "PrepareMedia",
+                "PublishPost",
+                "HideForSelf",
+                "WithdrawPost"
+              ]
+            },
+            "groupId": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Id"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "membershipEpoch": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Epoch"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "operationId",
+            "originalOperation",
+            "groupId",
+            "membershipEpoch"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "contractVersion",
+        "requestId",
+        "args"
+      ],
+      "additionalProperties": false
+    },
+    "Response_ResolveOperation": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "contractVersion": {
+              "const": "MVP-C01-draft.1"
+            },
+            "requestId": {
+              "$ref": "#/$defs/Id"
+            },
+            "data": {
+              "$ref": "#/$defs/ResolveResult"
+            }
+          },
+          "required": [
+            "contractVersion",
+            "requestId",
+            "data"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "contractVersion": {
+              "const": "MVP-C01-draft.1"
+            },
+            "requestId": {
+              "$ref": "#/$defs/Id"
+            },
+            "error": {
+              "$ref": "#/$defs/Error"
+            }
+          },
+          "required": [
+            "contractVersion",
+            "requestId",
+            "error"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  },
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "const": "ListGroups"
+        },
+        "request": {
+          "$ref": "#/$defs/Request_ListGroups"
+        },
+        "response": {
+          "$ref": "#/$defs/Response_ListGroups"
+        }
+      },
+      "required": [
+        "operation",
+        "request",
+        "response"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "const": "CreateGroup"
+        },
+        "request": {
+          "$ref": "#/$defs/Request_CreateGroup"
+        },
+        "response": {
+          "$ref": "#/$defs/Response_CreateGroup"
+        }
+      },
+      "required": [
+        "operation",
+        "request",
+        "response"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "const": "CreateInvite"
+        },
+        "request": {
+          "$ref": "#/$defs/Request_CreateInvite"
+        },
+        "response": {
+          "$ref": "#/$defs/Response_CreateInvite"
+        }
+      },
+      "required": [
+        "operation",
+        "request",
+        "response"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "const": "PreviewInvite"
+        },
+        "request": {
+          "$ref": "#/$defs/Request_PreviewInvite"
+        },
+        "response": {
+          "$ref": "#/$defs/Response_PreviewInvite"
+        }
+      },
+      "required": [
+        "operation",
+        "request",
+        "response"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "const": "AcceptInvite"
+        },
+        "request": {
+          "$ref": "#/$defs/Request_AcceptInvite"
+        },
+        "response": {
+          "$ref": "#/$defs/Response_AcceptInvite"
+        }
+      },
+      "required": [
+        "operation",
+        "request",
+        "response"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "const": "LeaveGroup"
+        },
+        "request": {
+          "$ref": "#/$defs/Request_LeaveGroup"
+        },
+        "response": {
+          "$ref": "#/$defs/Response_LeaveGroup"
+        }
+      },
+      "required": [
+        "operation",
+        "request",
+        "response"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "const": "ProposeTransfer"
+        },
+        "request": {
+          "$ref": "#/$defs/Request_ProposeTransfer"
+        },
+        "response": {
+          "$ref": "#/$defs/Response_ProposeTransfer"
+        }
+      },
+      "required": [
+        "operation",
+        "request",
+        "response"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "const": "AcceptTransfer"
+        },
+        "request": {
+          "$ref": "#/$defs/Request_AcceptTransfer"
+        },
+        "response": {
+          "$ref": "#/$defs/Response_AcceptTransfer"
+        }
+      },
+      "required": [
+        "operation",
+        "request",
+        "response"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "const": "CancelTransfer"
+        },
+        "request": {
+          "$ref": "#/$defs/Request_CancelTransfer"
+        },
+        "response": {
+          "$ref": "#/$defs/Response_CancelTransfer"
+        }
+      },
+      "required": [
+        "operation",
+        "request",
+        "response"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "const": "DissolveGroup"
+        },
+        "request": {
+          "$ref": "#/$defs/Request_DissolveGroup"
+        },
+        "response": {
+          "$ref": "#/$defs/Response_DissolveGroup"
+        }
+      },
+      "required": [
+        "operation",
+        "request",
+        "response"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "const": "RevokeInvite"
+        },
+        "request": {
+          "$ref": "#/$defs/Request_RevokeInvite"
+        },
+        "response": {
+          "$ref": "#/$defs/Response_RevokeInvite"
+        }
+      },
+      "required": [
+        "operation",
+        "request",
+        "response"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "const": "PrepareMedia"
+        },
+        "request": {
+          "$ref": "#/$defs/Request_PrepareMedia"
+        },
+        "response": {
+          "$ref": "#/$defs/Response_PrepareMedia"
+        }
+      },
+      "required": [
+        "operation",
+        "request",
+        "response"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "const": "PublishPost"
+        },
+        "request": {
+          "$ref": "#/$defs/Request_PublishPost"
+        },
+        "response": {
+          "$ref": "#/$defs/Response_PublishPost"
+        }
+      },
+      "required": [
+        "operation",
+        "request",
+        "response"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "const": "ListGroupPosts"
+        },
+        "request": {
+          "$ref": "#/$defs/Request_ListGroupPosts"
+        },
+        "response": {
+          "$ref": "#/$defs/Response_ListGroupPosts"
+        }
+      },
+      "required": [
+        "operation",
+        "request",
+        "response"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "const": "GetPost"
+        },
+        "request": {
+          "$ref": "#/$defs/Request_GetPost"
+        },
+        "response": {
+          "$ref": "#/$defs/Response_GetPost"
+        }
+      },
+      "required": [
+        "operation",
+        "request",
+        "response"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "const": "GetMedia"
+        },
+        "request": {
+          "$ref": "#/$defs/Request_GetMedia"
+        },
+        "response": {
+          "$ref": "#/$defs/Response_GetMedia"
+        }
+      },
+      "required": [
+        "operation",
+        "request",
+        "response"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "const": "HideForSelf"
+        },
+        "request": {
+          "$ref": "#/$defs/Request_HideForSelf"
+        },
+        "response": {
+          "$ref": "#/$defs/Response_HideForSelf"
+        }
+      },
+      "required": [
+        "operation",
+        "request",
+        "response"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "const": "WithdrawPost"
+        },
+        "request": {
+          "$ref": "#/$defs/Request_WithdrawPost"
+        },
+        "response": {
+          "$ref": "#/$defs/Response_WithdrawPost"
+        }
+      },
+      "required": [
+        "operation",
+        "request",
+        "response"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "const": "GetActiveGroupFeed"
+        },
+        "request": {
+          "$ref": "#/$defs/Request_GetActiveGroupFeed"
+        },
+        "response": {
+          "$ref": "#/$defs/Response_GetActiveGroupFeed"
+        }
+      },
+      "required": [
+        "operation",
+        "request",
+        "response"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "const": "SyncGroupState"
+        },
+        "request": {
+          "$ref": "#/$defs/Request_SyncGroupState"
+        },
+        "response": {
+          "$ref": "#/$defs/Response_SyncGroupState"
+        }
+      },
+      "required": [
+        "operation",
+        "request",
+        "response"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "const": "ResolveOperation"
+        },
+        "request": {
+          "$ref": "#/$defs/Request_ResolveOperation"
+        },
+        "response": {
+          "$ref": "#/$defs/Response_ResolveOperation"
+        }
+      },
+      "required": [
+        "operation",
+        "request",
+        "response"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}
