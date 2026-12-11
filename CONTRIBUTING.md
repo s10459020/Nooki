@@ -62,3 +62,7 @@
 ## 分支管理
 
 日常由 `develop` 建立 `feature/<主題>`；feature PR 指向 `develop`，審核完成後 `develop` PR 指向 `main`，正式發版合併至 `main`，再同步 `gh-pages` 作為 GitHub Pages 實際發布分支。當有明確的管理員緊急或單輪維護授權而直接修改 `main`，**必須先核對 develop 是否為 main 的祖先，再以安全 fast-forward 恢復 develop 的發展基線**；不得覆蓋另一人的分支工作。詳見 [docs/BRANCHING.md](docs/BRANCHING.md)。
+
+## 官網維護責任
+
+菇菇雞負責 Nooki 官網的設計、內容整理及發布；官網以根目錄四個固定分類呈現產品、功能、前端與後端，不屬於任何個人研究資料夾。網站維護不等於共同產品決議權，個人提案、共同採用與實作狀態仍須清楚區分。果子的個人研究維護及獨立發想權不變。

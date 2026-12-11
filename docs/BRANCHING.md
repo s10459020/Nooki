@@ -36,3 +36,7 @@ Nooki 已在 2026-12-10 以 `gh-pages` 分支成功自動啟用 GitHub Pages，�
 網站和產品摘要是公開協作介紹，不直接取代 Library 中已核可的 Constitution 或 Feature 001 規格。不得將私人群組內容、帳號憑證或未獲授權的內部原件放到公開 Repository。現行小窩概念為一個群組對應一個小窩；房間及小窩延伸已暫緩。照片事件傳遞、同步和儲存細節仍依正式規格流程處理。
 
 共同開發者設計入口本次修訂採 `feature/co-developer-design-hub` → `develop` → `main` → `gh-pages`；任何階段均以實際 PR、分支及 Pages 部署紀錄驗證。
+
+## 官網資產發布邊界
+
+官網固定來源為根目錄 `index.html`、`functions.html`、`frontend.html`、`backend.html`、`design.css` 及必要網站資產。舊網站入口僅作相容轉址；發布時只同步核可的網站資產到 `gh-pages`，不複製整個 Monorepo 或工程與研究原件。官網由菇菇雞維護；不改變共同產品核可規則。
