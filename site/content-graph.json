@@ -1215,7 +1215,7 @@
       ],
       "mustNotOwn": [
         "data-authority",
-        "server-authorization",
+        "membership",
         "transaction-boundary"
       ],
       "readerOutcome": "工程讀者理解 App/Widget 如何綁定作用域、呈現狀態及完成操作。"
@@ -1240,13 +1240,15 @@
     },
     "hgr-01/": {
       "role": "正式工程定義與證據入口",
-      "owns": [
-        "formal-requirement",
-        "formal-design",
-        "formal-contract",
-        "verification-evidence"
+      "owns": [],
+      "authoritativeFor": [
+        "verification-evidence",
+        "exchange-contract",
+        "data-authority",
+        "decision-status",
+        "feature-obligation"
       ],
-      "readerOutcome": "人工審查者核對權威文件、模型、契約、需求追溯與證據限制。"
+      "readerOutcome": "人工審查者核對權威文件、模型、契約、需求追溯與證據。"
     }
   },
   "diagramPolicy": {
