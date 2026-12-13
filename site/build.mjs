@@ -15,6 +15,8 @@ function renderSite(read){
  need(graph.concepts.every(x=>x.owner&&x.owner.page&&x.owner.section&&x.label&&x.question&&Array.isArray(x.sources)&&x.sources.length>0),"content concept metadata");
  need(graph.relationships.every(x=>conceptIds.has(x.from)&&conceptIds.has(x.to)&&x.type),"content graph relationship");
  need(graph.crossPageFlows.every(x=>x.id&&Array.isArray(x.steps)&&x.steps.every(([p,s])=>map.pages[p]&&map.pages[p].readingOrder.includes(s))),"cross-page flow reference");
+ need(graph.concepts.every(x=>map.pages[x.owner.page]?.readingOrder.includes(x.owner.section)&&(x.views||[]).every(v=>map.pages[v.page]?.readingOrder.includes(v.section))),"concept owner/view reference");
+ need(Object.entries(graph.pageRoles).every(([p,x])=>(p==="hgr-01/"||map.pages[p])&&[...(x.owns||[]),...(x.mustNotOwn||[]),...(x.authoritativeFor||[])].every(id=>conceptIds.has(id))),"page role concept reference");
  need(JSON.stringify(Object.keys(cat.operations))===JSON.stringify(map.operationOrder),"operation set changed");
  need(JSON.stringify(Object.keys(defs))===JSON.stringify(map.definitionOrder),"definition set changed");
  need(JSON.stringify(cat.operations)===JSON.stringify(map.operationDescriptor),"operation contract changed");
@@ -42,6 +44,9 @@ function renderSite(read){
 const root=dirname(fileURLToPath(import.meta.url));
 const read=n=>{const p=resolve(root,n),r=relative(root,p);if(r.startsWith("..")||isAbsolute(r))throw Error("source path escape");return readFileSync(p,"utf8");};
 const map=JSON.parse(read("page-map.json"));
+const reader=JSON.parse(read("reader-model.json")),graph=JSON.parse(read("content-graph.json"));
+const sourcePaths=new Set([...Object.values(reader.pages).flatMap(p=>Object.values(p.sections).flatMap(s=>s.authorityRefs)),...graph.concepts.flatMap(c=>c.sources)]);
+for(const source of sourcePaths){const target=resolve(root,"..",source),rel=relative(resolve(root,".."),target);if(rel.startsWith("..")||isAbsolute(rel)||!existsSync(target))throw Error("missing or unsafe authority source "+source);}
 for(const [n,h] of Object.entries(map.contractHashes))if(createHash("sha256").update(read("contracts/"+n)).digest("hex")!==h)throw Error("contract digest mismatch "+n);
 const output=renderSite(read);
 if(existsSync(join(root,"..","mvp-contract.schema.json"))||existsSync(join(root,"..","mvp-operations.json")))throw Error("internal draft contracts must not be published");
