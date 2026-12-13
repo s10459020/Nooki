@@ -38,8 +38,8 @@
       "revision": "審查整理版",
       "renderMode": "markdown",
       "path": "review-documents/ICD.md",
-      "bytes": 38356,
-      "sha256": "79643afa745d271725d50e5b6d47d82e8459fb83de52b8d1a560f0e5a2721846"
+      "bytes": 38211,
+      "sha256": "ab241a1788262885c32a0a1430979b003bad2a53fad1d677e05a3c304e7687ca"
     },
     {
       "name": "UI.md",
@@ -56,8 +56,8 @@
       "revision": "審查整理版",
       "renderMode": "markdown",
       "path": "review-documents/V&V.md",
-      "bytes": 30353,
-      "sha256": "d59658d7b39b2e596b30c36d8246b5659e85e46ca2ceb668e7b750a4873e4d16"
+      "bytes": 30344,
+      "sha256": "aa556d81c5bd29e6a791c19d7a4b09325e79cd404c95cd103f46d9505ea46bf8"
     },
     {
       "name": "design-model-summary.md",
@@ -74,8 +74,8 @@
       "revision": "審查整理版",
       "renderMode": "markdown",
       "path": "review-documents/SAD.md",
-      "bytes": 44937,
-      "sha256": "822b83ce05ceb6139cc24ed4df4453cdf338d8cbad962df36749e0d1ef065c5a"
+      "bytes": 44602,
+      "sha256": "b96ac69f6e1032cf0f73720d6f8c05dbc03afb902d337f735519707a7a549da8"
     },
     {
       "name": "SDD-DDS.md",
@@ -83,8 +83,8 @@
       "revision": "審查整理版",
       "renderMode": "markdown",
       "path": "review-documents/SDD-DDS.md",
-      "bytes": 55261,
-      "sha256": "e8cd9e8992ac3680de2cfca30b6a1364f1799fe3db1183584c6a5bfde71f43ff"
+      "bytes": 55280,
+      "sha256": "de28ef5acb130df027bbf18d95c2de5547b7ca99786fc068d4652b156994546c"
     },
     {
       "name": "PRD.md",
@@ -92,8 +92,8 @@
       "revision": "審查整理版",
       "renderMode": "markdown",
       "path": "review-documents/PRD.md",
-      "bytes": 13958,
-      "sha256": "7ae5ab0e3d5c4ce7ba746485e52d8500dd660fefe2d74bb88fc413637dfd1d8b"
+      "bytes": 13670,
+      "sha256": "8e4c75590419fa2ebe2a27ea258f16cda459708adccaae805f2eaa93c4db7ce5"
     },
     {
       "name": "SRS.md",
@@ -101,8 +101,8 @@
       "revision": "審查整理版",
       "renderMode": "markdown",
       "path": "review-documents/SRS.md",
-      "bytes": 39577,
-      "sha256": "6be6c1449dcc512287003323f3658ec95a0559d32861fca497f9e9bac7980b4b"
+      "bytes": 39449,
+      "sha256": "e87f383d6814d7def24d581da329ce53a3cb2678f31d68b13422e2a7538b945f"
     },
     {
       "name": "evidence-register-R1.md",
