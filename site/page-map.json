@@ -384,6 +384,7 @@
         "overview",
         "boundary",
         "app",
+        "screen-rules",
         "shared",
         "widget",
         "state",
@@ -400,7 +401,7 @@
         "data",
         "services",
         "interfaces",
-        "flow",
+        "publication-flow",
         "security",
         "operations"
       ]
