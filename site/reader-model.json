@@ -1,5 +1,5 @@
 {
-  "version": "L3-R1",
+  "version": "L3-R2",
   "title": "Nooki 雙層閱讀模型與內容責任",
   "purpose": "讓一般讀者不依賴內部工程背景即可理解 Nooki；同時讓工程讀者能沿入口找到責任邊界、設計細節及權威文件。",
   "principles": [
@@ -9,7 +9,9 @@
     "前兩頁（產品、功能）必須足以讓一般讀者理解整個產品；前端、後端及 HGR-01 是工程深化路徑，不是一般讀者的必要前置。",
     "每一項內容只設一個主要歸屬；跨頁重複只允許因讀者問題不同而作必要摘要。",
     "已核可共同產品方向、首階段工程基線、後續方向、設計候選、實作及驗證必須分開表述。",
-    "不得把 HGR-01、Feature ID、內部版本、工具或協作流程當成一般讀者理解產品的前置知識."
+    "不得把 HGR-01、Feature ID、內部版本、工具或協作流程當成一般讀者理解產品的前置知識.",
+    "每個內容單元都必須指向內容知識圖中的概念；跨頁重複只呈現該頁責任視角，不另立第二份權威。",
+    "每個概念只設一個主要內容主責；其他頁面以視角關係及來源引用承接。"
   ],
   "layers": {
     "general": {
@@ -168,6 +170,10 @@
           "authorityRefs": [
             "共同產品認知.md",
             "hgr-01/review-documents/PRD.md"
+          ],
+          "conceptIds": [
+            "product-intent",
+            "relationship-value"
           ]
         },
         "purpose": {
@@ -177,6 +183,11 @@
           "authorityRefs": [
             "共同產品認知.md",
             "hgr-01/review-documents/PRD.md"
+          ],
+          "conceptIds": [
+            "product-intent",
+            "relationship-value",
+            "group-space"
           ]
         },
         "value": {
@@ -186,6 +197,10 @@
           "authorityRefs": [
             "共同產品認知.md",
             "hgr-01/review-documents/PRD.md"
+          ],
+          "conceptIds": [
+            "relationship-value",
+            "product-boundary"
           ]
         },
         "first-release": {
@@ -196,6 +211,14 @@
             "共同產品認知.md",
             "hgr-01/review-documents/PRD.md",
             "hgr-01/review-documents/SRS.md"
+          ],
+          "conceptIds": [
+            "release-scope",
+            "group-space",
+            "membership",
+            "post",
+            "media",
+            "widget-activity"
           ]
         },
         "future": {
@@ -204,6 +227,12 @@
           "readerQuestion": "未來還能怎麼分享？",
           "authorityRefs": [
             "共同產品認知.md"
+          ],
+          "conceptIds": [
+            "mood",
+            "daily-topic",
+            "media",
+            "drawing"
           ]
         },
         "boundaries": {
@@ -214,6 +243,13 @@
             "共同產品認知.md",
             "hgr-01/review-documents/PRD.md",
             "hgr-01/review-documents/SRS.md"
+          ],
+          "conceptIds": [
+            "group-space",
+            "membership",
+            "author-rights",
+            "content-lifecycle",
+            "product-boundary"
           ]
         },
         "status": {
@@ -224,6 +260,10 @@
             "共同產品認知.md",
             "hgr-01/review-documents/PRD.md",
             "hgr-01/review-documents/SRS.md"
+          ],
+          "conceptIds": [
+            "release-scope",
+            "decision-status"
           ]
         },
         "scenarios": {
@@ -233,6 +273,12 @@
           "authorityRefs": [
             "共同產品認知.md",
             "hgr-01/review-documents/PRD.md"
+          ],
+          "conceptIds": [
+            "post",
+            "view-projection",
+            "widget-activity",
+            "relationship-value"
           ]
         }
       }
@@ -265,6 +311,13 @@
           "authorityRefs": [
             "共同產品認知.md",
             "hgr-01/review-documents/PRD.md"
+          ],
+          "conceptIds": [
+            "capability-domain",
+            "group-space",
+            "post",
+            "view-projection",
+            "decision-status"
           ]
         },
         "group": {
@@ -274,6 +327,11 @@
           "authorityRefs": [
             "共同產品認知.md",
             "hgr-01/review-documents/SRS.md"
+          ],
+          "conceptIds": [
+            "group-space",
+            "membership",
+            "invite-governance"
           ]
         },
         "content": {
@@ -284,6 +342,12 @@
             "共同產品認知.md",
             "hgr-01/review-documents/PRD.md",
             "hgr-01/review-documents/SRS.md"
+          ],
+          "conceptIds": [
+            "post",
+            "media",
+            "mood",
+            "daily-topic"
           ]
         },
         "interaction": {
@@ -294,6 +358,11 @@
             "共同產品認知.md",
             "hgr-01/review-documents/SRS.md",
             "hgr-01/review-documents/UI.md"
+          ],
+          "conceptIds": [
+            "comment",
+            "drawing",
+            "author-rights"
           ]
         },
         "views": {
@@ -304,6 +373,11 @@
             "共同產品認知.md",
             "hgr-01/review-documents/SRS.md",
             "hgr-01/review-documents/UI.md"
+          ],
+          "conceptIds": [
+            "view-projection",
+            "widget-activity",
+            "membership"
           ]
         },
         "rights": {
@@ -313,6 +387,12 @@
           "authorityRefs": [
             "共同產品認知.md",
             "hgr-01/review-documents/SRS.md"
+          ],
+          "conceptIds": [
+            "author-rights",
+            "content-lifecycle",
+            "membership",
+            "account-lifecycle"
           ]
         },
         "scope": {
@@ -323,6 +403,11 @@
             "共同產品認知.md",
             "hgr-01/review-documents/PRD.md",
             "hgr-01/review-documents/SRS.md"
+          ],
+          "conceptIds": [
+            "release-scope",
+            "decision-status",
+            "feature-obligation"
           ]
         },
         "feature-obligations": {
@@ -333,6 +418,12 @@
             "hgr-01/review-documents/SRS.md",
             "hgr-01/review-documents/UI.md",
             "hgr-01/review-documents/requirement-verification-matrix-R4.csv"
+          ],
+          "conceptIds": [
+            "feature-obligation",
+            "drawing",
+            "author-rights",
+            "account-lifecycle"
           ]
         }
       }
@@ -368,6 +459,10 @@
             "hgr-01/review-documents/PRD.md",
             "hgr-01/review-documents/SRS.md",
             "hgr-01/review-documents/UI.md"
+          ],
+          "conceptIds": [
+            "client-context",
+            "view-projection"
           ]
         },
         "boundary": {
@@ -377,6 +472,11 @@
           "authorityRefs": [
             "hgr-01/review-documents/UI.md",
             "hgr-01/review-documents/SAD.md"
+          ],
+          "conceptIds": [
+            "client-context",
+            "group-space",
+            "widget-activity"
           ]
         },
         "app": {
@@ -386,6 +486,12 @@
           "authorityRefs": [
             "hgr-01/review-documents/UI.md",
             "hgr-01/review-documents/SRS.md"
+          ],
+          "conceptIds": [
+            "client-context",
+            "membership",
+            "post",
+            "view-projection"
           ]
         },
         "screen-rules": {
@@ -394,6 +500,11 @@
           "readerQuestion": "畫面如何呈現內容與狀態？",
           "authorityRefs": [
             "hgr-01/review-documents/UI.md"
+          ],
+          "conceptIds": [
+            "post",
+            "view-projection",
+            "decision-status"
           ]
         },
         "shared": {
@@ -404,6 +515,11 @@
             "hgr-01/review-documents/UI.md",
             "hgr-01/review-documents/ICD.md",
             "hgr-01/review-documents/SDD-DDS.md"
+          ],
+          "conceptIds": [
+            "client-context",
+            "membership",
+            "operation-result"
           ]
         },
         "widget": {
@@ -414,6 +530,11 @@
             "共同產品認知.md",
             "hgr-01/review-documents/UI.md",
             "hgr-01/review-documents/SRS.md"
+          ],
+          "conceptIds": [
+            "widget-activity",
+            "client-context",
+            "membership"
           ]
         },
         "state": {
@@ -424,6 +545,11 @@
             "hgr-01/review-documents/UI.md",
             "hgr-01/review-documents/ICD.md",
             "hgr-01/review-documents/SDD-DDS.md"
+          ],
+          "conceptIds": [
+            "operation-result",
+            "client-context",
+            "content-lifecycle"
           ]
         },
         "extensions": {
@@ -433,6 +559,12 @@
           "authorityRefs": [
             "hgr-01/review-documents/SRS.md",
             "hgr-01/review-documents/UI.md"
+          ],
+          "conceptIds": [
+            "mood",
+            "daily-topic",
+            "comment",
+            "drawing"
           ]
         },
         "visual-system": {
@@ -441,6 +573,9 @@
           "readerQuestion": "前端如何維持一致？",
           "authorityRefs": [
             "hgr-01/review-documents/UI.md"
+          ],
+          "conceptIds": [
+            "view-projection"
           ]
         },
         "journey": {
@@ -451,6 +586,13 @@
             "hgr-01/review-documents/UI.md",
             "hgr-01/review-documents/ICD.md",
             "hgr-01/review-documents/SDD-DDS.md"
+          ],
+          "conceptIds": [
+            "client-context",
+            "membership",
+            "post",
+            "media",
+            "operation-result"
           ]
         }
       }
@@ -487,6 +629,11 @@
             "hgr-01/review-documents/PRD.md",
             "hgr-01/review-documents/SRS.md",
             "hgr-01/review-documents/SAD.md"
+          ],
+          "conceptIds": [
+            "system-boundary",
+            "membership",
+            "data-authority"
           ]
         },
         "system": {
@@ -495,6 +642,10 @@
           "readerQuestion": "系統由哪些部分組成？",
           "authorityRefs": [
             "hgr-01/review-documents/SAD.md"
+          ],
+          "conceptIds": [
+            "system-boundary",
+            "service-responsibility"
           ]
         },
         "data": {
@@ -504,6 +655,13 @@
           "authorityRefs": [
             "hgr-01/review-documents/SDD-DDS.md",
             "hgr-01/review-documents/SRS.md"
+          ],
+          "conceptIds": [
+            "data-authority",
+            "group-space",
+            "post",
+            "media",
+            "mood"
           ]
         },
         "services": {
@@ -513,6 +671,11 @@
           "authorityRefs": [
             "hgr-01/review-documents/SAD.md",
             "hgr-01/review-documents/SDD-DDS.md"
+          ],
+          "conceptIds": [
+            "service-responsibility",
+            "transaction-boundary",
+            "data-authority"
           ]
         },
         "interfaces": {
@@ -521,6 +684,10 @@
           "readerQuestion": "前端如何與後端交換資料？",
           "authorityRefs": [
             "hgr-01/review-documents/ICD.md"
+          ],
+          "conceptIds": [
+            "exchange-contract",
+            "operation-result"
           ]
         },
         "publication-flow": {
@@ -530,6 +697,12 @@
           "authorityRefs": [
             "hgr-01/review-documents/SDD-DDS.md",
             "hgr-01/review-documents/ICD.md"
+          ],
+          "conceptIds": [
+            "media",
+            "post",
+            "transaction-boundary",
+            "operation-result"
           ]
         },
         "security": {
@@ -539,6 +712,11 @@
           "authorityRefs": [
             "hgr-01/review-documents/SRS.md",
             "hgr-01/review-documents/SDD-DDS.md"
+          ],
+          "conceptIds": [
+            "membership",
+            "author-rights",
+            "content-lifecycle"
           ]
         },
         "operations": {
@@ -548,6 +726,10 @@
           "authorityRefs": [
             "hgr-01/review-documents/OPS.md",
             "hgr-01/review-documents/SAD.md"
+          ],
+          "conceptIds": [
+            "recovery",
+            "decision-status"
           ]
         },
         "data-lifecycle": {
@@ -558,6 +740,12 @@
             "hgr-01/review-documents/SRS.md",
             "hgr-01/review-documents/SDD-DDS.md",
             "hgr-01/review-documents/OPS.md"
+          ],
+          "conceptIds": [
+            "content-lifecycle",
+            "author-rights",
+            "data-authority",
+            "account-lifecycle"
           ]
         },
         "architecture-status": {
@@ -567,9 +755,16 @@
           "authorityRefs": [
             "hgr-01/review-documents/SAD.md",
             "hgr-01/review-documents/OPS.md"
+          ],
+          "conceptIds": [
+            "decision-status",
+            "system-boundary",
+            "recovery"
           ]
         }
       }
     }
-  }
+  },
+  "conceptGraphFile": "content-graph.json",
+  "crossPageFlows": "content-graph.json#/crossPageFlows"
 }
