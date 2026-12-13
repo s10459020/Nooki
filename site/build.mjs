@@ -4,16 +4,16 @@ import {fileURLToPath} from "node:url";
 import {createHash} from "node:crypto";
 function renderSite(read){
  const need=(v,m)=>{if(!v)throw Error(m)};
- const map=JSON.parse(read("page-map.json")),pub=JSON.parse(read("publication.json"));
+ const map=JSON.parse(read("page-map.json")),reader=JSON.parse(read("reader-model.json")),pub=JSON.parse(read("publication.json"));
  const schema=read("contracts/mvp-contract.schema.json"),operations=read("contracts/mvp-operations.json");
  const defs=JSON.parse(schema).$defs,cat=JSON.parse(operations);
- need(map.version==="R8"&&cat.version==="MVP-C01-draft.1","source revision");
+ need(map.version==="R10"&&reader.version===map.readerModelVersion&&cat.version==="MVP-C01-draft.1","source revision");
  need(JSON.stringify(Object.keys(cat.operations))===JSON.stringify(map.operationOrder),"operation set changed");
  need(JSON.stringify(Object.keys(defs))===JSON.stringify(map.definitionOrder),"definition set changed");
  need(JSON.stringify(cat.operations)===JSON.stringify(map.operationDescriptor),"operation contract changed");
  const used=new Set(),out={};
  for(const [page,info] of Object.entries(map.pages)){
-  const frags=JSON.parse(read(info.components)),seen=new Set(),order=[];
+  const frags=JSON.parse(read(info.components)),seen=new Set(),order=[];\n  need(reader.pages[page]&&JSON.stringify(reader.pages[page].sectionOrder)===JSON.stringify(info.readingOrder),"reader model order "+page);
   const html=read(info.template).replace(/@@SLOT:([a-zA-Z0-9_-]+)@@/g,(_,key)=>{
    need(Object.hasOwn(frags,key)&&!seen.has(key),"missing or duplicate section "+key);
    seen.add(key);if(key.startsWith("section-"))order.push(key.slice(8));return frags[key];
