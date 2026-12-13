@@ -18,7 +18,7 @@ function renderSite(read){
 const root=dirname(fileURLToPath(import.meta.url));const read=n=>{const p=resolve(root,n),r=relative(root,p);if(r.startsWith("..")||isAbsolute(r))throw Error("source path escape");return readFileSync(p,"utf8")};const map=JSON.parse(read("page-map.json"));for(const [n,h] of Object.entries(map.contractHashes))if(createHash("sha256").update(read("contracts/"+n)).digest("hex")!==h)throw Error("contract digest mismatch "+n);const output=renderSite(read);
 // Review snapshot: preserve original bytes, verify all pinned artifacts and copy only the explicit public set.
 const reviewRoot=join(root,"..","hgr-01"), reviewCatalog=readFileSync(join(reviewRoot,"catalog.json"),"utf8"), review=JSON.parse(reviewCatalog);
-if(review.snapshot!=="NCK-DOCSET-R8-20261213"||review.documents.length!==17||new Set(review.documents.map(d=>d.name)).size!==17)throw Error("review catalog");
+if(review.snapshot!=="NCK-DOCSET-R8-20261213"||review.documents.length!==15||new Set(review.documents.map(d=>d.name)).size!==15||review.documents.some(d=>["hgr-01-preparation-R5.md","document-set-manifest-R8.md"].includes(d.name)))throw Error("review catalog");
 output["hgr-01/catalog.json"]=reviewCatalog;
 output["hgr-01/index.html"]=readFileSync(join(reviewRoot,"index.html"),"utf8");
 for(const d of review.documents){

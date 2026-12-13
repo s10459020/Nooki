@@ -151,26 +151,6 @@
       "gitBlob": "3da19ff66ede9b3cb6dcbec4dc025ca8d0fb6965",
       "category": "追溯與審查",
       "renderMode": "markdown"
-    },
-    {
-      "name": "hgr-01-preparation-R5.md",
-      "revision": "R5",
-      "path": "documents/hgr-01-preparation-R5.md",
-      "bytes": 5039,
-      "sha256": "261b3a8a55f98da0adffc53b36cb561d3578200a4e96f986536c77914b38406d",
-      "gitBlob": "473a7040381477e6a709ca546f7e4b2aefb40afe",
-      "category": "追溯與審查",
-      "renderMode": "markdown"
-    },
-    {
-      "name": "document-set-manifest-R8.md",
-      "revision": "R8",
-      "path": "documents/document-set-manifest-R8.md",
-      "bytes": 3235,
-      "sha256": "6be2fe956942a6b3d6e14bfcd982c892645d8674907b62342b49521954156c0e",
-      "gitBlob": "fa774c4e4624e25c2547e80109e1227fcb569889",
-      "category": "追溯與審查",
-      "renderMode": "markdown"
     }
   ],
   "readerVersion": "R2",
