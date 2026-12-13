@@ -417,7 +417,7 @@
           "authorityRefs": [
             "hgr-01/review-documents/SRS.md",
             "hgr-01/review-documents/UI.md",
-            "hgr-01/review-documents/requirement-verification-matrix-R4.csv"
+            "hgr-01/documents/requirement-verification-matrix-R4.csv"
           ],
           "conceptIds": [
             "feature-obligation",
