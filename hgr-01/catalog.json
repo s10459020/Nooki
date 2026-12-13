@@ -8,7 +8,9 @@
       "path": "documents/PRD.md",
       "bytes": 15128,
       "sha256": "6c3cbf8e8425d3b3f5da1b140a95f5a7af2aa4f0b8e2ad493f4aa7391354780a",
-      "gitBlob": "9daba26f607ddf2bebf314ca0ba049bfd4e62e19"
+      "gitBlob": "9daba26f607ddf2bebf314ca0ba049bfd4e62e19",
+      "category": "產品與需求",
+      "renderMode": "markdown"
     },
     {
       "name": "SRS.md",
@@ -16,7 +18,9 @@
       "path": "documents/SRS.md",
       "bytes": 40523,
       "sha256": "17b0d740d2c09fc83e97f55543ec0ec0d4e74399c20f4325750bf520afb9a6dd",
-      "gitBlob": "7a2ce6225ce9e3e81c60d9f0c15ff623a23e46e3"
+      "gitBlob": "7a2ce6225ce9e3e81c60d9f0c15ff623a23e46e3",
+      "category": "產品與需求",
+      "renderMode": "markdown"
     },
     {
       "name": "SAD.md",
@@ -24,7 +28,9 @@
       "path": "documents/SAD.md",
       "bytes": 45652,
       "sha256": "935cfea47eb87ab257dbb4b9e5fa897d6e5d0f6ecd145153ed56c87c64016f52",
-      "gitBlob": "b6e2fb6e36e2194538edafb446319e927f8f556f"
+      "gitBlob": "b6e2fb6e36e2194538edafb446319e927f8f556f",
+      "category": "架構與資料",
+      "renderMode": "markdown"
     },
     {
       "name": "SDD-DDS.md",
@@ -32,7 +38,9 @@
       "path": "documents/SDD-DDS.md",
       "bytes": 78943,
       "sha256": "f4c5de5b399ae90258797fc5ae4697f72d81b2528450f33286bcf857ba8e6fa4",
-      "gitBlob": "3598acdde3286eec20a410ffac7f12da124f1b50"
+      "gitBlob": "3598acdde3286eec20a410ffac7f12da124f1b50",
+      "category": "架構與資料",
+      "renderMode": "markdown"
     },
     {
       "name": "ICD.md",
@@ -40,7 +48,9 @@
       "path": "documents/ICD.md",
       "bytes": 38574,
       "sha256": "ecf348bb4eed9e9e28fec937b523fc96511cee3dfc0b4bcfc48b462cee3b215b",
-      "gitBlob": "b96ead660fdcc95ac3f78b1268f0896ba23a132f"
+      "gitBlob": "b96ead660fdcc95ac3f78b1268f0896ba23a132f",
+      "category": "介面與交換",
+      "renderMode": "markdown"
     },
     {
       "name": "UI.md",
@@ -48,7 +58,9 @@
       "path": "documents/UI.md",
       "bytes": 45179,
       "sha256": "cf61e5b2932cd754fd1a9250c25b5303db41d7f2b88c0ef01ee267ebf6a72281",
-      "gitBlob": "f230a87e37fad3265d0bf847005df54d55c6a1b5"
+      "gitBlob": "f230a87e37fad3265d0bf847005df54d55c6a1b5",
+      "category": "介面體驗",
+      "renderMode": "markdown"
     },
     {
       "name": "V&V.md",
@@ -56,7 +68,9 @@
       "path": "documents/V%26V.md",
       "bytes": 30913,
       "sha256": "b1f228d5e4622ecf2e5b4b4651557c9af12543c9a3bbd3b306b57352501a8a48",
-      "gitBlob": "07199820b0bb73d2454f7f55d9658363f7147312"
+      "gitBlob": "07199820b0bb73d2454f7f55d9658363f7147312",
+      "category": "品質與驗證",
+      "renderMode": "markdown"
     },
     {
       "name": "OPS.md",
@@ -64,7 +78,9 @@
       "path": "documents/OPS.md",
       "bytes": 22752,
       "sha256": "64cf0bbf20b771856981e1a554c372940a18bfc2b4899dcb240842ab8ce98927",
-      "gitBlob": "75b916268a13543dc25ff92c9fa0a24d8fb7e759"
+      "gitBlob": "75b916268a13543dc25ff92c9fa0a24d8fb7e759",
+      "category": "運行與維護",
+      "renderMode": "markdown"
     },
     {
       "name": "NSD.md",
@@ -72,7 +88,9 @@
       "path": "documents/NSD.md",
       "bytes": 259569,
       "sha256": "609f02e6c278c54bec6c3a1dc3baf696158b36a6975c9731db44df807381366a",
-      "gitBlob": "d24d3a74487715a1e0161a4e25832f87fb9a1ead"
+      "gitBlob": "d24d3a74487715a1e0161a4e25832f87fb9a1ead",
+      "category": "架構與資料",
+      "renderMode": "markdown"
     },
     {
       "name": "nsd-model.json",
@@ -80,7 +98,9 @@
       "path": "documents/nsd-model.json",
       "bytes": 364020,
       "sha256": "98a64385e4b3d7ce4b2c8696b67900a7a4dee99b56f63717194350be5e5d188c",
-      "gitBlob": "721762f24d6c0aa6dd20e81448e3c5b7aeb67a3c"
+      "gitBlob": "721762f24d6c0aa6dd20e81448e3c5b7aeb67a3c",
+      "category": "架構與資料",
+      "renderMode": "json"
     },
     {
       "name": "g5-wire.schema.json",
@@ -88,7 +108,9 @@
       "path": "documents/g5-wire.schema.json",
       "bytes": 119458,
       "sha256": "48d74e8b852bf411e23b7f0ec17ffcf66f6226eb0e77b7ec5df5c71f85beb106",
-      "gitBlob": "474a576afeadd2acdc4e7e0c98669341e6c8f99a"
+      "gitBlob": "474a576afeadd2acdc4e7e0c98669341e6c8f99a",
+      "category": "介面與交換",
+      "renderMode": "json"
     },
     {
       "name": "g5-wire-operations.json",
@@ -96,7 +118,9 @@
       "path": "documents/g5-wire-operations.json",
       "bytes": 8073,
       "sha256": "6bfbba4a7d4c61211dbd7b2c9c61a4b7f8f0d6605ba1afae6101d45ccca5c2e4",
-      "gitBlob": "fe74029af398ebcdf4d4d50e55d2dc81b1a314ee"
+      "gitBlob": "fe74029af398ebcdf4d4d50e55d2dc81b1a314ee",
+      "category": "介面與交換",
+      "renderMode": "json"
     },
     {
       "name": "g5-wire-fixtures.json",
@@ -104,7 +128,9 @@
       "path": "documents/g5-wire-fixtures.json",
       "bytes": 134705,
       "sha256": "016e37f10d8cfe1e3b2c636f30db289edc68dc63dbd6537384de4a581d443039",
-      "gitBlob": "16f7a581256dc26be919123597d5c0e5520009ea"
+      "gitBlob": "16f7a581256dc26be919123597d5c0e5520009ea",
+      "category": "介面與交換",
+      "renderMode": "json"
     },
     {
       "name": "requirement-verification-matrix-R4.csv",
@@ -112,7 +138,9 @@
       "path": "documents/requirement-verification-matrix-R4.csv",
       "bytes": 19595,
       "sha256": "f86f768bbde212808aae115494d63d2215aed93fb81b1ddb4d01f0dde4f550e3",
-      "gitBlob": "84210cd5e6ead9cb9d8a25909f0c497770b9c4f7"
+      "gitBlob": "84210cd5e6ead9cb9d8a25909f0c497770b9c4f7",
+      "category": "追溯與審查",
+      "renderMode": "csv"
     },
     {
       "name": "evidence-register-R1.md",
@@ -120,7 +148,9 @@
       "path": "documents/evidence-register-R1.md",
       "bytes": 42861,
       "sha256": "94b77536a3fa1d741f9e76ee611442cc9931c7fd7f77d084d6e742a020184b90",
-      "gitBlob": "3da19ff66ede9b3cb6dcbec4dc025ca8d0fb6965"
+      "gitBlob": "3da19ff66ede9b3cb6dcbec4dc025ca8d0fb6965",
+      "category": "追溯與審查",
+      "renderMode": "markdown"
     },
     {
       "name": "hgr-01-preparation-R5.md",
@@ -128,7 +158,9 @@
       "path": "documents/hgr-01-preparation-R5.md",
       "bytes": 5039,
       "sha256": "261b3a8a55f98da0adffc53b36cb561d3578200a4e96f986536c77914b38406d",
-      "gitBlob": "473a7040381477e6a709ca546f7e4b2aefb40afe"
+      "gitBlob": "473a7040381477e6a709ca546f7e4b2aefb40afe",
+      "category": "追溯與審查",
+      "renderMode": "markdown"
     },
     {
       "name": "document-set-manifest-R8.md",
@@ -136,7 +168,115 @@
       "path": "documents/document-set-manifest-R8.md",
       "bytes": 3235,
       "sha256": "6be2fe956942a6b3d6e14bfcd982c892645d8674907b62342b49521954156c0e",
-      "gitBlob": "fa774c4e4624e25c2547e80109e1227fcb569889"
+      "gitBlob": "fa774c4e4624e25c2547e80109e1227fcb569889",
+      "category": "追溯與審查",
+      "renderMode": "markdown"
+    }
+  ],
+  "readerVersion": "R2",
+  "renderers": {
+    "markdown": "marked@18.4.1",
+    "sanitizer": "DOMPurify@3.5.1 (locally vendored)",
+    "graphviz": "@viz-js/viz@3.31.0"
+  },
+  "assets": [
+    {
+      "name": "ui-v09-extension-screen-layouts.svg",
+      "path": "documents/diagrams/ui-v09-extension-screen-layouts.svg",
+      "bytes": 4889,
+      "sha256": "20d94b003fdaf3813b5ebc99d060a71a22c1a4b2298b8aacee409ad6fe610a6a",
+      "kind": "source-diagram"
+    },
+    {
+      "name": "ui-v08-mvp-screen-layouts.svg",
+      "path": "documents/diagrams/ui-v08-mvp-screen-layouts.svg",
+      "bytes": 5552,
+      "sha256": "60a1386e09fc5ad9c89e5b464cf29d3fc3ad0c9d06d5cb25ae724b07e9d07f8d",
+      "kind": "source-diagram"
+    },
+    {
+      "name": "ui-v07-f001-lifecycle.svg",
+      "path": "documents/diagrams/ui-v07-f001-lifecycle.svg",
+      "bytes": 4016,
+      "sha256": "081bad8597a199caa1ab77d715ad491107bc0cdbc486a9b57ce33a74c7afb163",
+      "kind": "source-diagram"
+    },
+    {
+      "name": "ui-v06-surface-sort.svg",
+      "path": "documents/diagrams/ui-v06-surface-sort.svg",
+      "bytes": 4180,
+      "sha256": "16157c4975fd9e882cea4b187c50dafd3b541fea9948765c85636b2dfeaf51ba",
+      "kind": "source-diagram"
+    },
+    {
+      "name": "ui-v05-state-map.svg",
+      "path": "documents/diagrams/ui-v05-state-map.svg",
+      "bytes": 7475,
+      "sha256": "fd3cd4a72313d45a87034f7923a4761ca561d6ee30b5c46a61e9f6e27f7f9b2a",
+      "kind": "source-diagram"
+    },
+    {
+      "name": "ui-v04-journey-map.svg",
+      "path": "documents/diagrams/ui-v04-journey-map.svg",
+      "bytes": 5543,
+      "sha256": "41a593aecc004c1c2c428ee99026a260faa156f9bc3d12811a4f3c2b3a5745c1",
+      "kind": "source-diagram"
+    },
+    {
+      "name": "ui-v03-publish.svg",
+      "path": "documents/diagrams/ui-v03-publish.svg",
+      "bytes": 6279,
+      "sha256": "89c2d9f805a8ccd1d8eb6dd490b94c17c90cf4e8005f469180a2e6e2d26d852c",
+      "kind": "source-diagram"
+    },
+    {
+      "name": "ui-v02-post-card.svg",
+      "path": "documents/diagrams/ui-v02-post-card.svg",
+      "bytes": 3056,
+      "sha256": "6ec982390ab8f0a65d06291c72ef68df5fe3e7282977fc4e44964e675a6c32f1",
+      "kind": "source-diagram"
+    },
+    {
+      "name": "ui-v01-navigation.svg",
+      "path": "documents/diagrams/ui-v01-navigation.svg",
+      "bytes": 7559,
+      "sha256": "6ef77a8b66aa4460118f18b7e2ad810fa8a1c6ef4c78434de7b437cc25e428ed",
+      "kind": "source-diagram"
+    },
+    {
+      "name": "ops-v03-update.svg",
+      "path": "documents/diagrams/ops-v03-update.svg",
+      "bytes": 7763,
+      "sha256": "b467a5e20d4f7e2d3c0bc557d338a1a8996832bfbf9e1f50060245827f0a86e6",
+      "kind": "source-diagram"
+    },
+    {
+      "name": "ops-v02-pipeline.svg",
+      "path": "documents/diagrams/ops-v02-pipeline.svg",
+      "bytes": 5917,
+      "sha256": "72068b2b75d8f590f5af114d8c02ee66e141321786414a3e66c52f282acb99f4",
+      "kind": "source-diagram"
+    },
+    {
+      "name": "ops-v01-topology.svg",
+      "path": "documents/diagrams/ops-v01-topology.svg",
+      "bytes": 6554,
+      "sha256": "a063203be8b6b9d93797f86c2d95ddd40b005479d0972d7b5fff969831ba10c1",
+      "kind": "source-diagram"
+    },
+    {
+      "name": "vv-v02-traceability.svg",
+      "path": "documents/diagrams/vv-v02-traceability.svg",
+      "bytes": 4343,
+      "sha256": "9fb0b7baf2c02867d7b238238f1160b8ba3acfffa326b4447b180647136c2856",
+      "kind": "source-diagram"
+    },
+    {
+      "name": "vv-v01-lifecycle.svg",
+      "path": "documents/diagrams/vv-v01-lifecycle.svg",
+      "bytes": 4410,
+      "sha256": "7b47fba44b3978e8c0bfe5ac416e4928eaf141240eb6cfc1bcce94162bc081d3",
+      "kind": "source-diagram"
     }
   ]
 }
