@@ -23,7 +23,7 @@
 
 
 ### SAD-V01｜系統情境（C4 L1）
-**關注點：** 成員、維護者及 Nooki 與外部認證供應者的系統邊界  **版本：** R2 工作候選。 **表達：** C4 System Context 風格；箭頭使用者/系統→被使用者；此層不畫 App/Widget、DB 或程式類別；外部 Auth 為候選，未核定部署。
+**關注點：** 成員、維護者及 Nooki 與外部認證供應者的系統邊界  **版本：** 設計候選。 **表達：** C4 System Context 風格；箭頭使用者/系統→被使用者；此層不畫 App/Widget、DB 或程式類別；外部 Auth 為候選，未核定部署。
 
 歷史設計圖表
 
@@ -47,7 +47,7 @@ edge [color="#64748b", fontcolor="#334155", fontname="Noto Sans CJK TC", fontsiz
 </details>
 
 ### SAD-V02｜容器視圖（C4 L2）
-**關注點：** 區分實際應用運行單位、資料儲存及外部認證；Widget 不是獨立服務  **版本：** R2 工作候選。 **表達：** C4 Container 風格；箭頭為容器運行交換，非程式 imports；DB/Storage 是服務所用資料資源，實際託管/供應商未定；媒體 adapter 的具體上傳路徑待 ICD；不畫未核可直接存取。
+**關注點：** 區分實際應用運行單位、資料儲存及外部認證；Widget 不是獨立服務  **版本：** 設計候選。 **表達：** C4 Container 風格；箭頭為容器運行交換，非程式 imports；DB/Storage 是服務所用資料資源，實際託管/供應商未定；媒體 adapter 的具體上傳路徑待 ICD；不畫未核可直接存取。
 
 歷史設計圖表
 
@@ -77,7 +77,7 @@ subgraph cluster_0 { style="rounded,dashed"; color="#94a3b8"; fontname="Noto San
 </details>
 
 ### SAD-V03｜後端元件視圖（C4 L3）
-**關注點：** 後端交換、用例、領域規則及基礎設施的責任配置  **版本：** R2 工作候選。 **表達：** C4 Component 風格（選擇性投影）；箭頭為運行調用/消費；只選群資格與貼文代表規則，邀請、治理、隱藏及其他元件見 §3/4；完整 49 節點與用例協作見 §3/4；UC 為局部架構角色非新增正式 MOD。
+**關注點：** 後端交換、用例、領域規則及基礎設施的責任配置  **版本：** 設計候選。 **表達：** C4 Component 風格（選擇性投影）；箭頭為運行調用/消費；只選群資格與貼文代表規則，邀請、治理、隱藏及其他元件見 §3/4；完整 49 節點與用例協作見 §3/4；UC 為局部架構角色非新增正式 MOD。
 
 歷史設計圖表
 
@@ -119,7 +119,7 @@ subgraph cluster_0 { style="rounded,dashed"; color="#94a3b8"; fontname="Noto San
 </details>
 
 ### SAD-V04｜原始碼依賴方向
-**關注點：** 避免把 runtime 調用與接口實現混為一談；展示必要的依賴反轉  **版本：** R2 工作候選。 **表達：** 型別化依賴圖（UML-informed）；實線箭頭=原始碼必要依賴候選；虛線空三角=實現 port；純業務不依賴 I/O。實際套件與語言待 SDD，非完整 UML realization 規格。
+**關注點：** 避免把 runtime 調用與接口實現混為一談；展示必要的依賴反轉  **版本：** 設計候選。 **表達：** 型別化依賴圖（UML-informed）；實線箭頭=原始碼必要依賴候選；虛線空三角=實現 port；純業務不依賴 I/O。實際套件與語言待 SDD，非完整 UML realization 規格。
 
 歷史設計圖表
 
@@ -332,7 +332,7 @@ edge [color="#64748b", fontcolor="#334155", fontname="Noto Sans CJK TC", fontsiz
 
 
 ### SAD-V05｜可靠發布運行協作
-**關注點：** 以事件與效果顯示操作交易、外部 I/O 及未知結果的邊界  **版本：** R2 工作候選。 **表達：** 動態流程圖（非 UML 循序圖）；箭頭為先後/分支，非原始碼相依；圖省略一般輸入錯誤及失權，失權優先走 SRS DR-01；終止 fence 是待設計假設，非現有 wire 保證。
+**關注點：** 以事件與效果顯示操作交易、外部 I/O 及未知結果的邊界  **版本：** 設計候選。 **表達：** 動態流程圖（非 UML 循序圖）；箭頭為先後/分支，非原始碼相依；圖省略一般輸入錯誤及失權，失權優先走 SRS DR-01；終止 fence 是待設計假設，非現有 wire 保證。
 
 歷史設計圖表
 
@@ -378,7 +378,7 @@ edge [color="#64748b", fontcolor="#334155", fontname="Noto Sans CJK TC", fontsiz
 
 
 ### SAD-V06｜候選部署與信任邊界
-**關注點：** 端點、後端、私有資料資源與維護角色的信任隔離；本機/測試/雲端不得混用  **版本：** R2 工作候選。 **表達：** 部署/信任拓撲（C4 Deployment 風格的邏輯候選）；虛線群框=信任/部署邊界，箭頭=允許的候選通訊；每個環境各有獨立資源、secret 與權限；無實際主機/供應商/網路配置承諾。
+**關注點：** 端點、後端、私有資料資源與維護角色的信任隔離；本機/測試/雲端不得混用  **版本：** 設計候選。 **表達：** 部署/信任拓撲（C4 Deployment 風格的邏輯候選）；虛線群框=信任/部署邊界，箭頭=允許的候選通訊；每個環境各有獨立資源、secret 與權限；無實際主機/供應商/網路配置承諾。
 
 歷史設計圖表
 
@@ -426,32 +426,32 @@ subgraph cluster_2 { style="rounded,dashed"; color="#94a3b8"; fontname="Noto San
 本文件覆蓋 AV-01～10 的架構責任，深度不等於全部完成。G1 可信權威、帳號 fence 與鎖序、G2 操作結果/終止/憑據恢復/失效/分頁已由 [SDD+DDS R4](SDD-DDS.md) 與 [ICD R4](ICD.md) 深化成候選；不是完整新版 schema 或共同採用。遠期業務能力、技術運行及端到端整合仍待深化；整體工程審查尚未完成。現有 21 項交換操作與資料結構草案、本機原型及有限模型證據，不是實際服務驗收。需要 PostgreSQL 並行、真 Auth/RLS/Storage、Android/Widget、費用/延遲、遷移與復原測試，並核對共同權利政策與前端設計。整體工程審查尚未完成。
 
 ## 9. 來源及文件關係
-[SRS](SRS.md) 提供需求權威入口；[NSD](nsd/NSD.md) v34 既有責任調整～09/既有設計決定～10 與 相關設計研究資料 候選為設計來源；架構模型摘要僅保留設計關係的閱讀方式，尚未同步本稿，歷史 HTML 不作現行投影。SDD+DDS R4、ICD R4、UI R4、V&V R4、OPS R3 均已建立為文件入口，仍待語意整合及共同審查；暫時引用 相關設計研究資料、相關設計研究資料、MVP Contract、既有驗證證據。原 既有架構候選 交易入口、舊心情貼文索引、普通每日主題、通用草稿方向不作本稿現行候選；保留來源供追溯，不修改共同決議。
+[SRS](SRS.md) 提供需求權威入口；[NSD](nsd/NSD.md) v34 既有責任調整～09/既有設計決定～10 與 既有設計來源 候選為設計來源；架構模型摘要僅保留設計關係的閱讀方式，尚未同步本稿，歷史 HTML 不作現行投影。SDD+DDS R4、ICD R4、UI R4、V&V R4、OPS R3 均已建立為文件入口，仍待語意整合及共同審查；暫時引用 既有設計來源、既有設計來源、MVP Contract、既有驗證證據。原 既有架構候選 交易入口、舊心情貼文索引、普通每日主題、通用草稿方向不作本稿現行候選；保留來源供追溯，不修改共同決議。
 
 ## 10. 模型一致性與設計限制
-R2 以分離模型取代 R1 混合 Mermaid 圖。6 個 SAD 視圖與各表之間以相同識別及型別關係對應，實際 DOT→SVG 渲染並逐圖核對節點、邊端點及標籤。既有 49 MOD 與 48 REQ（含六個增量）已核對，增量保留明示缺責；19 組織/環境節點不計為獨立部署。原 NSD graph 219/556 仍為歷史追溯，未同步全部舊語意；不得由其舊描述推翻本 R2 工作候選。SRS 新增 AC/BR 不是新正式 Check 或 wire contract。圖形編譯、端點檢查與邏輯抽象驗證不能替代 V3 全語意一致性或 V4 實際工程驗收；整體工程審查尚未完成。
+R2 以分離模型取代 R1 混合 Mermaid 圖。6 個 SAD 視圖與各表之間以相同識別及型別關係對應，實際 DOT→SVG 渲染並逐圖核對節點、邊端點及標籤。既有 49 MOD 與 48 REQ（含六個增量）已核對，增量保留明示缺責；19 組織/環境節點不計為獨立部署。原 需求與架構追溯模型 219/556 仍為歷史追溯，未同步全部舊語意；不得由其舊描述推翻本 設計候選。SRS 新增 AC/BR 不是新正式 Check 或 wire contract。圖形編譯、端點檢查與邏輯抽象驗證不能替代 V3 全語意一致性或 V4 實際工程驗收；整體工程審查尚未完成。
 
 
 ## 11. 文件效力、架構配置與繼承義務
 
-本 SAD 的元件、關係、部署拓撲及架構約束均屬 `WORKING_DRAFT` 設計候選；需求配置表示預期責任，不代表元件已實作或已共同採用。每項需求的 `Scope / Authority / Adoption / Evidence / Implementation Authorization` 以 工程控制登錄 §1 及 48 項需求追溯矩陣 R2 為準。
+本 SAD 的元件、關係、部署拓撲及架構約束均屬 `WORKING_DRAFT` 設計候選；需求配置表示預期責任，不代表元件已實作或已共同採用。每項需求的 `Scope / Authority / Adoption / Evidence / Implementation Authorization` 以 本卷宗的需求驗證矩陣 及 48 項需求追溯矩陣 R2 為準。
 
-F001 繼承義務是跨越範圍標籤的架構輸入：私有本機畫板草稿、作者撤回、刪帳撤回全部本人作品、解散後作者本人專屬管理入口，均須有明確元件責任及安全邊界。它們不因 REQ-TOOLS／REQ-DRAFT／REQ-ACCOUNT 被標為 Extension 而取消。舊雙人分享仍屬相容審查，不得據舊架構圖直接建立雙人對話或好友子系統；舊 Widget 全來源選擇已由 T03 取代。
+F001 繼承義務是跨越範圍標籤的架構輸入：私有本機畫板草稿、作者撤回、刪帳撤回全部本人作品、解散後作者本人專屬管理入口，均須有明確元件責任及安全邊界。它們不因 REQ-TOOLS／REQ-DRAFT／REQ-ACCOUNT 被標為 Extension 而取消。舊雙人分享仍屬相容審查，不得據舊架構圖直接建立雙人對話或好友子系統；舊 Widget 全來源選擇已由 既有共同決議 取代。
 
 對於未分派的探索／延期需求，`NOT_ALLOCATED_BY_SCOPE` 是刻意的範圍結果，不是架構缺漏。對於有 F001 繼承義務的需求，則不得用相同 N/A 理由。
 
 ## 12. C10-端到端整合 R1｜全域責任收斂（審查候選）
-本節與 SDD+DDS R6 §11、ICD R6 §8、UI R5 §13、OPS R5 §16 共同形成可審查候選。共用能力不等於新服務；保留 49 個舊分類及具體元件識別。以下僅配置既有模組內部責任，不擴首版。NSD G1/G2 R3、遠期業務/技術運行 R1 為推導來源，既有架構候選 歷史 transaction 定義不再作現行 authority。
+本節與 SDD+DDS R6 §11、ICD R6 §8、UI R5 §13、OPS R5 §16 共同形成可審查候選。共用能力不等於新服務；保留 49 個舊分類及具體元件識別。以下僅配置既有模組內部責任，不擴首版。NSD 權利與一致性設計候選、遠期業務/技術運行 R1 為推導來源，既有架構候選 歷史 transaction 定義不再作現行 authority。
 
 | 跨層責任 | 唯一主責／邊界 | 消費與後續驗證 |
 |---|---|---|
 | ProductAccount / IdentityBinding / AccessFence | MOD-IDENTITY 的產品生命週期 writer；AUTH-SDK 驗證外部可信事件/會話，不自行刪帳；UC 鎖序 | MEM/AUTHZ 讀當前事實；外部事件可信性、fence 和 owner race 真實驗證 |
 | 業務交易 | UC.<operation> 唯一協調，STORE 提供 tx/repo；API 分派，不自主 commit；OperationSlot 由 RECEIPT 在同 tx 使用 | INT-03/05/09；原 既有架構候選 責任分界 的 API tx 語意被 既有責任調整 取代，不建中央流程引擎 |
 | 各領域真值 | MEM 唯一資格/群 writer；INV 持 credential generation；GOV 持 proposal；POST 持內容/撤回；MEDIA-PREP 持 asset/attempt；HIDE 持本人隱藏 | 共同 transaction 協調但不讓一個領域直接寫另一權威；read/Widget 為投影 |
-| 作者專屬權利 | POST 的 author-control UC 只由可信 active actor 擁有自己的 work；與 group read 分離；群 fence 不授一般權，作者特殊權依 F001 | UI-ST-20；ICD author scope；候選僅最小可管理 metadata 與撤回，不默認可讀私有 bytes；政策/展示待 工程審查項目 |
+| 作者專屬權利 | POST 的 author-control UC 只由可信 active actor 擁有自己的 work；與 group read 分離；群 fence 不授一般權，作者特殊權依 F001 | UI-ST-20；ICD author scope；候選僅最小可管理 metadata 與撤回，不默認可讀私有 bytes；政策/展示待 整體人工審查待裁決事項 |
 | 刪帳 | IDENTITY 關 fence 與刪帳狀態；POST/MEM/MEDIA/RECEIPT 按原 writer 完成撤回、資格處置、媒體回收、證據保全；不可逆工作可重入 | 受限 status 不使用已失效普通權利；不以 Auth 刪除當產品完成；F001 本人全部作品及本機草稿 |
 | 心情、活動、回饋 | MOOD 的本人日別、群互動、貢獻分權；活動 DAIlY 的參與槽與 POST 同 UC；COMMENT/DECOR 維持父文、revision、原圖不變 | REQ-MOOD-HISTORY、REQ-TOPIC、REQ-FEEDBACK-DELIVERY；不以 Post 模型或通用作品替代心情 |
 | 接收偏好 | 建議 MOD-SYNC-STATE 的獨立 RecipientPreference writer，按本人及 group scope；AUTHZ/SESSION 不是 writer，投遞消費本人政策及合法來源 | REQ-PREF；重入/事件/預設未共同裁決；非首版新增承諾；現行使用者設定不因此被改寫 |
 | 恢復及投影 | STORE/維護適配持可驗獨立恢復證據；IDENTITY/MEM/POST 等各權威提供不可回退事實；PROJ-QUERY 重建而非第二真值 | OPS §15–16，無證水位 quarantine；舊 ref/cursor/epoch 不復活 |
 
-Graph R12 的 48 REQ 及責任連線用於需求索引；其歷史 AR-01/02、既有驗證證據、HGR slices 仍為舊研究快照，具體新增欄位/狀態以八份工程文件及 端到端整合 wire R1 為候選權威。未重畫所有歷史 DOT/HTML；如舊圖未含新細節，以上責任表與現行文件優先。實際平台/共同政策/產品採用未發生。
+需求與架構追溯模型 的 48 REQ 及責任連線用於需求索引；其歷史 AR-01/02、既有驗證證據、HGR slices 仍為舊研究快照，具體新增欄位/狀態以八份工程文件及 端到端整合 wire R1 為候選權威。未重畫所有歷史 DOT/HTML；如舊圖未含新細節，以上責任表與現行文件優先。實際平台/共同政策/產品採用未發生。

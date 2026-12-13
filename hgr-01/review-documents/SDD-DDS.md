@@ -32,7 +32,7 @@
 | MOD-MEDIA-READ | RefIssuer、ReadGuard、StreamAdapter | INT-06/11、PORT.DATA/OBJECT | 每次新 bytes 重驗 parent；只讀生命週期；短效 ref 不等於已授權 |
 | MOD-PROJ-QUERY | PolicyFilter、ProjectionAssembler、CursorCodec | INT-06/10、PORT.DATA | 讀取衍生投影；不寫 Post；排序依使用情境；每頁驗權 |
 | MOD-AUTHZ-RULE | ScopePolicy.D、RightsPolicy.D、OwnerExceptionPolicy.D | 可信 transaction facts→Decision | 純、預設拒絕；無 DB/網路；不同政策 profile 不暗中合併 |
-| MOD-SYNC-STATE | ScopeRevalidation、ResetPlan | INT-07/12、PORT.DATA | 不建立事件平台；draft.1 全 scope reset；resource 細粒度需新版 |
+| MOD-SYNC-STATE | ScopeRevalidation、ResetPlan | INT-07/12、PORT.DATA | 不建立事件平台；現行交換草案 全 scope reset；resource 細粒度需新版 |
 | MOD-RECEIPT | CanonicalIntent.R、ReceiptWriter、TerminalFence.R（候選） | INT-09、PORT.DATA | actor/op 共鍵；效果回執同 tx；查核重新驗權；不保存 bearer |
 | MOD-STORE | TxScope、ScopedRepo、ObjectAdapter | PORT.TX/DATA/OBJECT | UC 唯一交易入口；parameterized；禁止任意 SQL、nested commit；不判業務規則 |
 | MOD-AUTH-SDK | TokenVerifier、TrustedActorMapper | INT-04 | 驗 issuer/signature/audience/expiry 等；產品失效另查；不可用請求欄位冒充 actor |
@@ -68,8 +68,8 @@
 | HideForSelf | REQ-HIDE,REQ-SYNC | G；actor 合法可管理的 post | 以 (actor,group,post) 冪等持久 hidden + Receipt | 不改 Post；不清其他人的資料；重入保持 | MOD-CONTENT-HIDE.D, MOD-AUTHZ-RULE, MOD-RECEIPT, PORT.DATA, PORT.TX |
 | WithdrawPost | REQ-WITHDRAW,REQ-SECURITY | G；作者合法權限；特殊作者入口尚非 wire | Post withdrawn + Receipt；新普通讀拒；另排媒體清理 | 不復活、不保證物理清除；離群作者權利待裁決 | MOD-CONTENT-POST.D, MOD-AUTHZ-RULE, MOD-RECEIPT, PORT.DATA, PORT.TX |
 | GetActiveGroupFeed | REQ-WIDGET,REQ-WIDGET-VIEW | G；有界 limit | 合法最近活動首屏；首版 lastActivityAt=createdAt；每次驗權 | 空/過期與失權分離；不固定成員數 | MOD-PROJ-QUERY, PORT.TX |
-| SyncGroupState | REQ-SYNC,REQ-CACHE | G；合法現行 epoch | draft.1 resetRequired=true；客戶端重拉，不提供細粒度事件 | 清除過期投影，非第二權威；失權通用拒 | MOD-SYNC-STATE, PORT.TX |
-| ResolveOperation | REQ-RELIABILITY,REQ-PRIVACY | 有效 actor；原 op/name/scope；僅 CreateGroup/AcceptInvite 允許未知 scope | 查 receipt/fence 的可披露結果；draft.1 只 committed/unknown/retry_same；新候選終止證明見 ICD | 無 receipt≠未提交；不回 bearer 或舊 payload；失權拒新披露 | MOD-RECEIPT, PORT.TX |
+| SyncGroupState | REQ-SYNC,REQ-CACHE | G；合法現行 epoch | 現行交換草案 resetRequired=true；客戶端重拉，不提供細粒度事件 | 清除過期投影，非第二權威；失權通用拒 | MOD-SYNC-STATE, PORT.TX |
+| ResolveOperation | REQ-RELIABILITY,REQ-PRIVACY | 有效 actor；原 op/name/scope；僅 CreateGroup/AcceptInvite 允許未知 scope | 查 receipt/fence 的可披露結果；現行交換草案 只 committed/unknown/retry_same；新候選終止證明見 ICD | 無 receipt≠未提交；不回 bearer 或舊 payload；失權拒新披露 | MOD-RECEIPT, PORT.TX |
 | @UploadBytes | REQ-PHOTO,REQ-RETENTION | G；opaque uploadRef 綁當前 attempt；受限 length/digest | 先保留 attempt/lease；交易外寫不可變 key；可信驗證後 CAS verified | 晚到舊 attempt 隔離，不能附著；lease 非 writer fence | MOD-MEDIA-PREP.R, MOD-AUTHZ-RULE, PORT.TX, PORT.DATA, PORT.OBJECT |
 | @ReadBytes | REQ-SECURITY,REQ-WITHDRAW | 有效 actor + ref；重新查 parent/hidden/epoch/variant | 當下允許才開始受控串流；不信任 storage key 作權利 | 拒新取；已開始的傳輸與外部副本不可回溯保證 | MOD-MEDIA-READ, PORT.TX |
 | @CleanupMedia | REQ-RETENTION,REQ-WITHDRAW | 可信 worker；非客戶端；政策允許且不可再附著 | claim 短交易→交易外刪除→可信 absence+writer fence finalize；否則 tombstone 重掃 | 失敗可重試；不把 TTL 當終止證據；不清有效引用 | MOD-MEDIA-PREP.R, PORT.TX, PORT.DATA, PORT.OBJECT |
@@ -81,7 +81,7 @@
 3. 禁止 DB tx 中等待遠端 Auth/Storage I/O；可信 token 預先驗證，交易內驗產品帳號狀態及當前資格。遠端媒體校驗先於附著。必要死鎖/serialization 重試只在確知 rollback 且原意圖不變時由服務端有界處理；無法確知結果改為查核。任何外部 I/O 不得因 DB rollback 宣稱撤銷。
 4. 退出、撤回、移交、邀請接受、publish、cleanup 等共享衝突資源的線性化順序決定合法效果。舊成功回應抵達時再經 Client scope gate；已提交的歷史效果不因回應丟棄而消失。刪帳/群主永久失效的受控例外保留 B1、DC-09 及 F001；全帳號 fence 與跨群異步處置須實證，不能假設所有群一次交易。
 
-### 3.2 可信帳號與群組資格（C10-G1，候選）
+### 3.2 可信帳號與群組資格（權利與一致性設計，候選）
 
 以既有 Account.state / accountRevision 為產品 fence，不另建第二 Account 權威；MOD-IDENTITY 內的產品帳號生命週期寫入角色是必要責任候選，不新增正式 MOD 或部署。AUTH-SDK 只核身，API 綁定可信 actor；Membership 是角色及有效世代的唯一來源，Group 不另持可獨立修改的 owner。下列細化不替換共同產品政策、GJ-D03 暫行接任方向或 F001 作者權利。
 
@@ -93,7 +93,7 @@
 | Post / RecipientState / Media | POST / HIDE / PREP；分別管理原文、本人隱藏、附著及位元 | Feed、回執、object key、已下載內容 |
 | Operation guard / detail | RECEIPT；一個 actor/op 終態；可清理明細 | requestId、HTTP 成功、client 自報 digest、逾時 |
 
-定義 `accountOK(a) := a.state=active`；`current(m) := m.endedAt=null`；`ownerOK(g) := card({m | m.group=g ∧ current(m) ∧ m.role=owner ∧ accountOK(m.account)})=1 ∧ card({m | m.group=g ∧ current(m) ∧ m.role=owner})=1`；`effectiveGroup(g) := g.state=active ∧ ownerOK(g)`。普通群操作須同時滿足 effectiveGroup、actor 的 accountOK、當前 membership epoch 及對資源的操作規則。初始入群、建群、帳號管理及 F001 作者專屬入口採各自 guard，不能藉例外提升普通群權。暫時 blocked、裝置登出、token expired 不能被當作永久 owner loss；若產品帳號 blocked，普通授權保守拒絕，是否採不同群可用政策留 工程審查項目 比較。
+定義 `accountOK(a) := a.state=active`；`current(m) := m.endedAt=null`；`ownerOK(g) := card({m | m.group=g ∧ current(m) ∧ m.role=owner ∧ accountOK(m.account)})=1 ∧ card({m | m.group=g ∧ current(m) ∧ m.role=owner})=1`；`effectiveGroup(g) := g.state=active ∧ ownerOK(g)`。普通群操作須同時滿足 effectiveGroup、actor 的 accountOK、當前 membership epoch 及對資源的操作規則。初始入群、建群、帳號管理及 F001 作者專屬入口採各自 guard，不能藉例外提升普通群權。暫時 blocked、裝置登出、token expired 不能被當作永久 owner loss；若產品帳號 blocked，普通授權保守拒絕，是否採不同群可用政策留 整體人工審查待裁決事項 比較。
 
 **帳號事件流程。** 可信生命週期用例以經核對的 eventId、subject、預期 accountRevision 及政策為輸入；排他鎖 Account 後提交狀態、revision++ 與必要事件去重證據，這是 fence 線性化點。永久刪帳意圖先以受控 deleting 停止新權利，最終 deleted 與實體資料清理分開；事件紀錄是邏輯責任，不預定新表。Auth webhook 只有在來源、簽章、重送、順序與對象對照成立後才能消費；未核實訊號不直接觸發永久失效。外部 session 撤銷及逐群治理在 fence commit 之後執行，失敗不回滾 fence。owner 不可用即使 Group row 仍 active，也先拒一般群操作；逐群處置依實際共同政策，不自動解散或選接任者。
 
@@ -238,15 +238,15 @@ edge [color="#64748b", fontcolor="#334155", fontname="Noto Sans CJK TC", fontsiz
 | timeout / missing receipt / retry_same / transport failure after send | Unknown | 只查原 op；不由背景重送一般發布；無權提供新意圖替換 |
 | 失權或帳號切換 | Unavailable | 清相應受控分區，不披露原效果；不改伺服歷史 |
 
-同意圖手動重試與新意圖重發有不同語意；draft.1 的 retry_same 不是終止證明，R2 個人方向優先查核而非自動 retry。Journal 只保留 account、原群/epoch、兩階段 op ID、必要指紋及提交階段；不存 bearer 或完整一般發布草稿。F001 畫板專屬草稿仍須跨帳隔離、成功才清除。新版 seal 候選僅對 PublishPost 定義，其他治理/憑據操作需要自己的合法恢復路徑，不自動套用。
+同意圖手動重試與新意圖重發有不同語意；現行交換草案 的 retry_same 不是終止證明，R2 個人方向優先查核而非自動 retry。Journal 只保留 account、原群/epoch、兩階段 op ID、必要指紋及提交階段；不存 bearer 或完整一般發布草稿。F001 畫板專屬草稿仍須跨帳隔離、成功才清除。新版 seal 候選僅對 PublishPost 定義，其他治理/憑據操作需要自己的合法恢復路徑，不自動套用。
 
 ## 5. SDD｜讀取、快取與擴充協作
 
-**投影與分頁。** 首版 history 使用 (createdAt,postId) 降序（draft.1），Widget 使用 (lastActivityAt,postId)；PHOTO 首版兩時間相同。以伺服端產生 upperBoundary/lastKey 與 actor/group/epoch/query/version 綁定 opaque cursor；每頁重驗現行權利。若同 timestamp 且新寫入 ID 可能落在已見區間，僅 timestamp 上界不足以排除新插入；候選增獨立單調 publishOrder 水位作 snapshot membership filter，createdAt 排序仍不改 wire；水位必在同一合法查詢邊界捕捉並經並行驗證。不是完整長期 snapshot，撤回/隱藏立刻排除。可重整首屏，不承諾動態 feed 無跳漏；擴充 activityOrder 另採固定窗口＋刷新策略待定。
+**投影與分頁。** 首版 history 使用 (createdAt,postId) 降序（現行交換草案），Widget 使用 (lastActivityAt,postId)；PHOTO 首版兩時間相同。以伺服端產生 upperBoundary/lastKey 與 actor/group/epoch/query/version 綁定 opaque cursor；每頁重驗現行權利。若同 timestamp 且新寫入 ID 可能落在已見區間，僅 timestamp 上界不足以排除新插入；候選增獨立單調 publishOrder 水位作 snapshot membership filter，createdAt 排序仍不改 wire；水位必在同一合法查詢邊界捕捉並經並行驗證。不是完整長期 snapshot，撤回/隱藏立刻排除。可重整首屏，不承諾動態 feed 無跳漏；擴充 activityOrder 另採固定窗口＋刷新策略待定。
 
-**提交水位細化（C10-G2 候選）。** Group 新增邏輯 `feedRevision`（只在需更新 feed 的同群序列化交易中遞增）；Post 現有 `publishOrder` 語意精確為不可變 `createdFeedRevision`，`activityOrder` 為後續活動修訂值，非另增兩套欄位。首次頁在合法一致視圖固定 upperRevision；首版 history 以 (createdAt,postId) 降序，條件 publishOrder≤upperRevision，後頁使用嚴格小於 lastKey，逐頁重驗權。普通 sequence 在 commit 前分配不能充當提交水位。首版 lastActivityAt=createdAt；遠期動態上浮的候選以提交 revision 排序並固定水位，變更後可能移出 traversal，refresh 後重新取得；不承諾凍結全歷史或無漏項，且不把活動 revision 排序誤認為已採用 Widget 排序。排序方向、刷新與消費差異見 ICD §5.3，UI 不改。
+**提交水位細化（權利與一致性設計 候選）。** Group 新增邏輯 `feedRevision`（只在需更新 feed 的同群序列化交易中遞增）；Post 現有 `publishOrder` 語意精確為不可變 `createdFeedRevision`，`activityOrder` 為後續活動修訂值，非另增兩套欄位。首次頁在合法一致視圖固定 upperRevision；首版 history 以 (createdAt,postId) 降序，條件 publishOrder≤upperRevision，後頁使用嚴格小於 lastKey，逐頁重驗權。普通 sequence 在 commit 前分配不能充當提交水位。首版 lastActivityAt=createdAt；遠期動態上浮的候選以提交 revision 排序並固定水位，變更後可能移出 traversal，refresh 後重新取得；不承諾凍結全歷史或無漏項，且不把活動 revision 排序誤認為已採用 Widget 排序。排序方向、刷新與消費差異見 ICD §5.3，UI 不改。
 
-**Session gate。** `accept(r,c)` 當且僅當可信 transport context 與 account、不可重用 session incarnation、projectionKey、scope、membershipEpoch、queryGeneration、requestId 相符且版本/結構/資源檢查通過。寫入 journal 按原 op 查核，不因 UI 切群更改目的；晚回應不得寫入不相符投影。App 與各 Widget 獨立 context。帳號失效清全帳可控分區；群資格失效清該群；draft.1 NOT_AVAILABLE 的 group scope 保守失效受控群投影並重驗（不宣稱退群），新版 resource granular invalidation 見 ICD。重新登入/換機從權威重建合法持久資料及個人狀態，不復活已清理媒體或舊 epoch。
+**Session gate。** `accept(r,c)` 當且僅當可信 transport context 與 account、不可重用 session incarnation、projectionKey、scope、membershipEpoch、queryGeneration、requestId 相符且版本/結構/資源檢查通過。寫入 journal 按原 op 查核，不因 UI 切群更改目的；晚回應不得寫入不相符投影。App 與各 Widget 獨立 context。帳號失效清全帳可控分區；群資格失效清該群；現行交換草案 NOT_AVAILABLE 的 group scope 保守失效受控群投影並重驗（不宣稱退群），新版 resource granular invalidation 見 ICD。重新登入/換機從權威重建合法持久資料及個人狀態，不復活已清理媒體或舊 epoch。
 
 **回饋（P，非首版）。** UC.EditFeedback 以 actor/post/current epoch + expectedRevision 判定同一回饋；離線隊列保留最小語意意圖與 base revision、固定 op，恢復時重驗父貼文及資格，失權/撤回停止。相同 op 去重；跨裝置 revision conflict 不自動覆寫或改 op（建議取當前合法版本，讓本人解衝突；可交換的 Emoji 重新排序合併另證）。成功新增實質回饋與 Post.activityOrder 更新在同交易，Post 唯一 writer；原 createdAt 不變。無實質變更不升序是候選，刪除/編輯是否升序尚未裁決。Emoji 再點移至尾端是明示 P 方向；單份回饋與附加層不修改原圖。J 仍是留言依附貼文，不得以 P 取代共同 R1。
 
@@ -345,14 +345,14 @@ edge [color="#64748b", fontcolor="#334155", fontname="Noto Sans CJK TC", fontsiz
 | Post | DATA-POST | MOD-CONTENT-POST | postId: Id PK; groupId: Id FK; authorId: Id FK; authorEpoch: Epoch（候選溯源）; mediaId: Id FK; kind: Kind; createdAt: Instant; publishOrder: Seq（候選）; activityOrder: Seq?（擴充候選）; lastActivityAt: Instant; revision: Rev; state: valid/withdrawn | 同群複合 FK；首版 mediaId UNIQUE；author 來自可信 actor；createdAt 不變；撤回不可逆；離群不改狀態；活動排序擴充另定 | 核心 PHOTO |
 | RecipientState | DATA-STATE | MOD-CONTENT-HIDE | accountId: Id FK; groupId: Id; postId: Id; hiddenAt: Instant; PK(accountId,groupId,postId) | FK(groupId,postId)；不含 epoch；本人專屬；不影響 Post 或其他帳號 | 核心 P |
 | OperationReceipt | DATA-OP-RECEIPT | MOD-RECEIPT | actorId: Id; operationId: Id; PK(actorId,operationId); operationName: Text; intentDigest: Digest; originalScope: Scope; outcome: committed; resultRef: OpaqueRef?; committedAt: Instant | 與業務效果同交易；結果再驗權；不保存 bearer；摘要不得由外部聲稱；詳細回執清除不等於防重放失效 | 核心 |
-| IntentFence | DATA-OP-RECEIPT 內部增量候選 | MOD-RECEIPT | actorId: Id; operationId: Id; PK(actorId,operationId); operationName: Text; intentDigest: Digest?; originalScope: Scope; terminal: committed/sealed_no_effect; terminalAt: Instant | 與 receipt 共用同一序列化鍵；每次寫入先確認；不可同時 committed/sealed；sealed 禁止所有晚到原命令；保留或可信服務端期限待裁決 | CANDIDATE_ONLY：未入 draft.1、未形成現行 wire operation 或實作 |
+| IntentFence | DATA-OP-RECEIPT 內部增量候選 | MOD-RECEIPT | actorId: Id; operationId: Id; PK(actorId,operationId); operationName: Text; intentDigest: Digest?; originalScope: Scope; terminal: committed/sealed_no_effect; terminalAt: Instant | 與 receipt 共用同一序列化鍵；每次寫入先確認；不可同時 committed/sealed；sealed 禁止所有晚到原命令；保留或可信服務端期限待裁決 | CANDIDATE_ONLY：未入 現行交換草案、未形成現行 wire operation 或實作 |
 | Feedback | DATA 候選（不新增正式 NSD ID） | MOD-INTERACT-COMMENT | feedbackId: Id PK; groupId: Id; postId: Id; authorId: Id; revision: Rev; state: active/withdrawn; updatedAt: Instant | P 模式 UQ current(post,author)；FK(group,post)；元素不作獨立留言；J 模式仍需保留父貼文留言差異；並行採 CAS 候選 | 擴充 P |
 | FeedbackElement | Feedback 子資料候選 | MOD-INTERACT-COMMENT（註記由 MOD-INTERACT-DECOR 維護自身資料） | feedbackId: Id FK; elementId: Id; kind: text/emoji/drawing/media; orderKey: Seq; payloadRef: TypedRef; PK(feedbackId,elementId) | 同回饋順序唯一；Emoji 重點移尾；媒體不得一律去重；原圖不修改；內容容量未定 | 擴充 P |
 | Decoration | 獨立附加層候選 | MOD-INTERACT-DECOR | decorationId: Id PK; groupId: Id; postId: Id; authorId: Id; baseMediaRevision: Rev; layerRef: TypedRef; revision: Rev; state: active/withdrawn | 父貼文與原媒體關係重驗；與發布前遮蔽分離；是否與 Feedback 元素關聯待共同裁決，不重複擁有 layer | 擴充 |
 | MoodRecord | 獨立心情紀錄候選 | MOD-TOPIC-MOOD 個人紀錄責任 | moodId: Id PK; accountId: Id FK; dayKey: PolicyDay; emoji: Text; text: Text?; revision: Rev; state: active/withdrawn | UQ(accountId,dayKey)；dayKey 定義待政策；不依 Post；跨窩即時引用、讀取仍驗權；私人無群使用未定 | 擴充 P |
 | MoodInteraction | 小窩心情互動候選 | MOD-TOPIC-MOOD 群組互動責任 | interactionId: Id PK; groupId: Id; moodId: Id FK; actorId: Id; actorEpoch: Epoch; payload: TypedRef; revision: Rev; state: active/withdrawn | 互動綁群；不可跨群消費；不套用生活集的一人一份或共同 R1 既有留言規則；待共同裁決 | 擴充 P |
 | MoodContribution | 共同貢獻紀錄候選 | MOD-TOPIC-MOOD 群組貢獻責任（與個人紀錄分開） | contributionId: Id PK; groupId: Id; accountId: Id; eligibilityRef: TypedRef; dayKey: PolicyDay; valueRef: TypedRef; state: eligible/retained/withdrawn | 獨立貢獻權威；不從歷史讀權推出；何時形成、退出後更新/刪除、快照/值內容待決，不能先固定唯一鍵 | 擴充 P，部分設計 |
-| Activity | 活動候選 | MOD-TOPIC-DAILY | activityId: Id PK; groupId: Id; initiatorKind: system/member; initiatorId: Id?; prompt: Text; startsAt: Instant; endsAt: Instant; state: scheduled/open/closed/withdrawn | endsAt=startsAt+24h P；採服務端時間，區間 相關設計研究資料（另存的完整 NSD 候選副本，未原位修改 NSD；內容由本文件及 ICD 原位承接，副本只保留來源）。§3.2、§5、§6.1.1 是 R4 歷史細化候選；G1/G2 R3 及本版 §11 統一現行差異。下表為前版歷史設計／有限模型證據，未重跑，不涵蓋新增 Account lock、提交水位、版本化恢復及真實平台。驗證義務沿既有 VV-AUTH-001、VV-GOV-001、VV-OWNER-001、VV-MEDIA-002、VV-OP-001/002、VV-OP-003（候選限定）、VV-SYNC-001、VV-Q09；新增候選判準不自動算現行 draft.1 測例或 PASS。
+| Activity | 活動候選 | MOD-TOPIC-DAILY | activityId: Id PK; groupId: Id; initiatorKind: system/member; initiatorId: Id?; prompt: Text; startsAt: Instant; endsAt: Instant; state: scheduled/open/closed/withdrawn | endsAt=startsAt+24h P；採服務端時間，區間 §3.2、§5、§6.1.1 是 R4 歷史細化候選；權利與一致性設計候選 及本版 §11 統一現行差異。下表為前版歷史設計／有限模型證據，未重跑，不涵蓋新增 Account lock、提交水位、版本化恢復及真實平台。驗證義務沿既有 VV-AUTH-001、VV-GOV-001、VV-OWNER-001、VV-MEDIA-002、VV-OP-001/002、VV-OP-003（候選限定）、VV-SYNC-001、VV-Q09；新增候選判準不自動算現行 現行交換草案 測例或 PASS。
 
 | 檢查 | 本輪結果 |
 | --- | --- |
@@ -366,10 +366,10 @@ edge [color="#64748b", fontcolor="#334155", fontname="Noto Sans CJK TC", fontsiz
 | 原 Node wire | Node independent consumer: 67/67 PASS |
 | 原 B1 | 22/22 bounded checks PASS (14 race linearizations + 8 scenarios); not product evidence |
 | 原 B2 | 21/21 PASS; 19 test groups, 4 serialized race orders |
-| 新增 seal 有限序列（下一版候選） | 32 條長度 5 的 write/seal 序列；效果唯一且封存後不提交；unsafe late-write mutation 被偵測；CANDIDATE_ONLY，非 draft.1 測試 |
+| 新增 seal 有限序列（下一版候選） | 32 條長度 5 的 write/seal 序列；效果唯一且封存後不提交；unsafe late-write mutation 被偵測；CANDIDATE_ONLY，非 現行交換草案 測試 |
 | 擴充回饋 guard | 8 個布林/版本組合；只是抽象真值表 |
 
-新 seal 驗證只假設單鍵原子步驟，不模擬交易持鎖、兩連線、備份復原或過期；它驗證未來契約候選的抽象規格方向而非 DB 能力。`現行資料交換草案` 不包含 seal／terminal-fence operation 或 no-effect 終止證明；此模型不得用來宣稱 draft.1 支援安全終止。可重現的核心轉移與測試（Python，無服務）：
+新 seal 驗證只假設單鍵原子步驟，不模擬交易持鎖、兩連線、備份復原或過期；它驗證未來契約候選的抽象規格方向而非 DB 能力。`現行資料交換草案` 不包含 seal／terminal-fence operation 或 no-effect 終止證明；此模型不得用來宣稱 現行交換草案 支援安全終止。可重現的核心轉移與測試（Python，無服務）：
 
 ```python
 from itertools import product
@@ -394,7 +394,7 @@ for seq in product(("write", "seal"), repeat=5):
 assert step(step(("absent", 0), "seal"), "write", True)[1] == 1
 ```
 
-待整合：共同權利 profile、F001 特殊作者、群主永久失效例外、前端實際操作、版控協商、真正 PostgreSQL/Storage/Android 證據、容量/期限/復原、擴充政策。SAD R4 的偏好缺責以本稿候選回饋，不登記新正式 MOD；原 219/556 graph 未改。C10-G1/G2 已有詳細設計候選，尚非全部缺口結案；UI R3、V&V R3、OPS R3 均已建立現行入口，仍有 F-06/F-07 等審查缺口。整體工程審查 OPEN。
+待整合：共同權利 profile、F001 特殊作者、群主永久失效例外、前端實際操作、版控協商、真正 PostgreSQL/Storage/Android 證據、容量/期限/復原、擴充政策。SAD R4 的偏好缺責以本稿候選回饋，不登記新正式 MOD；原 219/556 graph 未改。權利與一致性設計 已有詳細設計候選，尚非全部缺口結案；UI R3、V&V R3、OPS R3 均已建立現行入口，仍有 介面完整性與證據追溯要求 等審查缺口。整體工程審查 OPEN。
 
 | 來源原件（本輪實際消費版本） | Revision | SHA-256 |
 | --- | --- | --- |
@@ -405,7 +405,7 @@ assert step(step(("absent", 0), "seal"), "write", True)[1] == 1
 | b2-photo-publication.md | Revision 2 (2026-12-12) | c7c7b0ab571f6225ff1381f5465ce293d84305bd76cf149ab2a1938c26c2997b |
 | hgr-contract-decisions.md | 2026-12-11 candidate | 21f43118d8910b79d46ed9fa255b28485b163be369ab16b3d1e3ad401d96b74e |
 | pg01.md | 2026-12-11 candidate | 62de64d82f181e0bd81327441c0c039da26ca83db475ca3e2d89de2c79105fba |
-| mvp-contract.md | draft.1 (2026-12-11) | 24fc5e8e9f2ed4744cbf7b73e44f3fdc301334d5b4df6162b2a973e8bd281f19 |
+| mvp-contract.md | 現行交換草案 (2026-12-11) | 24fc5e8e9f2ed4744cbf7b73e44f3fdc301334d5b4df6162b2a973e8bd281f19 |
 | mvp-contract.schema.json | Draft 2020-12 source snapshot | 8bffa2e360c583c753e8658b070d5802758fdc48cc9c9455b28d1a0fe39275ed |
 | mvp-operations.json | source snapshot | bc0613339be3078ced6a3fcf6e175180220911b1ad2ab0e628a5dddcf8e113cc |
 | mvp-fixtures.json | source snapshot | 66dacc47481ace9941c6ecad3f387337cb3cbd50dd70d95c9c69c14faf831104 |
@@ -413,7 +413,7 @@ assert step(step(("absent", 0), "seal"), "write", True)[1] == 1
 
 ## 10. F001 繼承設計責任與限制
 
-本文件 R2 承接 F001 v0.8 的已核可需求義務，但不恢復所有與 T03／共同基準衝突的歷史設計。以下設計責任必須保留於後續詳細設計：
+本文件 R2 承接 F001 v0.8 的已核可需求義務，但不恢復所有與 既有共同決議／共同基準衝突的歷史設計。以下設計責任必須保留於後續詳細設計：
 
 - `F001-OBL-01`：畫板工具與筆畫狀態的設計責任（`REQ-TOOLS`）。
 - `F001-OBL-02`：本機私有草稿的持久化、帳號隔離、恢復及成功清除（`REQ-DRAFT`）；此草稿生命週期不得與一般發布 retry 或服務端訊息混為一談。
@@ -422,20 +422,20 @@ assert step(step(("absent", 0), "seal"), "write", True)[1] == 1
 - `F001-OBL-05`：作者離群或群組解散後，作者專屬入口只能定位及管理本人作品，不得透過該入口列舉其他作者內容（`REQ-ACCOUNT`）。
 - `F001-OBL-06`：帳號刪除必須處理該帳號所有作品與私有草稿，且不連帶撤回其他作者內容（`REQ-ACCOUNT`, `REQ-DRAFT`）。
 
-上述是設計義務，不是本輪已完成的實際資料庫或裝置實作。資料表、交易、元件或端點仍需依現行設計與權限決策驗證。F001 舊雙人分享為相容審查項，不得在未裁決前加入現行 group-only 產品流程；舊全來源 Widget 選擇已由 T03 取代。
+上述是設計義務，不是本輪已完成的實際資料庫或裝置實作。資料表、交易、元件或端點仍需依現行設計與權限決策驗證。F001 舊雙人分享為相容審查項，不得在未裁決前加入現行 group-only 產品流程；舊全來源 Widget 選擇已由 既有共同決議 取代。
 
-## 11. C10-G5 R1｜G1/G2 R3 統一詳細設計及特殊權利
+## 11. C10-本輪整合設計候選｜權利與一致性設計候選 統一詳細設計及特殊權利
 
 **11.1 可信事實及操作結果。** AccountFence 的安全生效點為權威 DB commit；JWT、provider session、Group row active 不單獨證明資格。Account lifecycle、IdentityBinding、Session incarnation 分離。鎖順序：actor/op slot（如需）→排序 Account→排序 Group→排序 Membership→排序 domain resources；所有預讀只用於定位，鎖後重驗參與者集合；若改變，rollback 並以完整集合重取，禁止持 Group 補鎖 Account。保護讀取在 fence 生效後開始的授權視圖不得使用過期 cache/replica/snapshot。跨 store I/O 不在 DB tx 內，可信 Verify + generation CAS + 單一 attach tx。原 NSD R3 §3–5 為來源。具體 PG lock mode/unique-index/外部 writer 終止待真實驗證。
 
-OperationGuard：唯一 (trustedActorId,operationId)，保存 operationName、contractVersion、canonicalizationVersion、originalScope、可信 args digest、OutcomeKnowledge、TerminalReason、generation/fence ref。OperationDetail：可清除的最小 outcome detail/ref；不保存 bearer 或可繞權舊 payload。Resolve 與 write 用同 slot；無 Guard 只表示無證據，DB-only 可能 UNKNOWN + SAME_INTENT_SAFE，外部 I/O 未對帳則 UNKNOWN + WAIT_AND_RECONCILE。COMMITTED 原效果不可重做；NO_EFFECT_PROVEN 要耐久終態與晚到防護，不能由 timeout、rollback 或無明細推得。明示 SealPublication 僅封存原 PHOTO PublishPost，與原 write 共鍵、原版本/scope/digest，不否定已上傳 bytes；對其他命令不自動提供 seal。失權的 active actor 可否查本人最小結果須 HGR 裁決；無權僅通用拒絕，不能推導原效果。Guard 保存依服務端可證重放邊界，不能指定任意 TTL。現行 draft.1 三值不變；候選四維見 ICD §8。
+OperationGuard：唯一 (trustedActorId,operationId)，保存 operationName、contractVersion、canonicalizationVersion、originalScope、可信 args digest、OutcomeKnowledge、TerminalReason、generation/fence ref。OperationDetail：可清除的最小 outcome detail/ref；不保存 bearer 或可繞權舊 payload。Resolve 與 write 用同 slot；無 Guard 只表示無證據，DB-only 可能 UNKNOWN + SAME_INTENT_SAFE，外部 I/O 未對帳則 UNKNOWN + WAIT_AND_RECONCILE。COMMITTED 原效果不可重做；NO_EFFECT_PROVEN 要耐久終態與晚到防護，不能由 timeout、rollback 或無明細推得。明示 SealPublication 僅封存原 PHOTO PublishPost，與原 write 共鍵、原版本/scope/digest，不否定已上傳 bytes；對其他命令不自動提供 seal。失權的 active actor 可否查本人最小結果須 HGR 裁決；無權僅通用拒絕，不能推導原效果。Guard 保存依服務端可證重放邊界，不能指定任意 TTL。現行 現行交換草案 三值不變；候選四維見 ICD §8。
 
 **11.2 憑據及查詢。** `Invite`/`Media` 的 generation 由原 writer 原子遞增；status query 不發 secret、不 rotate；ReplaceInviteCredential/RecoverUpload 新 op + expectedGeneration CAS，舊 token/key 不再合法，已 accepted/attached 拒替換；已 verified 可直接進合法 attach。first response 可能具當次限權 credential，重送成功只能回安全知識（credential=null），遺失後先查 state，不回放 bearer。查詢 history 使用 group tx 內單調 feedRevision，keyset=(createdFeedRevision,postId)，固定上界；新貼文刷新可見，隱藏/撤回可能縮短頁。dynamic activity 使用 lastActivityRevision 弱一致 traversal，只有採用 G3 政策才啟用；首版 GetActiveGroupFeed 保留 latest slice。cursor 綁 actor/accountFence/group/epoch/query/sort/version/limit/watermark/lastKey/expiry/keyVersion/recoveryEpoch；不是授權票。5 scope reset 只清原已知槽位，未知版/過時回應拒收。App、每個 Widget 独立綁定/查詢，OS 像素不承諾即時收回。
 
 **11.3 作者專屬控制與刪帳候選（保全 F001，待共同政策）**
 - Author-control UC：active ProductAccount + trusted actor；ListMyControlledWorks 以作者所有權查最小本人作品 metadata（workId, kind, lifecycle, revision），每頁重驗；不讀一般群歷史、不帶他人資料。WithdrawMyWork 同 actor/op→Account→必要 Group/Resource 依同鎖序查作者而非會員資格；expectedRevision 防晚到競爭；已撤回不得復活，原效果去重。群不存在/解散也不自動擴權；如需讀本人原圖，另需窄權利及受控 media route，候選不默認允許。PHOTO/DRAWING/DRAWING_REPLY 標籤僅為作者控制的原權利類別；不等同採用遠期畫板/回覆發布 wire。
-- 刪帳狀態：active → deleting（明示可信 RequestAccountDeletion 取得 Account fence 排他鎖，原子記錄 deletion intent + accountRevision/fence closed + Guard；此點起拒普通本人命令及其所有作品新的普通受控讀）→ logical_withdrawal_complete（遍歷全部本人作品，對各原 writer 以持久工作及可重入 tx 撤回、關閉舊資格/憑據、依原治理政策處理 affected groups；完成對帳及負面事實證據）→ 物理清理另列 cleanupState。群主未決不讓群回到無主 active，群處置按 工程審查項目。不得代撤其他作者內容；不以 provider deletion event、cleanup job submitted 或 HTTP success 宣稱完成。Auth 外部停用/清理與產品邏輯事實分離；先保存最低必要恢復與刪除證據再執行授權清理。
+- 刪帳狀態：active → deleting（明示可信 RequestAccountDeletion 取得 Account fence 排他鎖，原子記錄 deletion intent + accountRevision/fence closed + Guard；此點起拒普通本人命令及其所有作品新的普通受控讀）→ logical_withdrawal_complete（遍歷全部本人作品，對各原 writer 以持久工作及可重入 tx 撤回、關閉舊資格/憑據、依原治理政策處理 affected groups；完成對帳及負面事實證據）→ 物理清理另列 cleanupState。群主未決不讓群回到無主 active，群處置按 整體人工審查待裁決事項。不得代撤其他作者內容；不以 provider deletion event、cleanup job submitted 或 HTTP success 宣稱完成。Auth 外部停用/清理與產品邏輯事實分離；先保存最低必要恢復與刪除證據再執行授權清理。
 - 普通 access fence 關閉後，僅允許專用 deletion status 驗證：以同一可信身份重新證明 deletion intent 所有權及短範圍能力，不接受 operationId 當 bearer；若 provider 身分已刪或無可證安全機制，通用拒絕並走已核可人工作業。候選不指定密碼/憑據發行實作；普通群/作品/媒體 read 或 Resolve 不因此恢復。用戶端只在可信刪帳狀態清除相應本機 F001 草稿及受控 session/cache，離線裝置及外部副本的殘留需量測，不保證遠端回收。
 - G3 RecipientPreference：PK(accountId,groupId)，revision，notification/unread allowlist；MOD-SYNC-STATE 專屬本人 writer，UC 驗權/CAS，不由 SESSION 或群主寫。dormant/重入政策依 §6.4 候選。心情貢獻、回饋元素、活動 Post slot 仍用 §6.4；不將歷史讀權當貢獻、不把 G3 候選列為首版 schema。
 
-設計仍不是 SQL、真實 Auth/Storage adapter、共同採用或 T16 C35/C37 完成。不得以 JSON 形狀測試替代上述線性化/權利/恢復證據。
+設計仍不是 SQL、真實 Auth/Storage adapter、共同採用或 前後端獨立消費驗證 完成。不得以 JSON 形狀測試替代上述線性化/權利/恢復證據。

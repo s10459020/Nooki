@@ -40,7 +40,7 @@ V&V 同時包含：
 | G4 Product validation | 真實使用者旅程及設計決策可測 | 使用者需要、可及性、負擔及產品價值有證據 | 提供人工裁決 |
 | G5 Operational readiness | 部署、監控、備份、恢復、更新方案具體 | 演練與營運責任可執行 | 可考慮上線授權 |
 
-G0–G5 是驗證成熟度的工程檢查點，不新增人工逐項批准流程；正式產品採用／發布權仍依既有治理決策。
+驗證成熟度用來說明證據所能支持的範圍，不代表需要逐項簽核；產品採用與實作授權由整體人工審查明確決定。
 
 ## 3. Test levels and methods
 
@@ -59,7 +59,7 @@ G0–G5 是驗證成熟度的工程檢查點，不新增人工逐項批准流程
 
 ## 4. Traceability model
 
-The single current row-per-requirement control is requirement-verification-matrix-R4.csv; R3 is historical. It expands every relationship into full stable IDs and separates architecture allocation, current-contract test design (`verified_by`), next-version candidate test design (`candidate_verified_by`), current-scope evidence (`evidenced_by`), candidate-only evidence (`candidate_evidenced_by`), validation, current-gate N/A and inherited Feature references. Candidate-only tests/evidence never count as current MVP coverage or draft.1 acceptance. The matrix field `feature_obligation_refs` is a trace reference; the Control Register defines whether each referenced obligation is retained, pending or superseded. This matrix is authoritative for coverage accounting; this catalogue remains the test-case definition.
+The single current row-per-requirement control is requirement-verification-matrix-R4.csv; R3 is historical. It expands every relationship into full stable IDs and separates architecture allocation, current-contract test design (`verified_by`), next-version candidate test design (`candidate_verified_by`), current-scope evidence (`evidenced_by`), candidate-only evidence (`candidate_evidenced_by`), validation, current-gate N/A and inherited Feature references. Candidate-only tests/evidence never count as current MVP coverage or 現行交換草案 acceptance. The matrix field `feature_obligation_refs` is a trace reference; the Control Register defines whether each referenced obligation is retained, pending or superseded. This matrix is authoritative for coverage accounting; this catalogue remains the test-case definition.
 
 ![Traceability chain](diagrams/vv-v02-traceability.svg)
 
@@ -139,7 +139,7 @@ The following are **test designs only**. They are not executed evidence. Cases t
 
 | Test ID | Requirement / obligation | Setup / action | Expected result | Level / status |
 |---|---|---|---|---|
-| VV-OWNER-001 | REQ-GOV, REQ-OWNER; F001-OBL-07 | Test transfer with target acceptance/rejection, group dissolution, invalidated invitations, ordinary-member history closure and author-only own-content access | No transfer before acceptance; after dissolution ordinary group history is unavailable; author-only path exposes only the caller's own still-valid works. Policy-dependent branches use T02/T03 authority and must not be generalized from old v0.8 alone | L1–L6; design only, policy alignment required |
+| VV-OWNER-001 | REQ-GOV, REQ-OWNER; F001-OBL-07 | Test transfer with target acceptance/rejection, group dissolution, invalidated invitations, ordinary-member history closure and author-only own-content access | No transfer before acceptance; after dissolution ordinary group history is unavailable; author-only path exposes only the caller's own still-valid works. Policy-dependent branches use 既有共同決議 authority and must not be generalized from old v0.8 alone | L1–L6; design only, policy alignment required |
 | VV-HISTORY-001 | REQ-HISTORY; F001-OBL-09 | Compare current-member query, pre-join history, invite-before-accept, leave/rejoin, withdrawal, personal hide and media expiry under an explicitly selected history profile | Return only content permitted by the selected approved profile; no read before acceptance; no withdrawn/expired/hidden resurrection. Pre-join and post-leave access remain blocked from implementation until joint profile decision | L1–L6; design only, joint decision required |
 | VV-PRIVACY-001 | REQ-PRIVACY, REQ-SECURITY | Use valid IDs, media references, stale credentials, another group membership and Widget projection to attempt cross-account/cross-group reads | Every path re-evaluates current actor, scope, membership epoch and content state; no protected metadata or bytes leak | L2–L7; design only, provider integration absent |
 | VV-SETTINGS-001 | REQ-SETTINGS, REQ-WIDGET-SET | Change App current group, independently configure Widget source, switch account, revoke membership and reopen Widget settings | App group switch does not silently rewrite independent Widget binding; configuration cannot grant authorization; unavailable groups are removed or shown unavailable without leaking content | L3–L7; design only |
@@ -175,18 +175,18 @@ This case is retained for future-version design traceability only. `現行資料
 | `EV-R6-BR07-08` | 既有可靠性模型 R6-E reliability model | MODEL_ONLY | 15 states、27 transitions、4 predicates、5 mutations |
 | `EV-UI-RESEARCH` | experience / 整體工程審查 frontend | DESIGN_ONLY | journey and UI candidates documented |
 | `EV-OPS-DESIGN` | release / 整體工程審查 quality-cloud | DESIGN_ONLY | update and cloud operation candidates documented |
-| `EV-02` | BC-02-draft.1 | REPORTED_ONLY / synthetic | 17/17 |
+| `EV-02` | BC-02-現行交換草案 | REPORTED_ONLY / synthetic | 17/17 |
 | `EV-05` | BC-05 | REPORTED_ONLY / synthetic SQLite | 256/256 |
 | `EV-06` | BC-06 | REPORTED_ONLY / synthetic SQLite | 98/98 |
 | `EV-07` | BC-07 | REPORTED_ONLY / synthetic SQLite | 59/59 |
 | `EV-08` | BC-08 | REPORTED_ONLY / synthetic SQLite | 56/56 |
 | `EV-PG01-MODEL` | PG-01 | OBSERVED / MODEL_ONLY | 13/13; 38 states; 83 transitions |
 | `EV-BC01-SEMANTIC` | BC-01 | REPORTED_ONLY / synthetic | 38/38 |
-| `EV-BC03-EXCHANGE` | BC-03-draft.1 | REPORTED_ONLY / synthetic cross-language | 40/40 |
+| `EV-BC03-EXCHANGE` | BC-03-現行交換草案 | REPORTED_ONLY / synthetic cross-language | 40/40 |
 | `EV-BC04-PUBLISH` | BC-04 | REPORTED_ONLY / sequential model | 21/21 |
 | `EV-01` | architecture evolution / NSD structural review | REPORTED_ONLY / design-structure | 11/11 EV checks; related structural suites reported separately |
 
-`EV-PROT-01` 與 NSD graph `EV-MVP-P01` 是同一原型證據，不重複計數。NSD graph 其餘 7 個 evidence nodes、Matrix R3 既有映射、HGR docket 的 PG-01／EV-01 引用，均在 Evidence Register 的交叉表中逐一對應。Register-only IDs 不會因此自動成為 NSD graph nodes 或 Matrix current evidence。
+`EV-PROT-01` 與 需求與架構追溯模型 `EV-MVP-P01` 是同一原型證據，不重複計數。需求與架構追溯模型 其餘 7 個 evidence nodes、Matrix R3 既有映射、HGR docket 的 PG-01／EV-01 引用，均在 Evidence Register 的交叉表中逐一對應。Register-only IDs 不會因此自動成為 需求與架構追溯模型 nodes 或 Matrix current evidence。
 
 ## 7. Coverage and exit criteria
 
@@ -224,10 +224,10 @@ A test suite may pass while a requirement remains untested; a requirement may ha
 
 ## 9. Revision
 
-R2 established explicit requirement IDs, test designs for previously unmapped MVP/F001 obligations, and the row-per-requirement traceability matrix. R3 repairs reverse traceability, separates current draft.1 tests from next-version candidate tests/evidence, and aligns the matrix/control-register references. All test cases remain design-only unless an Evidence ID explicitly records execution. R3 does not execute tests, approve product decisions, authorize deployment, or close 整體工程審查.
+R2 established explicit requirement IDs, test designs for previously unmapped MVP/F001 obligations, and the row-per-requirement traceability matrix. R3 repairs reverse traceability, separates current 現行交換草案 tests from next-version candidate tests/evidence, and aligns the matrix/control-register references. All test cases remain design-only unless an Evidence ID explicitly records execution. R3 does not execute tests, approve product decisions, authorize deployment, or close 整體工程審查.
 
 ## 10. C10-G3／G4 R1｜設計反例與後續驗證（未執行）
-以下是既有 REQ／OPS-AC 的局部驗證設計，不新增正式 Task/Check 或 current draft.1 測試覆蓋；G3 屬未共同採用候選。用於 G5 查充分性及後續授權工程，證據仍需登錄；本輪沒有真實產品測試。
+以下是既有 REQ／OPS-AC 的局部驗證設計，不新增正式 Task/Check 或 current 現行交換草案 測試覆蓋；G3 屬未共同採用候選。用於 G5 查充分性及後續授權工程，證據仍需登錄；本輪沒有真實產品測試。
 
 | 局部情境 | 相關需求/控制 | 可觀察 oracle／必要環境 |
 |---|---|---|
@@ -249,8 +249,8 @@ R2 established explicit requirement IDs, test designs for previously unmapped MV
 
 既有 Requirement Verification Matrix R3 與 Evidence Register R1 為歷史現行驗證責任來源，本節是待 G5 整合的候選設計增量，非新增證據或驗收認列。
 
-## 11. C10-G5 R1｜候選測試追溯與證據界線
-Matrix R4 保留 48 REQ、原 verified_by/evidenced_by/validated_by、F001 義務及狀態，candidate_verified_by 增加下列具名設計情境。G12-R3-V01～18 來源 NSD G1/G2 R3 §8；G34-M1/M2/A1/A2/F1/F2/F3/P1/R1/O1～O6 即本文件 §10 的 15 情境（加前綴避免局部 ID 衝突）。全部為候選設計，非現行 draft.1 測試數、正式 Task/Check 或已通過產品測試；candidate_evidenced_by 原值不變，未把新的 shape 測試冒充領域證據。
+## 11. C10-本輪整合設計候選｜候選測試追溯與證據界線
+Matrix R4 保留 48 REQ、原 verified_by/evidenced_by/validated_by、F001 義務及狀態，candidate_verified_by 增加下列具名設計情境。候選驗證情境 來源 NSD 權利與一致性設計候選 §8；G34-M1/M2/A1/A2/F1/F2/F3/P1/R1/O1～O6 即本文件 §10 的 15 情境（加前綴避免局部 ID 衝突）。全部為候選設計，非現行 現行交換草案 測試數、正式 Task/Check 或已通過產品測試；candidate_evidenced_by 原值不變，未把新的 shape 測試冒充領域證據。
 
 | ID | 具體情境與 oracle | 未來證據 |
 |---|---|---|
@@ -258,7 +258,7 @@ Matrix R4 保留 48 REQ、原 verified_by/evidenced_by/validated_by、F001 義�
 | G5-V02 | 刪帳 fence commit 後競爭發布/讀取/舊 session/草稿恢復；遍歷本人作品不代撤他人，未對帳不能回 complete，外部 Auth absent 不作產品證明 | 真 PG 多連線、Auth、Android、故障注入；F001-OBL-06 |
 | G5-V03 | 刪帳回應遺失且普通 fence 已 closed；僅核可 restricted status 可查本人；猜 operationId、舊 token、跨帳、未知事件拒絕 | 真可信身份/權利/恢復機制；無安全機制保持 unknown |
 | G5-V04 | 停用某心情表達候選而生活集持續合法，活動只經實際 Post 契約；不要求通用作品/逐窩外掛 | 靜態責任與後續真組件，未採用 G3 前不算產品通過 |
-| G5-V05 | 舊新 adapter、錯誤版本/未知欄位、四維互斥、舊 parser 不誤認；T16 C35/C37 需真正獨立 FE/BE 消費 | schema shape 局部已測（176/176）；實際 adapter/parser/雙向消費未測 |
+| G5-V05 | 舊新 adapter、錯誤版本/未知欄位、四維互斥、舊 parser 不誤認；前後端獨立消費驗證 需真正獨立 FE/BE 消費 | schema shape 局部已測（176/176）；實際 adapter/parser/雙向消費未測 |
 | G5-V06 | 先發 credential 回應遺失、查 state、明示 CAS replacement；同 op replay credential=null；舊 token/key 不再有效，已 verified/attached/consumed 不重建 | 真 DB/Storage/Auth + consumer，不能由 nullable schema 欄位證明秘密未重播 |
 
 候選 schema 形狀驗證：Python jsonschema Draft202012Validator/FormatChecker，176 cases（68 accept、108 reject）預期全數相符；舊 schema 對 68 合法候選 envelope 全拒絕。fixture 是合成資料，沒有 provider、前端、DB、Auth、Storage、Android 實測。這是本輪獨立可重現形狀檢查，不另造 Evidence Register 的產品 evidence；正式 evidence 仍須依原 schema、執行環境、結果/來源登錄。R3 的 25 MVP current design coverage 與歷史 19 EV 不提高。必要審查只要求明確方案與真實後續驗證責任，不以全部產品測試先完成作 HGR gate。

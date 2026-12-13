@@ -4,7 +4,7 @@
 
 ## 1. Purpose, authority and status
 
-本文件補足 F-06：使主要使用旅程能逐畫面檢視，並將正常、空白、載入、失敗、未知結果、失權及作者／個人權利狀態分開。它是介面規格與審查模型，不是 PRD、權利政策、API 契約、像素級視覺稿或實作授權。任何 UI 操作都必須消費 SDD+DDS／ICD 已定義的操作；UI 不自行推導授權。
+本文件補足 介面完整性要求：使主要使用旅程能逐畫面檢視，並將正常、空白、載入、失敗、未知結果、失權及作者／個人權利狀態分開。它是介面規格與審查模型，不是 PRD、權利政策、API 契約、像素級視覺稿或實作授權。任何 UI 操作都必須消費 SDD+DDS／ICD 已定義的操作；UI 不自行推導授權。
 
 ### 1.1 Status vocabulary
 
@@ -88,7 +88,7 @@ Widget (optional, independent binding per widget instance)
 
 ## 3. Screen inventory and per-screen contract
 
-以下是 F-06 的可審查畫面清單。畫面存在不等於功能已納入 MVP；各畫面的 Scope 欄位控制是否能在首版顯示。
+以下是 介面完整性要求 的可審查畫面清單。畫面存在不等於功能已納入 MVP；各畫面的 Scope 欄位控制是否能在首版顯示。
 
 | Screen ID | Screen | Scope | Required content / interaction | Main states and boundaries |
 |---|---|---|---|---|
@@ -438,9 +438,9 @@ F001 v0.8 的畫板工具與草稿生命週期是繼承義務。相關畫面雖�
 | `UI-OPEN-11` | F001 作者專屬管理入口的精確導航位置及允許操作 | 繼承義務明確；具體權利契約仍待整合 |
 | `UI-OPEN-12` | 貼文文字與最新回饋預覽的實際版面比例、是否在首批展示 | 結構必須分離；留言功能非首版 |
 
-## 11. F-06 readiness assessment
+## 11. 介面完整性要求 readiness assessment
 
-| F-06 criterion | UI R4 coverage | Result |
+| 介面完整性要求 criterion | UI R4 coverage | Result |
 |---|---|---|
 | 主要旅程可逐畫面檢視 | `UI-SCR-01..16`, `UI-FLOW-01..12` | Covered |
 | 建群／邀請／治理 | `UI-SCR-02..05`, `UI-SCR-09`, `UI-FLOW-02/07` | Covered; policy-open items remain explicit |
@@ -453,14 +453,14 @@ F001 v0.8 的畫板工具與草稿生命週期是繼承義務。相關畫面雖�
 | App 生活集與 Widget 排序分離 | §3.4 | Covered |
 | 品牌 Logo／token／活動圖示來源 | `UI-ASSET-LOGO-01` / `UI-ASSET-BRAND-01` / `UI-ASSET-ACT-01` | Source traceable; binary pinning remains before high-fidelity implementation |
 
-**F-06 裁決：`CLOSED_FOR_REVIEW_READINESS_WITH_ASSET_LIMITATIONS`。** 主要畫面、旅程、狀態、權利分離、排序及既有資產來源均已可供一次性整體工程審查檢視。原始 Logo／品牌 token／活動圖示仍須在高保真視覺設計或實作前鎖定為可讀取的 內部資產庫 資產；不把此項誤稱為已完成像素級設計。
+**介面完整性要求 裁決：`CLOSED_FOR_REVIEW_READINESS_WITH_ASSET_LIMITATIONS`。** 主要畫面、旅程、狀態、權利分離、排序及既有資產來源均已可供一次性整體工程審查檢視。原始 Logo／品牌 token／活動圖示仍須在高保真視覺設計或實作前鎖定為可讀取的 內部資產庫 資產；不把此項誤稱為已完成像素級設計。
 
 ## 12. Revision history
 
 - R1：初始資訊架構與互動整理。
 - R2：延伸資訊架構、互動狀態及 F001 畫板義務。
 - R3：對齊文件集與 整體工程審查 追溯，保留未裁決項目。
-- R4：完成 F-06 16 個畫面、12 條旅程、獨立狀態模型、逐畫面區塊契約、App／Widget 排序分離、貼文／回饋分層、心情／活動未來頁面及資產來源登錄；新增 UI-V08/V09 結構圖，不改產品基準、權利契約或實作授權。
+- R4：完成 介面完整性要求 16 個畫面、12 條旅程、獨立狀態模型、逐畫面區塊契約、App／Widget 排序分離、貼文／回饋分層、心情／活動未來頁面及資產來源登錄；新增 UI-V08/V09 結構圖，不改產品基準、權利契約或實作授權。
 
 ## 13. 交換候選消費規格（非新畫面／未共同採用）
 保留 16 screens/12 journeys/20 state presentation、既有九張圖與品牌資產界線。以下是狀態語意與前端消費責任，實際畫面與工程實現須前端設計責任人核對，不納入未公開設計資料。
@@ -476,4 +476,4 @@ F001 v0.8 的畫板工具與草稿生命週期是繼承義務。相關畫面雖�
 | UI-FLOW-10、ST-17/18/20 | F001 草稿未知保留，可信提交才清；作者專屬入口僅本人可管理 metadata/撤回，不復活普通群歷史或默認媒體 bytes 讀取；完整畫板及舊雙人交換另行相容裁決。 |
 | UI-FLOW-11/12 | 個人心情/群互動/群貢獻獨立，日曆看歷史不構成貢獻；活動獨立呈現並消費 Post；回饋離線 queue 與一般發布分離；僅候選，未擴首版。 |
 
-工程審查項目 應由雙方確認正常/取消/未知/失權/恢復各主要畫面及責任；具體字句、互動視覺與資產可由前端專業主導，本節不改共同產品共識。後續實機仍需驗 Android/Widget 更新時效、可及性、版本拒絕、離線/跨機，T16 C35/C37 不結案。
+整體人工審查待裁決事項 應由雙方確認正常/取消/未知/失權/恢復各主要畫面及責任；具體字句、互動視覺與資產可由前端專業主導，本節不改共同產品共識。後續實機仍需驗 Android/Widget 更新時效、可及性、版本拒絕、離線/跨機，前後端獨立消費驗證 不結案。

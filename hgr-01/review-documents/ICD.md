@@ -99,14 +99,14 @@ GetMedia 的 available 分支含 resourceRef/expiresAt，expired 分支不含參
 | INT-09 | MOD-RECEIPT | beginIntent / commitReceipt / resolve | actor/op/name/digest/scope → reservation 或已有 outcome | LA-D09 修正：UC 持 tx handle 呼叫；同意圖去重；seal 候選共享共鍵；重驗結果披露，不保存 bearer。 |
 | INT-10 | MOD-PROJ-QUERY | list / get / feed | trusted scope + query + cursor → legal projection | 每頁重驗；filter hidden/withdrawn；不獨立寫 Post。 |
 | INT-11 | MOD-MEDIA-READ | issueRef / consumeRef | actor/scope/post/media/variant → opaque ref/受控 stream/expired | 每次新 bytes 重新驗權；不提供永久可轉傳 signed URL；在途界線另測。 |
-| INT-12 | MOD-SYNC-STATE | revalidate / resetRequired | current scope → reset/reject | draft.1 保守群失效；粒度新契約候選，不靜默改舊行為。 |
+| INT-12 | MOD-SYNC-STATE | revalidate / resetRequired | current scope → reset/reject | 現行交換草案 保守群失效；粒度新契約候選，不靜默改舊行為。 |
 
 ### 3.1 交易介面候選
 
 `TxScope` 只在 UC 的 work 期間有效，`ScopedRepo` 不接受任意 caller SQL，且只提供必要資料權威操作。`PORT.OBJECT` 是交易外 adapter；驗證回報必具可信來源及 immutable key/generation 關聯。純規則只取 value/facts，不能自行 I/O。若交易結果不明，Store 不假回 rollback；回傳 unknown 供同原意圖查核。此為修訂 AR-02 INT-05/09 的內部設計，尚未改舊原件或正式跨方契約。
 
-### 3.2 C10-G4 R1｜AR-02／LA 內部契約整合差異（候選，不改 draft.1）
-沿用原 INT-01～12 ID，不造新的正式 wire operation。NSD G1/G2 R3 是最新架構候選；下表補足原 INT 語意，未列差異沿 §3。跨角色交換名稱、欄位與錯誤仍待完整 vNext schema 和共同採用。禁止把本表新候選偷偷映射成 draft.1 的新 enum。
+### 3.2 C10-G4 R1｜AR-02／LA 內部契約整合差異（候選，不改 現行交換草案）
+沿用原 INT-01～12 ID，不造新的正式 wire operation。NSD 權利與一致性設計候選 是最新架構候選；下表補足原 INT 語意，未列差異沿 §3。跨角色交換名稱、欄位與錯誤仍待完整 vNext schema 和共同採用。禁止把本表新候選偷偷映射成 現行交換草案 的新 enum。
 
 | INT | 內部語意差異／提供者義務 | 消費者處理與驗證 |
 |---|---|---|
@@ -116,7 +116,7 @@ GetMedia 的 available 分支含 resourceRef/expiresAt，expired 分支不含參
 | 06/07 | 純授權輸入來自同一可信主資料一致性視圖；Group/Membership 唯一 writer；帳號 lifecycle/fence 由 MOD-IDENTITY 內受控責任維護 | 即使 JWT 有效或 row 存在，未證 current authorization 仍拒；不得由前端/維護服務旁路 |
 | 08/11 | attach 只接受 immutable object/version/generation 的已驗事實；bytes 讀取新請求重新驗權；媒體票證、上傳 generation 及 recoveryEpoch 皆有失效邊界 | Storage 晚到完成不得復活撤回；不由永久 URL 供讀取；讀取在途窗口留實測 |
 | 09 | write／Resolve 同 OperationSlot；Guard/Detail 與 effect 同交易；OutcomeKnowledge、TerminalReason、RetryDisposition、ResultDisclosure 分離；查無 Guard 不能證明無效果 | 同意圖去重；失權只許適用 minimal outcome，不披露資源/bearer；未知重試依證明，不依 HTTP 成敗 |
-| 10/12 | Query 及 reset 僅供合法投影；history 插入上界 vs activity 動態游標分離；account/group/resource/query/credential reset 與 recoveryEpoch | 每頁重驗；快取不是真值；restore 後舊引用拒絕，draft.1 NOT_AVAILABLE 保持保守原義 |
+| 10/12 | Query 及 reset 僅供合法投影；history 插入上界 vs activity 動態游標分離；account/group/resource/query/credential reset 與 recoveryEpoch | 每頁重驗；快取不是真值；restore 後舊引用拒絕，現行交換草案 NOT_AVAILABLE 保持保守原義 |
 
 **G3 業務候選交換：**以下為命令意圖/消費關係，不是對外名稱、schema 或 22+ operation 版本發布。
 
@@ -132,7 +132,7 @@ GetMedia 的 available 分支含 resourceRef/expiresAt，expired 分支不含參
 
 ## 4. 錯誤、查核與客戶端處置
 
-| draft.1 code／結果 | 現行消費語意（不改 schema） | DM-D07 及下一版限制 |
+| 現行交換草案 code／結果 | 現行消費語意（不改 schema） | DM-D07 及下一版限制 |
 | --- | --- | --- |
 | UNAUTHENTICATED | 僅目前 auth context 回應可清全帳受控資料，重新登入 | 過時回應 discard；不證明原交易未提交 |
 | NOT_AVAILABLE | group-scoped 保守 clear-scope/revalidate；account operation unavailable；Resolve 依原 scope | 不推斷資源不存在或已退群；新版粒度待裁決 |
@@ -146,7 +146,7 @@ GetMedia 的 available 分支含 resourceRef/expiresAt，expired 分支不含參
 
 ## 5. 版本化缺口與下一版交換候選
 
-此節所有鍵為設計語意名稱，不在現行 wire allowlist。建議先維持 draft.1 相容消費，另設新版本候選承接必要差異。版本名、欄位最終採用需共同裁決，不能 silently reinterpret 舊 enum。無新 HTTP route 或正式 wire 授權。尤其 G2-01 terminal-fence/seal 是未來版本候選：`現行資料交換草案` 沒有對應 operation、enum 或 durable no-effect proof；現行 `ResolveOperation` 仍只表達 `committed`／`unknown`／`retry_same`。
+此節所有鍵為設計語意名稱，不在現行 wire allowlist。建議先維持 現行交換草案 相容消費，另設新版本候選承接必要差異。版本名、欄位最終採用需共同裁決，不能 silently reinterpret 舊 enum。無新 HTTP route 或正式 wire 授權。尤其 G2-01 terminal-fence/seal 是未來版本候選：`現行資料交換草案` 沒有對應 operation、enum 或 durable no-effect proof；現行 `ResolveOperation` 仍只表達 `committed`／`unknown`／`retry_same`。
 
 | 缺口 | 候選交換語意（邏輯型別） | 前置及後置條件 | 決定與證據缺口 |
 | --- | --- | --- | --- |
@@ -154,7 +154,7 @@ GetMedia 的 available 分支含 resourceRef/expiresAt，expired 分支不含參
 | G2-02 / DC-01 治理查詢 | GROUP_MEMBER_QUERY(group,epoch,cursor,limit) → minimal member summary；MY_TRANSFER_QUERY → 本人可處置提案 | 只回目前合法可見資訊；不回 token；列表需重驗目標/提案效力 | 名稱未統一；非現有 wire；必要治理閉環待共同確認 |
 | G2-03 / DC-02 邀請憑據恢復 | RECOVER_INVITE(inviteId,expectedGeneration,獨立 op) → current generation+新短效憑據 | 有效原 inviter/current scope；未消耗；CAS 替換舊 digest；舊碼失效；明文秘密不留 receipt | 候選 B；若先消耗拒替換；到期/撤銷權政策待決 |
 | G2-04 / DC-03 上傳恢復 | RECOVER_UPLOAD(mediaId,expectedGeneration,獨立 op) → current attempt+受限 ref；必要 STATUS_MEDIA | 原意圖/bytes 不變；未 attached；CAS 置換新 immutable key；晚到舊 attempt 不附著 | 供應商可信 verify/fence、憑據取得方式待證；只當次前景恢復，非自動重發 |
-| G2-05 / DC-04 錯誤粒度 | 資源失效 vs 群失效（新版本 error discrimination）；可信 scope revalidation | 不以資源錯誤洩漏存在性；僅可信群級失權清群 | draft.1 保守 clear-scope 不改；比較資訊外洩與可用性 |
+| G2-05 / DC-04 錯誤粒度 | 資源失效 vs 群失效（新版本 error discrimination）；可信 scope revalidation | 不以資源錯誤洩漏存在性；僅可信群級失權清群 | 現行交換草案 保守 clear-scope 不改；比較資訊外洩與可用性 |
 | G2-06 / DC-05 分頁 | cursor opaque 綁 actor/scope/query/version/upperBoundary/lastKey；內部 publishOrder 水位 | 頁面重驗權；水位與 query 同一致性界線；拒跨群/epoch | 現行 cursor 型別可不變，但實際水位、過期、排序/並行待證 |
 | G2-07 / BR-11/13 回饋 | EDIT_FEEDBACK(postId,expectedRevision,typed change,op) → new revision 或 conflict；scope 必含 epoch | 父貼文有效且本人權利；去重同原 op；原圖不變；新回饋活動更新原子 | P 候選，跨機合併策略與元素型別未定，不首發 |
 | G2-08 / BR-09/15 心情 | SAVE_MOOD(dayKey,emoji,text?,expectedRevision,op)；GROUP_MOOD_VIEW(scope,day range)；GROUP_MOOD_INTERACTION | 本人紀錄與群互動獨立；每群重新驗權；貢獻非歷史讀權 | P 未共同採用；日別/例外/互動型別與貢獻未決 |
@@ -164,11 +164,11 @@ GetMedia 的 available 分支含 resourceRef/expiresAt，expired 分支不含參
 
 ### 5.1 相容性原則
 
-舊 client 只能接受現有 draft.1 schema；新 client 也不可將未知 enum 當成功或失敗，必拒不支援版本並安全呈現。新增 operation/enum/必填欄位需新版本協議，服務端保留明確版本入口；相容期間及遷移由 OPS 決定。舊 client 不能消費 seal 證據；未採用前保持 Unknown，沒有假 no-effect fallback。HTTP/OpenAPI 待實際 transport 決定後再由相同 wire schema 生成或引用。
+舊 client 只能接受現有 現行交換草案 schema；新 client 也不可將未知 enum 當成功或失敗，必拒不支援版本並安全呈現。新增 operation/enum/必填欄位需新版本協議，服務端保留明確版本入口；相容期間及遷移由 OPS 決定。舊 client 不能消費 seal 證據；未採用前保持 Unknown，沒有假 no-effect fallback。HTTP/OpenAPI 待實際 transport 決定後再由相同 wire schema 生成或引用。
 
-### 5.2 操作結果知識與恢復（C10-G2，下一版候選）
+### 5.2 操作結果知識與恢復（權利與一致性設計，下一版候選）
 
-下列契約為 G2-01～04 的歷史細化及語意來源；表中 retry_same/unavailable 非現行候選的結果事實，G5 R1 四維與機讀定義以 §8 為準。不是 draft.1 的變更。領域狀態／guard 權威依 [SDD+DDS](SDD-DDS.md) §4.2、§6.1.1；`sealed_no_effect` 是明確耐久終態，不以一般 rejected、HTTP error 或 rollback 結果替代。採用前只允許 draft.1 原語意。版本化 `retry_same` 保留能力語意而非終態。
+下列契約為 G2-01～04 的歷史細化及語意來源；表中 retry_same/unavailable 非現行候選的結果事實，本輪整合設計候選 四維與機讀定義以 §8 為準。不是 現行交換草案 的變更。領域狀態／guard 權威依 [SDD+DDS](SDD-DDS.md) §4.2、§6.1.1；`sealed_no_effect` 是明確耐久終態，不以一般 rejected、HTTP error 或 rollback 結果替代。採用前只允許 現行交換草案 原語意。版本化 `retry_same` 保留能力語意而非終態。
 
 | 知識 | 服務端可信條件 | 允許 consumer 行為 | 禁止 |
 |---|---|---|---|
@@ -180,7 +180,7 @@ GetMedia 的 available 分支含 resourceRef/expiresAt，expired 分支不含參
 
 **G2-01：SEAL_PUBLICATION。** 明示封存原發布；輸入原 contractVersion、原 group/epoch、originalPublishOperationId、完整原 PublishPost 業務參數供可信重算 digest。只以原 actor/op guard 鍵序列化封存及原 write；seal requestId 可變，原鍵即封存冪等身分，不另建第二終態權威。驗證原 actor/scope 及同意圖；absent 且能以相同鍵排除晚到寫入時，原子寫 sealed_no_effect；committed 時不得轉 sealed；持鍵交易在途則等待或 unknown；失權時不得泄露。此操作只封存 Post 發布，並不承諾先前 PrepareMedia／bytes 沒有副作用。終止與撤回不同；原已提交時只能走合法撤回或作者權利入口。
 
-**Resolve 的最小本人查核候選。** 原 actor、originalOperation、originalContractVersion、operationId、原始 scope 精確比對；必要時依保存 canonicalizationVersion 核對 fingerprint。對 active 帳號，考慮允許離群後只查本人曾明示發起操作的最小 terminal knowledge，不傳群資料、結果 ref、邀請 token、uploadRef 或原 payload。此為待 工程審查項目/R04 核可的披露政策，非 draft.1 現行行為。無權、不存在及不匹配不能形成 operation enumeration oracle；old client 仍依原 scope 回應，不能藉新版查核偷偷取得新權利。
+**Resolve 的最小本人查核候選。** 原 actor、originalOperation、originalContractVersion、operationId、原始 scope 精確比對；必要時依保存 canonicalizationVersion 核對 fingerprint。對 active 帳號，考慮允許離群後只查本人曾明示發起操作的最小 terminal knowledge，不傳群資料、結果 ref、邀請 token、uploadRef 或原 payload。此為待 整體人工審查待裁決事項 核可的披露政策，非 現行交換草案 現行行為。無權、不存在及不匹配不能形成 operation enumeration oracle；old client 仍依原 scope 回應，不能藉新版查核偷偷取得新權利。
 
 | 語意（既有缺口索引） | 前置條件 | 成功效果／恢復（下一版候選） |
 |---|---|---|
@@ -194,7 +194,7 @@ GetMedia 的 available 分支含 resourceRef/expiresAt，expired 分支不含參
 
 生成的秘密不落回執；provider ref 到期不等於 writer 終止。所有查詢不產生替換效果；替換與接受／附著依 SDD 鎖序及 CAS。候選操作名稱只是語意 ID，是否全部納首版需依共同必要權利及可達替代方案裁決；F001 作者權利與刪帳義務不得因延期 wire 而取消。
 
-### 5.3 失效指令、游標與跨版本消費（C10-G2 候選）
+### 5.3 失效指令、游標與跨版本消費（權利與一致性設計 候選）
 
 | resetDirective scope | 可信判準及 consumer 動作 | 保護邊界 |
 |---|---|---|
@@ -204,18 +204,18 @@ GetMedia 的 available 分支含 resourceRef/expiresAt，expired 分支不含參
 | query | cursor、排序、版本、查詢作用域不相容；丟 cursor 重查 | 不誤清群或帳號 |
 | credential | invite/uploadRef 的已知槽不可用、過期、替換；清原憑據及相應 pending context | 不清群、不自動再建、不重播 bearer |
 
-只有經原 request context 驗證的 directive 才能消費（account/session incarnation、原 group/epoch、Widget binding、queryGeneration、requestId）；舊 draft.1 保守 NOT_AVAILABLE 語意不變。Cursor 是完整性保護的不透明 continuation，不是 bearer 授權；綁 version、actor、accountRevision、group/epoch、query/filter/sort、watermark、lastKey、expiry、keyVersion，limit 依契約允許值。首版 history 採 SDD §5 的同群提交水位與不可變 keyset；每頁重驗權，允許撤回/隱藏造成缺項。遠期活動排序另定 revision key，內容上浮可能移出原遍歷，不能宣稱完全凍結或無漏項；refresh 建新 traversal。App/Widget 各自獨立 query，GetActiveGroupFeed 可由合法 App 或 Widget consumer 使用，不以 App 當前群改寫 Widget scope。水位與 token 結構是候選，expiry/尺寸/更新體驗未定。
+只有經原 request context 驗證的 directive 才能消費（account/session incarnation、原 group/epoch、Widget binding、queryGeneration、requestId）；舊 現行交換草案 保守 NOT_AVAILABLE 語意不變。Cursor 是完整性保護的不透明 continuation，不是 bearer 授權；綁 version、actor、accountRevision、group/epoch、query/filter/sort、watermark、lastKey、expiry、keyVersion，limit 依契約允許值。首版 history 採 SDD §5 的同群提交水位與不可變 keyset；每頁重驗權，允許撤回/隱藏造成缺項。遠期活動排序另定 revision key，內容上浮可能移出原遍歷，不能宣稱完全凍結或無漏項；refresh 建新 traversal。App/Widget 各自獨立 query，GetActiveGroupFeed 可由合法 App 或 Widget consumer 使用，不以 App 當前群改寫 Widget scope。水位與 token 結構是候選，expiry/尺寸/更新體驗未定。
 
 | Provider / consumer | 必要相容結果 |
 |---|---|
-| draft.1 / draft.1 | 原封閉 schema、21 個 operation、原 enum 與消費語意完全保留 |
-| vNext provider / draft.1 consumer | 只走明確 draft.1 adapter，共用 domain UC 與權威；不偷偷增加 reset/terminal 值 |
-| draft.1 provider / vNext consumer | 明確不支援新能力；保持 unknown 或原合法處置；不得自動降級改變意圖 |
-| vNext / vNext | G5 R1 提供獨立封閉 schema、catalog、shape fixtures；版本/錯誤解析與 provider-consumer 實測仍待共同契約及授權；不可將本表稱為實測 |
+| 現行交換草案 / 現行交換草案 | 原封閉 schema、21 個 operation、原 enum 與消費語意完全保留 |
+| vNext provider / 現行交換草案 consumer | 只走明確 現行交換草案 adapter，共用 domain UC 與權威；不偷偷增加 reset/terminal 值 |
+| 現行交換草案 provider / vNext consumer | 明確不支援新能力；保持 unknown 或原合法處置；不得自動降級改變意圖 |
+| vNext / vNext | 本輪整合設計候選 提供獨立封閉 schema、catalog、shape fixtures；版本/錯誤解析與 provider-consumer 實測仍待共同契約及授權；不可將本表稱為實測 |
 
 ## 6. 來源與驗證
 
-R4 已重新解析 draft.1 原始 JSON Schema 的 Request 定義，核對 21 個操作；§5.2–5.3 為新增候選語意，未生成 vNext schema 或 consumer。現行 `現行資料交換草案` Schema／21-operation catalog 原件保持不變；既有 Python JSON Schema+語意消費器與 Node 獨立消費器各記錄 67/67 fixture PASS，僅屬 draft.1 指定原件的既有 consumer 證據，不等於 API 服務、資料庫、安全或新版契約通過。新版 G2-01～11 只為可裁決語意設計，尚未產生新版 Schema 或實際 consumer；不得把未採用 enum 寫入 draft.1。`VV-OP-003` 與 `EV-R6-TERM` 僅支援未來 terminal-fence 候選，不屬 draft.1 測試或證據。SDD+DDS §8 的 32 序列模型只驗抽象 seal 候選。共同裁決及版本相容、憑據 recovery、作者控制、查核終止及真實平台證據仍缺。整體工程審查 OPEN。
+R4 已重新解析 現行交換草案 原始 JSON Schema 的 Request 定義，核對 21 個操作；§5.2–5.3 為新增候選語意，未生成 vNext schema 或 consumer。現行 `現行資料交換草案` Schema／21-operation catalog 原件保持不變；既有 Python JSON Schema+語意消費器與 Node 獨立消費器各記錄 67/67 fixture PASS，僅屬 現行交換草案 指定原件的既有 consumer 證據，不等於 API 服務、資料庫、安全或新版契約通過。新版 G2-01～11 只為可裁決語意設計，尚未產生新版 Schema 或實際 consumer；不得把未採用 enum 寫入 現行交換草案。`VV-OP-003` 與 `EV-R6-TERM` 僅支援未來 terminal-fence 候選，不屬 現行交換草案 測試或證據。SDD+DDS §8 的 32 序列模型只驗抽象 seal 候選。共同裁決及版本相容、憑據 recovery、作者控制、查核終止及真實平台證據仍缺。整體工程審查 OPEN。
 
 | 來源原件（本輪實際消費版本） | Revision | SHA-256 |
 | --- | --- | --- |
@@ -226,7 +226,7 @@ R4 已重新解析 draft.1 原始 JSON Schema 的 Request 定義，核對 21 個
 | b2-photo-publication.md | Revision 2 (2026-12-12) | c7c7b0ab571f6225ff1381f5465ce293d84305bd76cf149ab2a1938c26c2997b |
 | hgr-contract-decisions.md | 2026-12-11 candidate | 21f43118d8910b79d46ed9fa255b28485b163be369ab16b3d1e3ad401d96b74e |
 | pg01.md | 2026-12-11 candidate | 62de64d82f181e0bd81327441c0c039da26ca83db475ca3e2d89de2c79105fba |
-| mvp-contract.md | draft.1 (2026-12-11) | 24fc5e8e9f2ed4744cbf7b73e44f3fdc301334d5b4df6162b2a973e8bd281f19 |
+| mvp-contract.md | 現行交換草案 (2026-12-11) | 24fc5e8e9f2ed4744cbf7b73e44f3fdc301334d5b4df6162b2a973e8bd281f19 |
 | mvp-contract.schema.json | Draft 2020-12 source snapshot | 8bffa2e360c583c753e8658b070d5802758fdc48cc9c9455b28d1a0fe39275ed |
 | mvp-operations.json | source snapshot | bc0613339be3078ced6a3fcf6e175180220911b1ad2ab0e628a5dddcf8e113cc |
 | mvp-fixtures.json | source snapshot | 66dacc47481ace9941c6ecad3f387337cb3cbd50dd70d95c9c69c14faf831104 |
@@ -240,13 +240,13 @@ F001 v0.8 的繼承義務不授權修改現行 `現行資料交換草案`。目�
 1. 不得把本機 `LocalDraft` 當成 wire 上可讀取的服務端訊息。
 2. `requestId` 不替代原操作冪等識別；未知結果只能查核原操作。
 3. 作者專屬管理操作不得與一般群組歷史讀取共用寬鬆授權。
-4. 刪帳／解散工作流若未能以現行 draft.1 表達，不得私自擴充 allowlist；新版操作須另行設計、相容審查及採用。
-5. F001 舊雙人分享的對話操作與 Widget 全來源 selector 不屬於現行 draft.1 採用契約；雙人分享等待相容裁決，全來源 selector 由 T03 取代。
+4. 刪帳／解散工作流若未能以現行 現行交換草案 表達，不得私自擴充 allowlist；新版操作須另行設計、相容審查及採用。
+5. F001 舊雙人分享的對話操作與 Widget 全來源 selector 不屬於現行 現行交換草案 採用契約；雙人分享等待相容裁決，全來源 selector 由 既有共同決議 取代。
 
 本節是交換設計限制，不是新增 wire operation、enum、route 或 schema。
 
-## 8. C10-G5 R1｜單一審查交換候選 NCK-C10-G5-wire.R1
-**效力：REVIEW_ONLY_NOT_ADOPTED。** [Schema](nsd/g5-wire.schema.json)、[33 操作目錄](nsd/g5-wire-operations.json)、[176 合成形狀案例](nsd/g5-wire-fixtures.json) 是本輪唯一機讀審查候選；不是 draft.2 或已上線 API。21 項 draft.1 原件（含 schema/catalog/fixtures）未更動。新增 12 項候選：SealPublication；GetMediaUploadState/RecoverUpload；ListGroupMembers/ListMyTransferProposals/DeclineTransfer；ListMyInvitations/ReplaceInviteCredential；ListMyControlledWorks/WithdrawMyWork；RequestAccountDeletion/GetAccountDeletionStatus。後四項是 F001 權利的最小交換候選，不擴展畫板／遠期回饋 wire。候選包括原照片/Widget 的 21 操作語意及必要權利修補，未包含 G3 擴充的 wire、F001 畫板/繪畫回覆發布及舊雙人 profile 的完整交換規格；這些不能被本 schema 視為取消、完整產品契約或已採用首版。GetActiveGroupFeed 保留 latest slice；G3 dynamic activity pagination 未啟用。
+## 8. C10-本輪整合設計候選｜單一審查交換候選 NCK-整合設計-wire.R1
+**效力：REVIEW_ONLY_NOT_ADOPTED。** [Schema](nsd/g5-wire.schema.json)、[33 操作目錄](nsd/g5-wire-operations.json)、[176 合成形狀案例](nsd/g5-wire-fixtures.json) 是本輪唯一機讀審查候選；不是 draft.2 或已上線 API。21 項 現行交換草案 原件（含 schema/catalog/fixtures）未更動。新增 12 項候選：SealPublication；GetMediaUploadState/RecoverUpload；ListGroupMembers/ListMyTransferProposals/DeclineTransfer；ListMyInvitations/ReplaceInviteCredential；ListMyControlledWorks/WithdrawMyWork；RequestAccountDeletion/GetAccountDeletionStatus。後四項是 F001 權利的最小交換候選，不擴展畫板／遠期回饋 wire。候選包括原照片/Widget 的 21 操作語意及必要權利修補，未包含 G3 擴充的 wire、F001 畫板/繪畫回覆發布及舊雙人 profile 的完整交換規格；這些不能被本 schema 視為取消、完整產品契約或已採用首版。GetActiveGroupFeed 保留 latest slice；G3 dynamic activity pagination 未啟用。
 
 | 四維 | 值及約束 |
 |---|---|
@@ -255,7 +255,7 @@ F001 v0.8 的繼承義務不授權修改現行 `現行資料交換草案`。目�
 | retryDisposition | SAME_INTENT_SAFE / NEW_INTENT_REQUIRED / WAIT_AND_RECONCILE / NOT_RETRYABLE；COMMITTED 不再生效；UNKNOWN 不允許新意圖替代；耐久 no-effect 不重用舊 op（本候選保守限制） |
 | resultDisclosure | CURRENT_SCOPE_ONLY / MINIMAL_ACTOR_ONLY；NONE 映射通用 NOT_AVAILABLE（不回 identity 或真實 outcome）；成功 Resolve 不回 group/post/media/token payload |
 
-所有 envelope 一個版本、requestId 對應；同 actor/op、原版本/name/scope/參數摘要必須 exact match。Resolve 原群與 epoch 同時有值或同時空；只有原 account/author scoped 命令可空，不能以重入的新 epoch 修改；CreateGroup/AcceptInvite 的原未知群亦不以結果群倒填。本候選只查原 R1 意圖，舊 draft.1 仍走原 adapter；跨版查核需另裁決，不自動翻譯。SealPublication 是 control（不是第二 write/Guard），原 R1 PublishPost 同 op/args（PHOTO/mediaId）且 confirmed=true；只封存發布效果，不封存先前 bytes；未驗證終態不得回 no-effect。服務端驗權與 durable proof 不是 schema 可驗證事實。
+所有 envelope 一個版本、requestId 對應；同 actor/op、原版本/name/scope/參數摘要必須 exact match。Resolve 原群與 epoch 同時有值或同時空；只有原 account/author scoped 命令可空，不能以重入的新 epoch 修改；CreateGroup/AcceptInvite 的原未知群亦不以結果群倒填。本候選只查原 R1 意圖，舊 現行交換草案 仍走原 adapter；跨版查核需另裁決，不自動翻譯。SealPublication 是 control（不是第二 write/Guard），原 R1 PublishPost 同 op/args（PHOTO/mediaId）且 confirmed=true；只封存發布效果，不封存先前 bytes；未驗證終態不得回 no-effect。服務端驗權與 durable proof 不是 schema 可驗證事實。
 
 候選成功 CreateInvite/PrepareMedia/ReplaceInviteCredential/RecoverUpload 包含 generation 及 nullable credential。credential 非空僅合法首次發行時可交付；重試不得重發秘密，null 不表示工作失敗，需查 state；prepare 的 prepared 是原效果而不是現行 generation 真值，status query 才可取得 current state。已 verified 的 RecoverUpload 不帶 ref。候選只有 5 類 resetDirective（account/group/resource/query/credential）且不帶目標或洩漏原因：服務端只對已知原請求語境允許相應 scope，未有可信定位不附 directive；client 驗版本、requestId、原身份/群/世代/slot 後才消費。`NOT_AVAILABLE` 不表示資源存在；UNAUTHENTICATED 只處理有效原帳號；UNKNOWN_COMMIT 只允許原變更或 SealPublication 控制（查詢本身無提交），不代表可新發。
 
@@ -264,9 +264,9 @@ F001 v0.8 的繼承義務不授權修改現行 `現行資料交換草案`。目�
 ### 8.1 候選版本相容矩陣
 | Consumer/provider | 審查候選策略 |
 |---|---|
-| draft.1/draft.1 | 現行原 schema 及 enum；無新版操作 |
-| draft.1/R1 provider | 明確舊 adapter 同權威 UC；不將 nullable credential/四維/細粒度錯誤注入舊回應；若無法安全維持原 secret replay/狀態，受控拒絕或不承諾支援舊操作，HGR 決定實際相容範圍，不默默降權 |
-| R1 consumer/draft.1 | 不支援新能力；拒不相容版本，保留 unknown，禁止翻譯成新意圖 |
-| R1/R1 | 封閉 shape + 原 scope/identity/semantic 校驗 + 共享單一 UC；真正消費驗收待 T16 C35/C37；不冒稱現在已能交換 |
+| 現行交換草案/現行交換草案 | 現行原 schema 及 enum；無新版操作 |
+| 現行交換草案/R1 provider | 明確舊 adapter 同權威 UC；不將 nullable credential/四維/細粒度錯誤注入舊回應；若無法安全維持原 secret replay/狀態，受控拒絕或不承諾支援舊操作，HGR 決定實際相容範圍，不默默降權 |
+| R1 consumer/現行交換草案 | 不支援新能力；拒不相容版本，保留 unknown，禁止翻譯成新意圖 |
+| R1/R1 | 封閉 shape + 原 scope/identity/semantic 校驗 + 共享單一 UC；真正消費驗收待 前後端獨立消費驗證；不冒稱現在已能交換 |
 
 本地 Python Draft202012Validator + FormatChecker 對 176 個合成形狀案例預期一致（68 合法、108 拒絕），68 合法候選 envelope 全被舊 schema 拒絕；僅檢查格式，未測 UC 授權/交易/跨端/parser、未連真平台。操作名/credential nullable/actor minimal/author/deletion 狹義選擇為本輪建議；共同採用後才固定正式版本、support window 及 provider/client 實證。
