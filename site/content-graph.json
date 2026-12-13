@@ -1,0 +1,1298 @@
+{
+  "version": "L3-R2",
+  "title": "Nooki 內容知識圖與跨頁責任模型",
+  "purpose": "把五大入口從頁面清單深化為同一組產品與工程概念的多視角知識系統，明確規定概念主責、跨頁呈現、權威來源、依賴關係及圖表用途。",
+  "principles": [
+    "每個概念只有一個主要內容主責；其他頁面只能呈現其讀者所需視角，不建立第二份權威。",
+    "頁面順序依讀者問題安排；跨頁流程依概念依賴安排，兩者不可混為一種導航。",
+    "產品方向、共同決議、個人提案、工程候選、正式採用、實作與驗證必須保留各自效力。",
+    "前端描述使用者可觀察的畫面與操作；後端描述權威資料、規則與操作結果；HGR-01 保存正式工程定義與證據。",
+    "圖表用於呈現結構、關係、順序、狀態或追溯；不能只把段落改畫成圖，也不能以圖取代必要規格表。",
+    "同一概念跨頁重現時，必須明確標示視角轉換與下一個責任入口。"
+  ],
+  "concepts": [
+    {
+      "id": "product-intent",
+      "label": "產品目的",
+      "owner": {
+        "page": "index.html",
+        "section": "purpose"
+      },
+      "views": [
+        {
+          "page": "index.html",
+          "section": "hero"
+        },
+        {
+          "page": "index.html",
+          "section": "scenarios"
+        }
+      ],
+      "sources": [
+        "共同產品認知.md",
+        "hgr-01/review-documents/PRD.md"
+      ],
+      "status": "共同產品方向",
+      "question": "Nooki 為誰而做，想改善哪一種生活連結？"
+    },
+    {
+      "id": "relationship-value",
+      "label": "關係與陪伴價值",
+      "owner": {
+        "page": "index.html",
+        "section": "value"
+      },
+      "views": [
+        {
+          "page": "index.html",
+          "section": "purpose"
+        },
+        {
+          "page": "index.html",
+          "section": "scenarios"
+        }
+      ],
+      "sources": [
+        "共同產品認知.md",
+        "hgr-01/review-documents/PRD.md"
+      ],
+      "status": "共同產品方向",
+      "question": "如何讓成員自然看見彼此，而不把互動變成義務？"
+    },
+    {
+      "id": "product-boundary",
+      "label": "產品邊界",
+      "owner": {
+        "page": "index.html",
+        "section": "boundaries"
+      },
+      "views": [
+        {
+          "page": "functions.html",
+          "section": "scope"
+        }
+      ],
+      "sources": [
+        "共同產品認知.md",
+        "hgr-01/review-documents/PRD.md"
+      ],
+      "status": "共同產品方向及待裁決事項分開",
+      "question": "哪些社交模式明確排除，哪些細節仍未決？"
+    },
+    {
+      "id": "release-scope",
+      "label": "交付範圍與分期",
+      "owner": {
+        "page": "index.html",
+        "section": "first-release"
+      },
+      "views": [
+        {
+          "page": "index.html",
+          "section": "status"
+        },
+        {
+          "page": "functions.html",
+          "section": "scope"
+        }
+      ],
+      "sources": [
+        "共同產品認知.md",
+        "hgr-01/review-documents/PRD.md",
+        "hgr-01/review-documents/SRS.md"
+      ],
+      "status": "首階段基線與後續方向待基準同步",
+      "question": "產品方向、首階段範圍與實作授權如何區分？"
+    },
+    {
+      "id": "capability-domain",
+      "label": "產品能力版圖",
+      "owner": {
+        "page": "functions.html",
+        "section": "overview"
+      },
+      "views": [
+        {
+          "page": "index.html",
+          "section": "future"
+        },
+        {
+          "page": "frontend.html",
+          "section": "extensions"
+        },
+        {
+          "page": "backend.html",
+          "section": "data"
+        }
+      ],
+      "sources": [
+        "hgr-01/review-documents/PRD.md",
+        "hgr-01/review-documents/SRS.md"
+      ],
+      "status": "工程整理候選",
+      "question": "能力如何分組，哪些能力不可被錯誤合併？"
+    },
+    {
+      "id": "group-space",
+      "label": "群組與小窩範圍",
+      "owner": {
+        "page": "functions.html",
+        "section": "group"
+      },
+      "views": [
+        {
+          "page": "index.html",
+          "section": "purpose"
+        },
+        {
+          "page": "frontend.html",
+          "section": "boundary"
+        },
+        {
+          "page": "backend.html",
+          "section": "data"
+        }
+      ],
+      "sources": [
+        "共同產品認知.md",
+        "hgr-01/review-documents/SRS.md",
+        "hgr-01/review-documents/SAD.md"
+      ],
+      "status": "共同產品方向",
+      "question": "內容與關係的主要群組邊界是什麼？"
+    },
+    {
+      "id": "membership",
+      "label": "成員資格與授權",
+      "owner": {
+        "page": "functions.html",
+        "section": "group"
+      },
+      "views": [
+        {
+          "page": "frontend.html",
+          "section": "shared"
+        },
+        {
+          "page": "frontend.html",
+          "section": "state"
+        },
+        {
+          "page": "backend.html",
+          "section": "security"
+        }
+      ],
+      "sources": [
+        "hgr-01/review-documents/SRS.md",
+        "hgr-01/review-documents/ICD.md",
+        "hgr-01/review-documents/SDD-DDS.md"
+      ],
+      "status": "需求明確；治理政策仍有待裁決",
+      "question": "誰在何時有權讀取或修改特定小窩內容？"
+    },
+    {
+      "id": "invite-governance",
+      "label": "邀請與群組治理",
+      "owner": {
+        "page": "functions.html",
+        "section": "group"
+      },
+      "views": [
+        {
+          "page": "backend.html",
+          "section": "security"
+        },
+        {
+          "page": "frontend.html",
+          "section": "app"
+        }
+      ],
+      "sources": [
+        "hgr-01/review-documents/SRS.md",
+        "hgr-01/review-documents/UI.md",
+        "hgr-01/review-documents/SDD-DDS.md"
+      ],
+      "status": "部分個人方向與政策待共同裁決",
+      "question": "邀請、移交、退出、解散與永久失效如何處理？"
+    },
+    {
+      "id": "post",
+      "label": "群組貼文",
+      "owner": {
+        "page": "functions.html",
+        "section": "content"
+      },
+      "views": [
+        {
+          "page": "index.html",
+          "section": "first-release"
+        },
+        {
+          "page": "frontend.html",
+          "section": "app"
+        },
+        {
+          "page": "backend.html",
+          "section": "data"
+        },
+        {
+          "page": "backend.html",
+          "section": "publication-flow"
+        }
+      ],
+      "sources": [
+        "共同產品認知.md",
+        "hgr-01/review-documents/PRD.md",
+        "hgr-01/review-documents/SRS.md",
+        "hgr-01/review-documents/SDD-DDS.md"
+      ],
+      "status": "共同方向；首階段照片基線需對照最新產品分期",
+      "question": "貼文是什麼、屬於哪個群組、如何建立及查看？"
+    },
+    {
+      "id": "media",
+      "label": "媒體與檔案",
+      "owner": {
+        "page": "functions.html",
+        "section": "content"
+      },
+      "views": [
+        {
+          "page": "frontend.html",
+          "section": "journey"
+        },
+        {
+          "page": "backend.html",
+          "section": "data"
+        },
+        {
+          "page": "backend.html",
+          "section": "publication-flow"
+        }
+      ],
+      "sources": [
+        "共同產品認知.md",
+        "hgr-01/review-documents/SRS.md",
+        "hgr-01/review-documents/SDD-DDS.md",
+        "hgr-01/review-documents/ICD.md"
+      ],
+      "status": "媒體種類方向與正式規格分開",
+      "question": "媒體作為貼文主體或補充時，如何保存、驗證與合法讀取？"
+    },
+    {
+      "id": "comment",
+      "label": "貼文留言",
+      "owner": {
+        "page": "functions.html",
+        "section": "interaction"
+      },
+      "views": [
+        {
+          "page": "frontend.html",
+          "section": "extensions"
+        },
+        {
+          "page": "backend.html",
+          "section": "data"
+        }
+      ],
+      "sources": [
+        "共同產品認知.md",
+        "hgr-01/review-documents/SRS.md",
+        "hgr-01/review-documents/UI.md"
+      ],
+      "status": "共同產品方向；工程分期與規格待確認",
+      "question": "留言如何依附貼文，避免變成獨立聊天室或 Like？"
+    },
+    {
+      "id": "drawing",
+      "label": "繪畫與附加創作",
+      "owner": {
+        "page": "functions.html",
+        "section": "interaction"
+      },
+      "views": [
+        {
+          "page": "functions.html",
+          "section": "feature-obligations"
+        },
+        {
+          "page": "frontend.html",
+          "section": "extensions"
+        }
+      ],
+      "sources": [
+        "共同產品認知.md",
+        "hgr-01/review-documents/SRS.md",
+        "hgr-01/review-documents/UI.md"
+      ],
+      "status": "共同產品方向與 F001 繼承義務需分開",
+      "question": "畫作、媒體註記、留言繪畫及既有作者權利如何區分？"
+    },
+    {
+      "id": "mood",
+      "label": "心情紀錄",
+      "owner": {
+        "page": "functions.html",
+        "section": "content"
+      },
+      "views": [
+        {
+          "page": "index.html",
+          "section": "future"
+        },
+        {
+          "page": "frontend.html",
+          "section": "extensions"
+        },
+        {
+          "page": "backend.html",
+          "section": "data"
+        }
+      ],
+      "sources": [
+        "共同產品認知.md",
+        "hgr-01/review-documents/SRS.md",
+        "hgr-01/review-documents/UI.md",
+        "hgr-01/review-documents/SDD-DDS.md"
+      ],
+      "status": "後續產品方向；資料所有權與互動規則需對齊",
+      "question": "個人每日心情與群組共同互動如何分開保存與呈現？"
+    },
+    {
+      "id": "daily-topic",
+      "label": "每日主題與活動",
+      "owner": {
+        "page": "functions.html",
+        "section": "content"
+      },
+      "views": [
+        {
+          "page": "index.html",
+          "section": "future"
+        },
+        {
+          "page": "frontend.html",
+          "section": "extensions"
+        },
+        {
+          "page": "backend.html",
+          "section": "architecture-status"
+        }
+      ],
+      "sources": [
+        "共同產品認知.md",
+        "hgr-01/review-documents/SRS.md",
+        "hgr-01/review-documents/UI.md",
+        "hgr-01/review-documents/ICD.md"
+      ],
+      "status": "共同方向與後續個人細節需對齊",
+      "question": "主題參與、活動時限、投稿限制及生活集隔離如何定義？"
+    },
+    {
+      "id": "view-projection",
+      "label": "內容檢視入口",
+      "owner": {
+        "page": "functions.html",
+        "section": "views"
+      },
+      "views": [
+        {
+          "page": "frontend.html",
+          "section": "app"
+        },
+        {
+          "page": "frontend.html",
+          "section": "screen-rules"
+        },
+        {
+          "page": "frontend.html",
+          "section": "widget"
+        }
+      ],
+      "sources": [
+        "共同產品認知.md",
+        "hgr-01/review-documents/UI.md",
+        "hgr-01/review-documents/SRS.md"
+      ],
+      "status": "主要入口方向明確；細節依 UI 規格",
+      "question": "生活集、個人版、日曆與 Widget 各自呈現什麼？"
+    },
+    {
+      "id": "widget-activity",
+      "label": "Widget 最近活躍內容",
+      "owner": {
+        "page": "frontend.html",
+        "section": "widget"
+      },
+      "views": [
+        {
+          "page": "index.html",
+          "section": "first-release"
+        },
+        {
+          "page": "functions.html",
+          "section": "views"
+        },
+        {
+          "page": "frontend.html",
+          "section": "boundary"
+        }
+      ],
+      "sources": [
+        "共同產品認知.md",
+        "hgr-01/review-documents/UI.md",
+        "hgr-01/review-documents/SRS.md",
+        "hgr-01/review-documents/ICD.md"
+      ],
+      "status": "共同方向；筆數、刷新與 OS 行為待驗證",
+      "question": "Widget 如何依最近活動呈現貼文而不誤導原始發布時間？"
+    },
+    {
+      "id": "author-rights",
+      "label": "作者權利與作品控制",
+      "owner": {
+        "page": "functions.html",
+        "section": "rights"
+      },
+      "views": [
+        {
+          "page": "index.html",
+          "section": "boundaries"
+        },
+        {
+          "page": "functions.html",
+          "section": "feature-obligations"
+        },
+        {
+          "page": "backend.html",
+          "section": "security"
+        }
+      ],
+      "sources": [
+        "共同產品認知.md",
+        "hgr-01/review-documents/SRS.md",
+        "hgr-01/review-documents/UI.md",
+        "hgr-01/review-documents/SDD-DDS.md"
+      ],
+      "status": "部分既有 Feature 義務已核可；具體政策待整體審查",
+      "question": "本人隱藏、作者撤回、作者專屬管理與刪帳有何不同？"
+    },
+    {
+      "id": "content-lifecycle",
+      "label": "內容與資格生命週期",
+      "owner": {
+        "page": "backend.html",
+        "section": "data-lifecycle"
+      },
+      "views": [
+        {
+          "page": "functions.html",
+          "section": "rights"
+        },
+        {
+          "page": "frontend.html",
+          "section": "state"
+        }
+      ],
+      "sources": [
+        "hgr-01/review-documents/SRS.md",
+        "hgr-01/review-documents/SDD-DDS.md",
+        "hgr-01/review-documents/OPS.md"
+      ],
+      "status": "設計候選；必須保留不同事件語意",
+      "question": "建立、回應、隱藏、撤回、失權、到期與刪帳各造成什麼結果？"
+    },
+    {
+      "id": "account-lifecycle",
+      "label": "帳號生命週期",
+      "owner": {
+        "page": "functions.html",
+        "section": "rights"
+      },
+      "views": [
+        {
+          "page": "functions.html",
+          "section": "feature-obligations"
+        },
+        {
+          "page": "backend.html",
+          "section": "data-lifecycle"
+        },
+        {
+          "page": "backend.html",
+          "section": "operations"
+        }
+      ],
+      "sources": [
+        "hgr-01/review-documents/SRS.md",
+        "hgr-01/review-documents/SDD-DDS.md",
+        "hgr-01/review-documents/OPS.md",
+        "hgr-01/review-documents/V&V.md"
+      ],
+      "status": "既有刪帳義務保留；完整流程與證據待審查",
+      "question": "刪帳如何撤回本人作品、隔離草稿並證明完成？"
+    },
+    {
+      "id": "client-context",
+      "label": "前端帳號與群組作用域",
+      "owner": {
+        "page": "frontend.html",
+        "section": "shared"
+      },
+      "views": [
+        {
+          "page": "frontend.html",
+          "section": "app"
+        },
+        {
+          "page": "frontend.html",
+          "section": "widget"
+        },
+        {
+          "page": "frontend.html",
+          "section": "state"
+        }
+      ],
+      "sources": [
+        "hgr-01/review-documents/UI.md",
+        "hgr-01/review-documents/ICD.md",
+        "hgr-01/review-documents/SDD-DDS.md"
+      ],
+      "status": "設計候選；App 群組與 Widget 綁定須分離",
+      "question": "每個畫面、請求、回應與 Widget 如何綁定正確帳號及群組？"
+    },
+    {
+      "id": "operation-result",
+      "label": "操作結果與未知狀態",
+      "owner": {
+        "page": "frontend.html",
+        "section": "state"
+      },
+      "views": [
+        {
+          "page": "frontend.html",
+          "section": "journey"
+        },
+        {
+          "page": "backend.html",
+          "section": "interfaces"
+        },
+        {
+          "page": "backend.html",
+          "section": "publication-flow"
+        }
+      ],
+      "sources": [
+        "hgr-01/review-documents/SRS.md",
+        "hgr-01/review-documents/ICD.md",
+        "hgr-01/review-documents/SDD-DDS.md",
+        "hgr-01/review-documents/V&V.md"
+      ],
+      "status": "現行契約與下一版候選必須分開",
+      "question": "成功、失敗與未知如何被可信區分，避免重複發布？"
+    },
+    {
+      "id": "system-boundary",
+      "label": "系統邊界與部署單元",
+      "owner": {
+        "page": "backend.html",
+        "section": "system"
+      },
+      "views": [
+        {
+          "page": "backend.html",
+          "section": "architecture-status"
+        },
+        {
+          "page": "frontend.html",
+          "section": "boundary"
+        }
+      ],
+      "sources": [
+        "hgr-01/review-documents/SAD.md",
+        "hgr-01/review-documents/OPS.md"
+      ],
+      "status": "單一模組化服務為候選；部署與供應商未選定",
+      "question": "哪些是 Nooki 系統責任，哪些由外部服務提供？"
+    },
+    {
+      "id": "service-responsibility",
+      "label": "服務與模組責任",
+      "owner": {
+        "page": "backend.html",
+        "section": "services"
+      },
+      "views": [
+        {
+          "page": "backend.html",
+          "section": "system"
+        },
+        {
+          "page": "backend.html",
+          "section": "data"
+        }
+      ],
+      "sources": [
+        "hgr-01/review-documents/SAD.md",
+        "hgr-01/review-documents/SDD-DDS.md"
+      ],
+      "status": "架構候選，待整體審查",
+      "question": "業務操作、領域規則、資料存取及外部連接如何分工？"
+    },
+    {
+      "id": "data-authority",
+      "label": "資料權威與寫入責任",
+      "owner": {
+        "page": "backend.html",
+        "section": "data"
+      },
+      "views": [
+        {
+          "page": "backend.html",
+          "section": "services"
+        },
+        {
+          "page": "backend.html",
+          "section": "data-lifecycle"
+        }
+      ],
+      "sources": [
+        "hgr-01/review-documents/SDD-DDS.md",
+        "hgr-01/review-documents/SRS.md",
+        "hgr-01/review-documents/SAD.md"
+      ],
+      "status": "設計候選，需檢查唯一寫入權威與資料不變量",
+      "question": "每種資料由哪個領域維護，誰能寫入及提交？"
+    },
+    {
+      "id": "transaction-boundary",
+      "label": "交易與發布邊界",
+      "owner": {
+        "page": "backend.html",
+        "section": "publication-flow"
+      },
+      "views": [
+        {
+          "page": "backend.html",
+          "section": "services"
+        },
+        {
+          "page": "frontend.html",
+          "section": "journey"
+        }
+      ],
+      "sources": [
+        "hgr-01/review-documents/SDD-DDS.md",
+        "hgr-01/review-documents/ICD.md",
+        "hgr-01/review-documents/V&V.md"
+      ],
+      "status": "候選設計；真實 DB 併發證據未完成",
+      "question": "哪些效果必須原子提交，遠端媒體傳輸如何與資料交易協調？"
+    },
+    {
+      "id": "exchange-contract",
+      "label": "前後端交換契約",
+      "owner": {
+        "page": "backend.html",
+        "section": "interfaces"
+      },
+      "views": [
+        {
+          "page": "frontend.html",
+          "section": "shared"
+        },
+        {
+          "page": "frontend.html",
+          "section": "state"
+        }
+      ],
+      "sources": [
+        "hgr-01/review-documents/ICD.md",
+        "hgr-01/review-documents/SDD-DDS.md",
+        "hgr-01/review-documents/V&V.md"
+      ],
+      "status": "現行 wire 與下一版候選分開；HTTP transport 未定",
+      "question": "請求、回應、錯誤及版本相容如何被明確定義？"
+    },
+    {
+      "id": "recovery",
+      "label": "部署、備份與恢復",
+      "owner": {
+        "page": "backend.html",
+        "section": "operations"
+      },
+      "views": [
+        {
+          "page": "backend.html",
+          "section": "architecture-status"
+        },
+        {
+          "page": "backend.html",
+          "section": "data-lifecycle"
+        }
+      ],
+      "sources": [
+        "hgr-01/review-documents/OPS.md",
+        "hgr-01/review-documents/SAD.md",
+        "hgr-01/review-documents/V&V.md"
+      ],
+      "status": "運行設計候選；實際環境與復原演練未完成",
+      "question": "系統如何部署、觀測、備份、恢復並避免權利狀態復活？"
+    },
+    {
+      "id": "decision-status",
+      "label": "決策效力與設計狀態",
+      "owner": {
+        "page": "functions.html",
+        "section": "scope"
+      },
+      "views": [
+        {
+          "page": "index.html",
+          "section": "status"
+        },
+        {
+          "page": "backend.html",
+          "section": "architecture-status"
+        }
+      ],
+      "sources": [
+        "hgr-01/review-documents/PRD.md",
+        "hgr-01/review-documents/SRS.md",
+        "hgr-01/review-documents/SAD.md",
+        "hgr-01/review-documents/OPS.md"
+      ],
+      "status": "跨文件治理原則",
+      "question": "共同方向、個人提案、候選、採用、實作與驗證如何區分？"
+    },
+    {
+      "id": "feature-obligation",
+      "label": "既有 Feature 繼承義務",
+      "owner": {
+        "page": "functions.html",
+        "section": "feature-obligations"
+      },
+      "views": [
+        {
+          "page": "backend.html",
+          "section": "data-lifecycle"
+        },
+        {
+          "page": "frontend.html",
+          "section": "app"
+        }
+      ],
+      "sources": [
+        "hgr-01/review-documents/SRS.md",
+        "hgr-01/review-documents/UI.md",
+        "hgr-01/review-documents/V&V.md",
+        "hgr-01/documents/requirement-verification-matrix-R4.csv"
+      ],
+      "status": "F001 已核可義務；不因交付分期消失",
+      "question": "哪些既有核可責任必須被新架構保留？"
+    },
+    {
+      "id": "verification-evidence",
+      "label": "驗證與證據",
+      "owner": {
+        "page": "backend.html",
+        "section": "architecture-status"
+      },
+      "views": [
+        {
+          "page": "frontend.html",
+          "section": "state"
+        },
+        {
+          "page": "backend.html",
+          "section": "operations"
+        }
+      ],
+      "sources": [
+        "hgr-01/review-documents/V&V.md",
+        "hgr-01/documents/requirement-verification-matrix-R4.csv",
+        "hgr-01/review-documents/evidence-register-R1.md"
+      ],
+      "status": "設計覆蓋與實際執行證據分開",
+      "question": "哪些設計有測試，哪些已實際執行，哪些已被接受？"
+    }
+  ],
+  "relationships": [
+    {
+      "from": "group-space",
+      "to": "membership",
+      "type": "contains-and-scopes"
+    },
+    {
+      "from": "membership",
+      "to": "view-projection",
+      "type": "authorizes"
+    },
+    {
+      "from": "post",
+      "to": "media",
+      "type": "contains-or-references"
+    },
+    {
+      "from": "post",
+      "to": "comment",
+      "type": "receives"
+    },
+    {
+      "from": "post",
+      "to": "drawing",
+      "type": "may-be-annotated-by"
+    },
+    {
+      "from": "widget-activity",
+      "to": "post",
+      "type": "projects"
+    },
+    {
+      "from": "widget-activity",
+      "to": "comment",
+      "type": "activity-trigger"
+    },
+    {
+      "from": "client-context",
+      "to": "membership",
+      "type": "revalidates"
+    },
+    {
+      "from": "operation-result",
+      "to": "transaction-boundary",
+      "type": "reports"
+    },
+    {
+      "from": "transaction-boundary",
+      "to": "data-authority",
+      "type": "commits-through"
+    },
+    {
+      "from": "exchange-contract",
+      "to": "operation-result",
+      "type": "transports"
+    },
+    {
+      "from": "content-lifecycle",
+      "to": "post",
+      "type": "governs"
+    },
+    {
+      "from": "content-lifecycle",
+      "to": "media",
+      "type": "governs"
+    },
+    {
+      "from": "content-lifecycle",
+      "to": "author-rights",
+      "type": "constrains"
+    },
+    {
+      "from": "account-lifecycle",
+      "to": "author-rights",
+      "type": "revokes-or-preserves"
+    },
+    {
+      "from": "recovery",
+      "to": "content-lifecycle",
+      "type": "must-preserve"
+    },
+    {
+      "from": "recovery",
+      "to": "operation-result",
+      "type": "must-preserve"
+    },
+    {
+      "from": "verification-evidence",
+      "to": "decision-status",
+      "type": "supports-review-of"
+    },
+    {
+      "from": "feature-obligation",
+      "to": "release-scope",
+      "type": "survives-phasing"
+    },
+    {
+      "from": "decision-status",
+      "to": "capability-domain",
+      "type": "qualifies"
+    }
+  ],
+  "crossPageFlows": [
+    {
+      "id": "share-and-view",
+      "title": "分享與觀看",
+      "purpose": "從產品價值一路追到實際操作及可信資料結果。",
+      "steps": [
+        [
+          "index.html",
+          "purpose"
+        ],
+        [
+          "functions.html",
+          "group"
+        ],
+        [
+          "functions.html",
+          "content"
+        ],
+        [
+          "frontend.html",
+          "journey"
+        ],
+        [
+          "backend.html",
+          "publication-flow"
+        ],
+        [
+          "backend.html",
+          "security"
+        ]
+      ],
+      "authorities": [
+        "PRD.md",
+        "SRS.md",
+        "UI.md",
+        "ICD.md",
+        "SDD-DDS.md",
+        "V&V.md"
+      ]
+    },
+    {
+      "id": "group-authorization",
+      "title": "群組資格與授權",
+      "purpose": "確認群組範圍、成員資格、客戶端作用域與服務端每次重新授權。",
+      "steps": [
+        [
+          "index.html",
+          "boundaries"
+        ],
+        [
+          "functions.html",
+          "group"
+        ],
+        [
+          "functions.html",
+          "rights"
+        ],
+        [
+          "frontend.html",
+          "shared"
+        ],
+        [
+          "frontend.html",
+          "state"
+        ],
+        [
+          "backend.html",
+          "security"
+        ]
+      ],
+      "authorities": [
+        "SRS.md",
+        "UI.md",
+        "ICD.md",
+        "SDD-DDS.md",
+        "V&V.md"
+      ]
+    },
+    {
+      "id": "widget-recent-activity",
+      "title": "Widget 最近活躍內容",
+      "purpose": "把群組最近活動、貼文原始時間、Widget 獨立綁定及系統刷新限制串起來。",
+      "steps": [
+        [
+          "index.html",
+          "first-release"
+        ],
+        [
+          "functions.html",
+          "views"
+        ],
+        [
+          "frontend.html",
+          "widget"
+        ],
+        [
+          "frontend.html",
+          "state"
+        ],
+        [
+          "backend.html",
+          "data"
+        ]
+      ],
+      "authorities": [
+        "共同產品認知.md",
+        "SRS.md",
+        "UI.md",
+        "ICD.md",
+        "V&V.md"
+      ]
+    },
+    {
+      "id": "content-and-author-rights",
+      "title": "內容與作者權利",
+      "purpose": "區分貼文、留言、個人隱藏、作者撤回、媒體到期、退出及刪帳。",
+      "steps": [
+        [
+          "index.html",
+          "boundaries"
+        ],
+        [
+          "functions.html",
+          "interaction"
+        ],
+        [
+          "functions.html",
+          "rights"
+        ],
+        [
+          "functions.html",
+          "feature-obligations"
+        ],
+        [
+          "frontend.html",
+          "state"
+        ],
+        [
+          "backend.html",
+          "data-lifecycle"
+        ]
+      ],
+      "authorities": [
+        "共同產品認知.md",
+        "SRS.md",
+        "UI.md",
+        "SDD-DDS.md",
+        "OPS.md",
+        "V&V.md"
+      ]
+    },
+    {
+      "id": "unknown-operation-result",
+      "title": "未知操作結果",
+      "purpose": "連接使用者看到的狀態、前端原意圖保存、後端交易結果與現行交換契約限制。",
+      "steps": [
+        [
+          "frontend.html",
+          "state"
+        ],
+        [
+          "frontend.html",
+          "journey"
+        ],
+        [
+          "backend.html",
+          "interfaces"
+        ],
+        [
+          "backend.html",
+          "publication-flow"
+        ]
+      ],
+      "authorities": [
+        "SRS.md",
+        "ICD.md",
+        "SDD-DDS.md",
+        "V&V.md"
+      ]
+    },
+    {
+      "id": "system-to-recovery",
+      "title": "系統架構與恢復",
+      "purpose": "從模組責任追到資料權威、運行環境、備份恢復及實際驗證。",
+      "steps": [
+        [
+          "backend.html",
+          "system"
+        ],
+        [
+          "backend.html",
+          "services"
+        ],
+        [
+          "backend.html",
+          "data"
+        ],
+        [
+          "backend.html",
+          "operations"
+        ]
+      ],
+      "authorities": [
+        "SAD.md",
+        "SDD-DDS.md",
+        "OPS.md",
+        "V&V.md"
+      ]
+    },
+    {
+      "id": "future-content-domains",
+      "title": "後續內容領域",
+      "purpose": "保持心情、每日主題、留言及畫作的獨立語意，不把後續方向誤認成首階段交付。",
+      "steps": [
+        [
+          "index.html",
+          "future"
+        ],
+        [
+          "functions.html",
+          "content"
+        ],
+        [
+          "functions.html",
+          "interaction"
+        ],
+        [
+          "frontend.html",
+          "extensions"
+        ],
+        [
+          "backend.html",
+          "data"
+        ]
+      ],
+      "authorities": [
+        "共同產品認知.md",
+        "PRD.md",
+        "SRS.md",
+        "UI.md",
+        "ICD.md",
+        "SDD-DDS.md"
+      ]
+    }
+  ],
+  "pageRoles": {
+    "index.html": {
+      "role": "產品意義與範圍入口",
+      "owns": [
+        "product-intent",
+        "relationship-value",
+        "product-boundary",
+        "release-scope"
+      ],
+      "mustNotOwn": [
+        "membership",
+        "data-authority",
+        "exchange-contract"
+      ],
+      "readerOutcome": "讀者理解為何存在、為誰服務、首階段與未來方向的區別。"
+    },
+    "functions.html": {
+      "role": "產品能力與權利入口",
+      "owns": [
+        "capability-domain",
+        "group-space",
+        "membership",
+        "invite-governance",
+        "post",
+        "media",
+        "comment",
+        "drawing",
+        "mood",
+        "daily-topic",
+        "view-projection",
+        "author-rights",
+        "account-lifecycle",
+        "feature-obligation"
+      ],
+      "mustNotOwn": [
+        "client-context",
+        "transaction-boundary",
+        "exchange-contract"
+      ],
+      "readerOutcome": "讀者理解成員能做什麼、內容如何互動、資料與作品由誰控制。"
+    },
+    "frontend.html": {
+      "role": "使用者操作與呈現入口",
+      "owns": [
+        "client-context",
+        "widget-activity",
+        "operation-result"
+      ],
+      "mustNotOwn": [
+        "data-authority",
+        "membership",
+        "transaction-boundary"
+      ],
+      "readerOutcome": "工程讀者理解 App/Widget 如何綁定作用域、呈現狀態及完成操作。"
+    },
+    "backend.html": {
+      "role": "系統權威與運行入口",
+      "owns": [
+        "system-boundary",
+        "service-responsibility",
+        "data-authority",
+        "transaction-boundary",
+        "exchange-contract",
+        "recovery",
+        "content-lifecycle",
+        "verification-evidence"
+      ],
+      "mustNotOwn": [
+        "product-intent",
+        "relationship-value"
+      ],
+      "readerOutcome": "工程讀者理解服務端如何保護資料權威、執行交易、交換結果及恢復。"
+    },
+    "hgr-01/": {
+      "role": "正式工程定義與證據入口",
+      "owns": [],
+      "authoritativeFor": [
+        "verification-evidence",
+        "exchange-contract",
+        "data-authority",
+        "decision-status",
+        "feature-obligation"
+      ],
+      "readerOutcome": "人工審查者核對權威文件、模型、契約、需求追溯與證據。"
+    }
+  },
+  "diagramPolicy": {
+    "requiredMetadata": [
+      "diagramId",
+      "title",
+      "questionAnswered",
+      "scopeBoundary",
+      "notationLegend",
+      "sourceReferences",
+      "decisionStatus",
+      "lastVerifiedRevision"
+    ],
+    "selectionRules": [
+      "先判斷讀者要比較、追蹤、理解結構、理解順序還是理解狀態，再選擇圖表類型。",
+      "結構圖回答有哪些責任單元及關係；流程圖回答操作順序與分支；狀態圖回答狀態與轉移；資料關係圖回答權威、歸屬及引用；追溯圖回答需求如何連到設計、測試與證據。",
+      "若內容只有少量欄位或明確對照，使用表格；不為了視覺化而把精確資料改成難以閱讀的圖。",
+      "一般閱讀圖表不放內部識別碼、資料表名稱或未採用的技術選型；工程圖表可保留正式識別並標明候選效力。",
+      "圖表不可同時混用不同抽象層；例如產品旅程不得混入資料庫表、API 操作與雲端部署細節。",
+      "有權威 SVG/模型時，網站只提供經核對的導覽圖，不另造第二份內容不同的架構圖。"
+    ],
+    "pageDiagramRoles": {
+      "index.html": [
+        "產品目的與核心體驗圖：關係、日常分享、自然觀看；不出現後端元件。"
+      ],
+      "functions.html": [
+        "能力／內容關係圖：小窩、貼文、留言、心情、每日主題、檢視入口與作者權利；區分首階段與後續方向。"
+      ],
+      "frontend.html": [
+        "App/Widget 資訊架構、主要操作旅程、客戶端作用域與 UI 狀態圖；不宣稱服務端授權由前端執行。"
+      ],
+      "backend.html": [
+        "系統情境／容器／元件圖、資料權威圖、發布交易順序與資料生命週期圖；候選與已採用必須視覺區分。"
+      ],
+      "hgr-01/": [
+        "正式架構模型、介面契約圖、驗證追溯圖及運行恢復圖，連到權威原件。"
+      ]
+    }
+  },
+  "sourceAuthority": {
+    "product": "共同產品決議以共同產品認知文件為主；未同步的後續共同決策必須列為差異，不可用網站摘要自行補成新權威。",
+    "requirements": "PRD/SRS 是產品需求與可驗證需求的工程權威；不得因為需求文件有列出就視為共同採用或實作授權。",
+    "design": "SAD、SDD+DDS、UI、ICD、OPS 是工程設計候選／契約的權威入口；按各文件標示效力判讀。",
+    "verification": "V&V、需求驗證矩陣與 Evidence Register 分別負責驗證方法、需求覆蓋及證據紀錄；模型通過不代表實際產品通過。",
+    "website": "四個介紹頁與內容圖只作閱讀投影，不提升來源效力。"
+  }
+}
