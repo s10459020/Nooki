@@ -29,13 +29,15 @@ for(const d of review.documents){
 }
 if(!Array.isArray(review.assets)||review.assets.length!==14||new Set(review.assets.map(a=>a.name)).size!==14)throw Error("review diagram assets");
 for(const a of review.assets){
- if(!/^[a-zA-Z0-9_.-]+\\.svg$/.test(a.name)||a.path!=="documents/diagrams/"+a.name)throw Error("review asset path");
+ if(!/^[a-zA-Z0-9_.-]+\.svg$/.test(a.name)||a.path!=="documents/diagrams/"+a.name)throw Error("review asset path");
  const buf=readFileSync(join(reviewRoot,"documents","diagrams",a.name));
  if(buf.length!==a.bytes||createHash("sha256").update(buf).digest("hex")!==a.sha256)throw Error("review asset digest "+a.name);
  output["hgr-01/"+a.path]=buf.toString("utf8");
 }
 output["hgr-01/vendor/purify.min.js"]=readFileSync(join(reviewRoot,"vendor","purify.min.js"),"utf8");
 output["hgr-01/vendor/THIRD-PARTY-NOTICES.md"]=readFileSync(join(reviewRoot,"vendor","THIRD-PARTY-NOTICES.md"),"utf8");
+output["hgr-01/reader.css"]=readFileSync(join(reviewRoot,"reader.css"),"utf8");
+output["hgr-01/reader.js"]=readFileSync(join(reviewRoot,"reader.js"),"utf8");
 
 
 if(process.argv[2]==="--check"){for(const [n,v] of Object.entries(output))if(readFileSync(join(root,"..",n),"utf8")!==v)throw Error("generated root differs: "+n);console.log(Object.keys(output).length+" generated outputs match; HGR-01 pins verified");}else{if(process.argv[2]!=="--output"||!process.argv[3])throw Error("usage: node site/build.mjs --check | --output NEW_DIR");const dest=resolve(process.argv[3]),stage=dest+".staging";if(existsSync(dest)||existsSync(stage))throw Error("existing snapshot preserved");mkdirSync(stage,{recursive:true});try{for(const [n,v] of Object.entries(output)){mkdirSync(dirname(join(stage,n)),{recursive:true});writeFileSync(join(stage,n),v,"utf8");}renameSync(stage,dest)}catch(e){rmSync(stage,{recursive:true,force:true});throw e}console.log("generated "+Object.keys(output).length+" files")}
