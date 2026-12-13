@@ -1,5 +1,5 @@
 {
-  "version": "R9",
+  "version": "R10",
   "baseline": "R8",
   "baselineBlobs": {
     "index.html": "fc9b1c6ee71eecfa7be2ae89b6a1bd2bc79393a8",
@@ -361,7 +361,8 @@
         "boundaries",
         "status",
         "scenarios"
-      ]
+      ],
+      "readerProfile": "general-primary"
     },
     "functions.html": {
       "audience": "functional-architecture",
@@ -376,7 +377,8 @@
         "rights",
         "scope",
         "feature-obligations"
-      ]
+      ],
+      "readerProfile": "general-primary-engineering-secondary"
     },
     "frontend.html": {
       "audience": "frontend-architecture",
@@ -393,7 +395,8 @@
         "extensions",
         "visual-system",
         "journey"
-      ]
+      ],
+      "readerProfile": "engineering-primary-general-summary"
     },
     "backend.html": {
       "audience": "backend-architecture",
@@ -410,7 +413,10 @@
         "operations",
         "data-lifecycle",
         "architecture-status"
-      ]
+      ],
+      "readerProfile": "engineering-primary-general-summary"
     }
-  }
+  },
+  "readerModelVersion": "L3-R1",
+  "readerModelFile": "reader-model.json"
 }
