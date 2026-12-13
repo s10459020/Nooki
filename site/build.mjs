@@ -13,7 +13,7 @@ function renderSite(read){
   let s=expand(read(info.template));need(seen.size===Object.keys(frags).length&&JSON.stringify(order)===JSON.stringify(info.readingOrder),"incomplete composition "+p);
   if(p==="backend.html"){s=s.replace(/@@DEF:(\w+)@@/g,(_,k)=>{need(Object.hasOwn(defs,k)&&!ud.has(k),"bad definition "+k);ud.add(k);return esc(JSON.stringify(defs[k],null,2))}).replace(/@@ROW:(\w+)@@/g,(_,k)=>{const o=ops[k],l=map.operationLabels[k];need(o&&l&&!ur.has(k)&&["read","write"].includes(o.kind)&&["account","group"].includes(o.scope),"bad operation");ur.add(k);const status=o.policy==="core"?"核心草案":o.policy.startsWith("personal-")?"個人方向":o.policy.startsWith("candidate-")?"候選政策":null;need(status,"bad policy");return `<tr><td><code>${esc(k)}</code><br>${esc(l[0])}</td><td>${o.kind==="read"?"讀取":"寫入"}</td><td>${o.scope==="account"?"帳號":"群組"}</td><td>${status}<br><code>${esc(o.policy)}</code></td><td><a href="#op-${esc(k)}">${esc(l[1])}</a></td></tr>`});need(ud.size===Object.keys(defs).length&&ur.size===Object.keys(ops).length,"incomplete projection")}
   need(!/@@(?:SLOT|PUB|DEF|ROW):/.test(s),"unresolved token");out[p]=s;
- }need(used.size===Object.keys(pub.blocks).length,"unused block");out["design.css"]=read("assets/design.css");out["mvp-contract.schema.json"]=sb;out["mvp-operations.json"]=cb;return out
+ }need(used.size===Object.keys(pub.blocks).length,"unused block");out["design.css"]=read("assets/design.css");out["navigation.css"]=read("assets/navigation.css");out["mvp-contract.schema.json"]=sb;out["mvp-operations.json"]=cb;return out
 }
 const root=dirname(fileURLToPath(import.meta.url));const read=n=>{const p=resolve(root,n),r=relative(root,p);if(r.startsWith("..")||isAbsolute(r))throw Error("source path escape");return readFileSync(p,"utf8")};const map=JSON.parse(read("page-map.json"));for(const [n,h] of Object.entries(map.contractHashes))if(createHash("sha256").update(read("contracts/"+n)).digest("hex")!==h)throw Error("contract digest mismatch "+n);const output=renderSite(read);
 // Review snapshot: preserve original bytes, verify all pinned artifacts and copy only the explicit public set.
@@ -27,5 +27,15 @@ for(const d of review.documents){
  if(buf.length!==d.bytes||createHash("sha256").update(buf).digest("hex")!==d.sha256)throw Error("review digest "+d.name);
  output["hgr-01/documents/"+d.name]=buf.toString("utf8");
 }
+if(!Array.isArray(review.assets)||review.assets.length!==14||new Set(review.assets.map(a=>a.name)).size!==14)throw Error("review diagram assets");
+for(const a of review.assets){
+ if(!/^[a-zA-Z0-9_.-]+\\.svg$/.test(a.name)||a.path!=="documents/diagrams/"+a.name)throw Error("review asset path");
+ const buf=readFileSync(join(reviewRoot,"documents","diagrams",a.name));
+ if(buf.length!==a.bytes||createHash("sha256").update(buf).digest("hex")!==a.sha256)throw Error("review asset digest "+a.name);
+ output["hgr-01/"+a.path]=buf.toString("utf8");
+}
+output["hgr-01/vendor/purify.min.js"]=readFileSync(join(reviewRoot,"vendor","purify.min.js"),"utf8");
+output["hgr-01/vendor/THIRD-PARTY-NOTICES.md"]=readFileSync(join(reviewRoot,"vendor","THIRD-PARTY-NOTICES.md"),"utf8");
+
 
 if(process.argv[2]==="--check"){for(const [n,v] of Object.entries(output))if(readFileSync(join(root,"..",n),"utf8")!==v)throw Error("generated root differs: "+n);console.log(Object.keys(output).length+" generated outputs match; HGR-01 pins verified");}else{if(process.argv[2]!=="--output"||!process.argv[3])throw Error("usage: node site/build.mjs --check | --output NEW_DIR");const dest=resolve(process.argv[3]),stage=dest+".staging";if(existsSync(dest)||existsSync(stage))throw Error("existing snapshot preserved");mkdirSync(stage,{recursive:true});try{for(const [n,v] of Object.entries(output)){mkdirSync(dirname(join(stage,n)),{recursive:true});writeFileSync(join(stage,n),v,"utf8");}renameSync(stage,dest)}catch(e){rmSync(stage,{recursive:true,force:true});throw e}console.log("generated "+Object.keys(output).length+" files")}

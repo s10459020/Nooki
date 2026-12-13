@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="840" viewBox="0 0 1500 840" role="img" aria-labelledby="title desc">
+<title id="title">UI-V06 Nooki surfaces and post card anatomy</title><desc id="desc">Nooki F-06 engineering diagram. Neutral structural diagram only; not App brand styling.</desc>
+<defs>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#64748b"/></marker>
+  <style>
+    text { font-family: "Noto Sans CJK TC","Microsoft JhengHei",sans-serif; fill:#1f2937; }
+    .title { font-size:28px; font-weight:700; }
+    .subtitle { font-size:15px; fill:#475569; }
+    .box { fill:#f8fafc; stroke:#64748b; stroke-width:2; rx:12; }
+    .baseline { fill:#eff6ff; stroke:#3b82f6; stroke-width:2; rx:12; }
+    .future { fill:#f8fafc; stroke:#94a3b8; stroke-width:2; stroke-dasharray:7 5; rx:12; }
+    .warning { fill:#fffbeb; stroke:#d97706; stroke-width:2; rx:12; }
+    .text { font-size:18px; font-weight:600; }
+    .small { font-size:14px; fill:#475569; }
+    .line { stroke:#64748b; stroke-width:2; fill:none; marker-end:url(#arrow); }
+    .dashed { stroke:#94a3b8; stroke-width:2; fill:none; stroke-dasharray:7 5; marker-end:url(#arrow); }
+    .divider { stroke:#cbd5e1; stroke-width:1.5; }
+  </style>
+</defs>
+<rect x="0" y="0" width="1500" height="840" fill="#ffffff"/>
+<text class="title" x="55" y="55">UI-V06｜生活集、Widget 排序與貼文卡片分層</text><text class="subtitle" x="55" y="84">兩個顯示面消費不同排序語意；不把 App 的 DM-D11 個人方向套用到 Widget。</text><rect class="baseline" x="60" y="135" width="640" height="115" rx="12"/><text class="text" x="380.0" y="179.5" text-anchor="middle">App 生活集｜DM-D11 個人方向</text><text class="text" x="380.0" y="205.5" text-anchor="middle">新貼文置頂；舊貼文收到新回饋後上升</text><text class="small" x="380.0" y="237" text-anchor="middle">原發布時間保持不變；不跨群混排</text><rect class="baseline" x="800" y="135" width="640" height="115" rx="12"/><text class="text" x="1120.0" y="179.5" text-anchor="middle">Widget｜共同 R1 近期活動排序</text><text class="text" x="1120.0" y="205.5" text-anchor="middle">無新資訊保留合法舊投影</text><text class="small" x="1120.0" y="237" text-anchor="middle">獨立綁定群組；不承諾即時刷新</text><path class="divider" d="M750 125 V700"/><text class="text" x="100" y="315">生活集貼文卡（由上而下）</text><rect class="box" x="100" y="350" width="570" height="120" rx="12"/><text class="text" x="385.0" y="410.0" text-anchor="middle">1. 媒體／圖片</text><rect class="box" x="100" y="490" width="570" height="78" rx="12"/><text class="text" x="385.0" y="529.0" text-anchor="middle">2. 作者與群組脈絡</text><rect class="box" x="100" y="585" width="570" height="78" rx="12"/><text class="text" x="385.0" y="624.0" text-anchor="middle">3. 作者貼文文字</text><rect class="future" x="100" y="680" width="570" height="78" rx="12"/><text class="text" x="385.0" y="719.0" text-anchor="middle">4. 最新回饋預覽（留言上線後才顯示）</text><text class="small" x="390" y="785" text-anchor="middle">原發布時間置於右下角；不顯示留言數、Like、收藏或 Tag。</text><text class="text" x="825" y="315">Widget 顯示單元</text><rect class="box" x="850" y="350" width="540" height="120" rx="12"/><text class="text" x="1120.0" y="410.0" text-anchor="middle">合法媒體預覽</text><rect class="box" x="850" y="490" width="540" height="78" rx="12"/><text class="text" x="1120.0" y="529.0" text-anchor="middle">作者／群組／原發布時間</text><rect class="box" x="850" y="585" width="540" height="78" rx="12"/><text class="text" x="1120.0" y="624.0" text-anchor="middle">點入 App → 重新驗權</text><rect class="warning" x="850" y="680" width="540" height="78" rx="12"/><text class="text" x="1120.0" y="719.0" text-anchor="middle">空／離線舊畫面／媒體過期／失權占位</text><text class="small" x="1120" y="785" text-anchor="middle">Widget 不顯示留言數或未讀壓力；OS 更新延遲需實測。</text>
+</svg>
