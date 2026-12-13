@@ -16,4 +16,16 @@ function renderSite(read){
  }need(used.size===Object.keys(pub.blocks).length,"unused block");out["design.css"]=read("assets/design.css");out["mvp-contract.schema.json"]=sb;out["mvp-operations.json"]=cb;return out
 }
 const root=dirname(fileURLToPath(import.meta.url));const read=n=>{const p=resolve(root,n),r=relative(root,p);if(r.startsWith("..")||isAbsolute(r))throw Error("source path escape");return readFileSync(p,"utf8")};const map=JSON.parse(read("page-map.json"));for(const [n,h] of Object.entries(map.contractHashes))if(createHash("sha256").update(read("contracts/"+n)).digest("hex")!==h)throw Error("contract digest mismatch "+n);const output=renderSite(read);
-if(process.argv[2]==="--check"){for(const [n,v] of Object.entries(output))if(readFileSync(join(root,"..",n),"utf8")!==v)throw Error("generated root differs: "+n);console.log("7 generated outputs match");}else{if(process.argv[2]!=="--output"||!process.argv[3])throw Error("usage: node site/build.mjs --check | --output NEW_DIR");const dest=resolve(process.argv[3]),stage=dest+".staging";if(existsSync(dest)||existsSync(stage))throw Error("existing snapshot preserved");mkdirSync(stage,{recursive:true});try{for(const [n,v] of Object.entries(output))writeFileSync(join(stage,n),v,"utf8");renameSync(stage,dest)}catch(e){rmSync(stage,{recursive:true,force:true});throw e}console.log("generated "+Object.keys(output).length+" files")}
+// Review snapshot: preserve original bytes, verify all pinned artifacts and copy only the explicit public set.
+const reviewRoot=join(root,"..","hgr-01"), reviewCatalog=readFileSync(join(reviewRoot,"catalog.json"),"utf8"), review=JSON.parse(reviewCatalog);
+if(review.snapshot!=="NCK-DOCSET-R8-20261213"||review.documents.length!==17||new Set(review.documents.map(d=>d.name)).size!==17)throw Error("review catalog");
+output["hgr-01/catalog.json"]=reviewCatalog;
+output["hgr-01/index.html"]=readFileSync(join(reviewRoot,"index.html"),"utf8");
+for(const d of review.documents){
+ if(!/^[a-zA-Z0-9&_.-]+$/.test(d.name)||d.name==="."||d.name===".."||d.path!=="documents/"+encodeURIComponent(d.name))throw Error("review path");
+ const buf=readFileSync(join(reviewRoot,"documents",d.name));
+ if(buf.length!==d.bytes||createHash("sha256").update(buf).digest("hex")!==d.sha256)throw Error("review digest "+d.name);
+ output["hgr-01/documents/"+d.name]=buf.toString("utf8");
+}
+
+if(process.argv[2]==="--check"){for(const [n,v] of Object.entries(output))if(readFileSync(join(root,"..",n),"utf8")!==v)throw Error("generated root differs: "+n);console.log(Object.keys(output).length+" generated outputs match; HGR-01 pins verified");}else{if(process.argv[2]!=="--output"||!process.argv[3])throw Error("usage: node site/build.mjs --check | --output NEW_DIR");const dest=resolve(process.argv[3]),stage=dest+".staging";if(existsSync(dest)||existsSync(stage))throw Error("existing snapshot preserved");mkdirSync(stage,{recursive:true});try{for(const [n,v] of Object.entries(output)){mkdirSync(dirname(join(stage,n)),{recursive:true});writeFileSync(join(stage,n),v,"utf8");}renameSync(stage,dest)}catch(e){rmSync(stage,{recursive:true,force:true});throw e}console.log("generated "+Object.keys(output).length+" files")}
