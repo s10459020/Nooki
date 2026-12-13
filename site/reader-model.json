@@ -166,7 +166,7 @@
           "purpose": "讓第一次接觸的人立即知道 Nooki 是什麼。",
           "readerQuestion": "Nooki 是什麼？",
           "authorityRefs": [
-            "../../共同產品認知.md",
+            "共同產品認知.md",
             "hgr-01/review-documents/PRD.md"
           ]
         },
@@ -175,7 +175,7 @@
           "purpose": "說明熟人群組、陪伴及低負擔的產品目的。",
           "readerQuestion": "Nooki 為什麼存在？",
           "authorityRefs": [
-            "../../共同產品認知.md",
+            "共同產品認知.md",
             "hgr-01/review-documents/PRD.md"
           ]
         },
@@ -184,7 +184,7 @@
           "purpose": "界定自願分享、無打卡與不量化互動的價值。",
           "readerQuestion": "它和一般社群有何不同？",
           "authorityRefs": [
-            "../../共同產品認知.md",
+            "共同產品認知.md",
             "hgr-01/review-documents/PRD.md"
           ]
         },
@@ -193,7 +193,7 @@
           "purpose": "說明首階段實際要先完成的體驗，不混同全部願景。",
           "readerQuestion": "第一階段先做到什麼？",
           "authorityRefs": [
-            "../../共同產品認知.md",
+            "共同產品認知.md",
             "hgr-01/review-documents/PRD.md",
             "hgr-01/review-documents/SRS.md"
           ]
@@ -203,7 +203,7 @@
           "purpose": "說明共同產品方向中的心情、每日主題與多媒體表達。",
           "readerQuestion": "未來還能怎麼分享？",
           "authorityRefs": [
-            "../../共同產品認知.md"
+            "共同產品認知.md"
           ]
         },
         "boundaries": {
@@ -211,7 +211,7 @@
           "purpose": "說明私人群組範圍、內容權利及明確排除項目。",
           "readerQuestion": "哪些事情不會發生？",
           "authorityRefs": [
-            "../../共同產品認知.md",
+            "共同產品認知.md",
             "hgr-01/review-documents/PRD.md",
             "hgr-01/review-documents/SRS.md"
           ]
@@ -221,7 +221,7 @@
           "purpose": "說明產品尚未推出及首階段工程基線。",
           "readerQuestion": "目前進展到哪裡？",
           "authorityRefs": [
-            "../../共同產品認知.md",
+            "共同產品認知.md",
             "hgr-01/review-documents/PRD.md",
             "hgr-01/review-documents/SRS.md"
           ]
@@ -231,7 +231,7 @@
           "purpose": "以生活情境串起分享、看見與共同回憶。",
           "readerQuestion": "實際使用時會是什麼感覺？",
           "authorityRefs": [
-            "../../共同產品認知.md",
+            "共同產品認知.md",
             "hgr-01/review-documents/PRD.md"
           ]
         }
@@ -263,7 +263,7 @@
           "purpose": "建立功能全貌及各功能按範圍、內容與權利組織的概念。",
           "readerQuestion": "Nooki 有哪些主要能力？",
           "authorityRefs": [
-            "../../共同產品認知.md",
+            "共同產品認知.md",
             "hgr-01/review-documents/PRD.md"
           ]
         },
@@ -272,7 +272,7 @@
           "purpose": "解釋一群組一小窩、帳號、成員資格及邀請治理。",
           "readerQuestion": "誰可以進入小窩？",
           "authorityRefs": [
-            "../../共同產品認知.md",
+            "共同產品認知.md",
             "hgr-01/review-documents/SRS.md"
           ]
         },
@@ -281,7 +281,7 @@
           "purpose": "解釋生活貼文、心情、每日主題與媒體的差異。",
           "readerQuestion": "不同內容有何不同？",
           "authorityRefs": [
-            "../../共同產品認知.md",
+            "共同產品認知.md",
             "hgr-01/review-documents/PRD.md",
             "hgr-01/review-documents/SRS.md"
           ]
@@ -291,7 +291,7 @@
           "purpose": "解釋留言、創作及內容依附關係。",
           "readerQuestion": "成員如何回應彼此？",
           "authorityRefs": [
-            "../../共同產品認知.md",
+            "共同產品認知.md",
             "hgr-01/review-documents/SRS.md",
             "hgr-01/review-documents/UI.md"
           ]
@@ -301,7 +301,7 @@
           "purpose": "說明生活集、心情日曆、成員個人版與 Widget 的用途。",
           "readerQuestion": "從哪裡查看內容？",
           "authorityRefs": [
-            "../../共同產品認知.md",
+            "共同產品認知.md",
             "hgr-01/review-documents/SRS.md",
             "hgr-01/review-documents/UI.md"
           ]
@@ -311,7 +311,7 @@
           "purpose": "說明隱藏、撤回、到期、退出及刪帳的不同結果。",
           "readerQuestion": "內容由誰管理？",
           "authorityRefs": [
-            "../../共同產品認知.md",
+            "共同產品認知.md",
             "hgr-01/review-documents/SRS.md"
           ]
         },
@@ -320,7 +320,7 @@
           "purpose": "區分首階段工程範圍、共同產品方向及探索方向。",
           "readerQuestion": "哪些能力先做、哪些之後再做？",
           "authorityRefs": [
-            "../../共同產品認知.md",
+            "共同產品認知.md",
             "hgr-01/review-documents/PRD.md",
             "hgr-01/review-documents/SRS.md"
           ]
@@ -411,7 +411,7 @@
           "purpose": "說明 Widget 的獨立小窩綁定、最近活躍貼文及更新限制。",
           "readerQuestion": "Widget 如何顯示群組近況？",
           "authorityRefs": [
-            "../../共同產品認知.md",
+            "共同產品認知.md",
             "hgr-01/review-documents/UI.md",
             "hgr-01/review-documents/SRS.md"
           ]
