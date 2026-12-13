@@ -113,7 +113,7 @@
 ### SDD-V03｜發布跨元件行為
 動態協作視圖（數字是發布邏輯順序；上傳驗證在此交易之前）。Storage 線不是公開 bucket 直連承諾；參考 ICD 的 binary adapter。
 
-[歷史閱讀投影（SDD+DDS R1；非現行 R3）](detail-review-R1.html#SDD-V03)
+歷史設計圖表
 
 <details><summary>可重現圖形來源（DOT）</summary>
 
@@ -147,7 +147,7 @@ edge [color="#64748b", fontcolor="#334155", fontname="Noto Sans CJK TC", fontsiz
 ### SDD-V01｜媒體嘗試狀態機
 UML 狀態機風格。每條箭頭是事件/守衛摘要；rotate 只封存舊 attempt，另建 generation；expired 媒體是讀取投影，非此處刪除完成狀態。
 
-[歷史閱讀投影（SDD+DDS R1；非現行 R3）](detail-review-R1.html#SDD-V01)
+歷史設計圖表
 
 <details><summary>可重現圖形來源（DOT）</summary>
 
@@ -203,7 +203,7 @@ edge [color="#64748b", fontcolor="#334155", fontname="Noto Sans CJK TC", fontsiz
 ### SDD-V02｜操作結果終止圍欄狀態機
 伺服端單一 actor/op 的耐久終態候選。absent 不代表客戶端已知失敗。write 與 seal 序列化；在途與失權的客戶端認知另見 SDD §4.2。
 
-[歷史閱讀投影（SDD+DDS R1；非現行 R3）](detail-review-R1.html#SDD-V02)
+歷史設計圖表
 
 <details><summary>可重現圖形來源（DOT）</summary>
 
@@ -252,18 +252,7 @@ edge [color="#64748b", fontcolor="#334155", fontname="Noto Sans CJK TC", fontsiz
 
 **心情（P）。** UC.SaveMood 以帳號與 policy day 查個人唯一紀錄；同日更新 revision；日別時區、補登及文字必填未決。可讀日曆時即時引用合法個人紀錄，但群組回饋以 group/moodId 隔離，不複製各群心情。共同貢獻另由受控資格/時間政策決定，不由歷史可見權推導；退出後不新形成貢獻，既有貢獻保留，退出後更新/撤回影響未定。暫不寫死快照結構。
 
-**活動（P）。** 以服務端時間、activity scope、actor、有效 membership guard；候選 [startsAt,endsAt)；Participation + Post + Receipt 在同 tx 成立，活動參與的 Post 不進普通生活集；唯一 current participation。撤回後是否重發、閉幕後是否回饋及成員牆納入需產品裁決；不提前定稿。
-
-**個人設定／回顧（P）。** 逐窩設定持久化由獨立寫入責任持有，SESSION 僅消費，不讓群主管理他人偏好。推薦在既有單體 application 層增專屬 Preference use case/資料 writer（暫無正式 MOD ID），待 SAD 整合；拒絕通知不影響合法觀看。個人綜合回顧與各應用特化檢視消費合法資料，無全域作品庫或公開全域個人牆；小窩綜合回顧延期。
-
-## 6. DDS｜邏輯資料設計與資料字典
-
-資料模型是邏輯規格，不是 SQL DDL。Id/Epoch 為不透明識別（不可猜測不是授權）；Rev 單調修訂值；Seq 為服務端穩定排序值候選；Scope 為 account 或 group+epoch 的判別聯集（不可混用）；PolicyDay 是尚未裁決的使用者日別鍵；Kind 依業務／版本允許類型；PrivateKey 只在受信端使用；EvidenceRef 指可信驗證證據而非任意布林；TypedValue 依事件/設定類型定義，待政策裁決；Instant 服務端 UTC 時間（產品日別另定）；Digest 為可信 SHA-256 或等效；Nat 非負整數（具體限制待規格）；? 表可空；TypedRef 具類型及受控作用域，非可轉傳 bearer。除明示 ? 或狀態條件外必要欄位不得空。logical FK 可用複合鍵／等價約束；所有 FK 包含作用域一致性，不能只靠單一 ID 外鍵。刪除政策待定，不預設級聯刪除歷史。實際 PostgreSQL types/長度/index、遷移與 RLS 留實證；PG-01 九表研究不冒充此完整模型。
-
-### DDS-V01｜核心資料實體關係
-ER 邏輯視圖，箭頭由父端到子端，標籤為基數；複合 FK、唯一性及權威以資料字典為準；IntentFence 是新版可靠性候選。
-
-[歷史閱讀投影（SDD+DDS R1；非現行 R3）](detail-review-R1.html#DDS-V01)
+**活動（P）。** 以服務端時間、activity scope、actor、有效 membership guard；候選 歷史設計圖表
 
 <details><summary>可重現圖形來源（DOT）</summary>
 
@@ -304,7 +293,7 @@ edge [color="#64748b", fontcolor="#334155", fontname="Noto Sans CJK TC", fontsiz
 ### DDS-V02｜擴充資料及群組隔離
 P 方向候選，未共同採用；心情與 Post 無關聯線；群組貢獻與個人紀錄不互相冒充權威。
 
-[歷史閱讀投影（SDD+DDS R1；非現行 R3）](detail-review-R1.html#DDS-V02)
+歷史設計圖表
 
 <details><summary>可重現圖形來源（DOT）</summary>
 
@@ -363,145 +352,7 @@ edge [color="#64748b", fontcolor="#334155", fontname="Noto Sans CJK TC", fontsiz
 | MoodRecord | 獨立心情紀錄候選 | MOD-TOPIC-MOOD 個人紀錄責任 | moodId: Id PK; accountId: Id FK; dayKey: PolicyDay; emoji: Text; text: Text?; revision: Rev; state: active/withdrawn | UQ(accountId,dayKey)；dayKey 定義待政策；不依 Post；跨窩即時引用、讀取仍驗權；私人無群使用未定 | 擴充 P |
 | MoodInteraction | 小窩心情互動候選 | MOD-TOPIC-MOOD 群組互動責任 | interactionId: Id PK; groupId: Id; moodId: Id FK; actorId: Id; actorEpoch: Epoch; payload: TypedRef; revision: Rev; state: active/withdrawn | 互動綁群；不可跨群消費；不套用生活集的一人一份或共同 R1 既有留言規則；待共同裁決 | 擴充 P |
 | MoodContribution | 共同貢獻紀錄候選 | MOD-TOPIC-MOOD 群組貢獻責任（與個人紀錄分開） | contributionId: Id PK; groupId: Id; accountId: Id; eligibilityRef: TypedRef; dayKey: PolicyDay; valueRef: TypedRef; state: eligible/retained/withdrawn | 獨立貢獻權威；不從歷史讀權推出；何時形成、退出後更新/刪除、快照/值內容待決，不能先固定唯一鍵 | 擴充 P，部分設計 |
-| Activity | 活動候選 | MOD-TOPIC-DAILY | activityId: Id PK; groupId: Id; initiatorKind: system/member; initiatorId: Id?; prompt: Text; startsAt: Instant; endsAt: Instant; state: scheduled/open/closed/withdrawn | endsAt=startsAt+24h P；採服務端時間，區間 [start,end) 候選；發起權未定；閉幕不等於刪內容 | 擴充 P |
-| Participation | 活動參與候選 | MOD-TOPIC-DAILY | activityId: Id; groupId: Id; accountId: Id; postId: Id; state: current/withdrawn; revision: Rev; 參與識別: Id | FK(activity,group), FK(post,group), author 相符；同活動同人最多一 current；重發規則未決；活動貼文排除普通 feed | 擴充 P |
-| GroupPreference | 個人設定候選 | 持久偏好寫入責任（SAD 缺口 REQ-PREF；建議 MOD-CLIENT-SESSION 只消費，不是權威） | accountId: Id; groupId: Id; eventKey: Text; channel: notification/unread; policyValue: TypedValue; revision: Rev; PK(accountId,groupId,eventKey,channel) | owner=actor；讀寫重驗群資格；設定不能授權；同帳換機恢復合法設定；重入預設/繼承政策未定 | 擴充 P，責任待 SAD 回饋 |
-
-### 6.1 其他資料類別（不得誤建為業務主表）
-
-| 資料 | 維護與作用域 | 約束 |
-| --- | --- | --- |
-| ProjectionContext / DATA-PROJECTION-CTX | MOD-CLIENT-SESSION；帳號/session/projection/group/epoch/query/request | 本機暫態、重啟防碰撞；不授權 |
-| ScopedCursor / DATA-CURSOR | MOD-PROJ-QUERY；server opaque、actor/scope/query/version/upperBoundary/lastKey/expiry | 不必持久化表；簽章/驗證待實作 |
-| Feed / DATA-FEED | MOD-PROJ-QUERY；合法 Post 及其活動時間 | 衍生；不能獨立改寫貼文 |
-| Media access ref | MOD-MEDIA-READ；actor/group/epoch/post/media/variant/expiry | 非公開 URL；不授權下次新讀；不入 log/receipt |
-| WidgetBinding / Local cache | MOD-WIDGET-BIND / CLIENT-READ；account+instance/scope | 裝置狀態與受控快取，不保證 OS 位置跨機 |
-| Publication journal / DrawDraft | MOD-CLIENT-WRITE / DRAW-EDITOR；account partition | 一般發布最小查核資訊，F001 草稿保留專屬契約；不跨帳 |
-| 情緒瓶／成員牆／回顧 | 各領域權威輸入的合法投影 | 不建立永久通用作品權威；快照政策尚未定 |
-
-### 6.1.1 C10-G1/G2 資料細化（既有 20 個邏輯實體，不增加主表清冊）
-
-| 既有資料權威 | 細化的必要欄位／語意 | 生命週期及一致性 |
-|---|---|---|
-| Account | accountRevision 是 fenceRevision 的既有欄位語意；外部 issuer+subject 不可冒用舊 accountId | active/blocked/deleting/deleted；可信 eventId 去重與單調 revision 證據，清理與 fence 分離 |
-| Group / Membership | Group.feedRevision: Seq（候選）；owner 由 current Membership 推導，epoch 不重用 | 初始 owner、角色交接與群狀態同交易；唯一 owner 只限制有效群；owner fence 後 effectiveGroup=false，不強迫背景清理同交易 |
-| Post | publishOrder=createdFeedRevision；activityOrder=lastActivityRevision（後續候選），createdAt immutable | revision 水位與 Post 效果同 commit；撤回不復活；authorEpoch 僅溯源，不授權 |
-| Media / UploadAttempt | expectedDigest/bytes/type 固定；generation CAS；writerFence: EvidenceRef?；objectKey 永不重用 | 舊 attempt 即使遠端晚到也不得 verified/attached；真 writer 終止未證則保留隔離 tombstone，不能 finalize deleted |
-| OperationReceipt + IntentFence | 統一 OperationGuard 邏輯角色：actor/op 唯一、原 scope、operationName、contractVersion、canonicalizationVersion、trusted intentDigest、terminal、terminalAt；OperationDetail 為現有 resultRef 等明細 | 終態只有 committed 或 sealed_no_effect（後者下一版候選），互斥且不可逆；detail 可依政策清理，guard 只有在能拒絕所有舊意圖時才可回收。兩個邏輯記錄共享同鍵，不得各自聲稱終態；非新增兩表 |
-
-Canonical intent 由服務端依版本正規化全部業務參數、actor、原 scope、binary digest 後計算，排除 requestId、token、傳輸時間。重送依已保存 canonicalizationVersion 比對；版本／名稱／參數／epoch 不同即衝突。以可信 guard 結果知識分離資源可見性；不得因 detail 消失刪防重。跨 DB/Storage restore 需要不可倒退的獨立可信證據；具體存放、RPO/RTO 及遷移留 G4，未證時維持隔離。
-
-### 6.2 約束落點與交易保障
-
-| SRS 規則 | DDS/SDD 落點 | 驗證要求（非已實現） |
-| --- | --- | --- |
-| BR-01 | 可信 transaction facts、複合 FK、AUTHZ-RULE，帳號 fence + scope | 跨帳/群/epoch/父關聯負例；特殊作者 policy 獨立 |
-| BR-02 | Membership partial UQ(group,account) WHERE endedAt IS NULL | 兩連線 AcceptInvite 競爭 |
-| BR-03 | 群鎖＋至多一 current owner 唯一約束＋至少一有效 owner 交易末檢驗（P） | 轉移/解散/永久失效；不可只驗單一 index |
-| BR-04 | 不可重用 epoch key，歷史保留及權威世代重驗 | 退出/重入、晚回應、舊 op |
-| BR-05 | RecipientState 複合 PK；writer 不改 Post | 跨裝置重入、本人與其他人差異 |
-| BR-06 | Post state＋Media/variant＋RecipientState + 現行 scope | 撤回/過期/隱藏、ref 直取、在途界線 |
-| BR-07/08 | 同 actor/op 鍵序列化及 durable seal；查核不授權 | write-vs-seal、rollback、晚到、回執清除/恢復 |
-| BR-09 | MoodRecord UQ(account,dayKey)，MoodInteraction group 隔離 | 日別政策及跨群互動，非首版 |
-| BR-10 | Participation current UQ(activity,actor)，Post/Activity group FK | 截止競爭、撤回後重發待決 |
-| BR-11 | Feedback current UQ(post,actor)，Decoration 原圖不可改 | 跨機 CAS、元素移尾，P 未共同採用 |
-| BR-12 | Post immutable createdAt，UC 提交時更新 activityOrder | 相同時間/併發回饋、分頁漂移 |
-| BR-13 | FeedbackQueue fixed op/baseRevision，送出重驗 | 離線失權、父貼文撤回、CAS conflict |
-| BR-14 | SessionIncarnation + projection key + query/request context | 換帳、程序重啟、Widget 獨立 |
-| BR-15 | GroupPreference 本人權威；MoodContribution 獨立；回顧合法投影 | 重入設定、貢獻/歷史讀權反例 |
-
-### 6.3 保存、刪除與復原
-
-| 事件 | 即時效果 | 後續處理 |
-|---|---|---|
-| 本人隱藏 | 本人投影失效；原文不變 | 跨機／重入保留個人狀態 |
-| 離群 | 舊 epoch 不再授權；原文不自動撤回 | 清 App 可控群分區；歷史資格不可讀權 |
-| 撤回 | 新普通媒體/內容讀拒絕 | 媒體清理獨立，外部副本不保證回收 |
-| 自然過期 | 依政策合法紀錄可保留，媒體不可讀 | 變體保留期/降質未決，禁止藉衍生圖恢復撤回 |
-| 解散 | 停普通群權利 | 既有 F001 作者專屬權利保留待共同整合；非物理刪除 |
-| 刪帳/永久失效 | 先停止新權利，F001 作者撤回義務保留 | 多群治理、作者入口、備份政策及刪除可恢復作業待設計 |
-| 服務復原 | 在可信權利/防重/邀請消耗水位未確認前隔離 | 不恢復舊 bearer、失權世代及撤回；DB/Storage 對帳，OPS 深化 |
-
-### 6.4 C10-G3 R1｜遠期資料權威、基數與協作不變量
-本節細化 DM-D01～11 的個人方向及 SRS R4 已有需求，不增正式 REQ/DATA/MOD ID、SQL 或 wire。下列名稱為候選邏輯記錄。Instant 是服務端 UTC，PolicyDay 由待裁決時區規則決定；同一日鍵規則未確定前不開放正式寫入。共用帳號與群組 fence、OperationSlot 及唯一鎖序依 NSD G1/G2 R3 §3；任何需跨群寫入先完整收集帳號及群組集合、排序鎖定並重驗，改變則 rollback/replan，不在持群鎖時補帳號鎖。
-
-| 候選記錄／主要 writer | 關鍵欄位、鍵與關係 | 生命週期與不變量 |
-|---|---|---|
-| MoodRecord／個人心情 | PK(accountId,policyDay); moodId 唯一；emotionCode, text?, revision, lifecycle, updatedAt；owner=actor | 一人一天最多一筆；發布/修訂需服務端確認；個人紀錄不含 groupId；是否補登、文字必填、無窩私密保存及刪除待政策 |
-| MoodGroupInteraction／群互動 | PK(groupId,moodId,actorId)（一份互動為候選，非 DM 強制）；scope epoch 供操作驗證；revision, elements | 必須同窩、合法 MoodRecord 引用及實際互動權；即時引用可令舊留言語境變動，不為每次心情修改生成共同歷史版本；R1 心情留言未共同採用 |
-| MoodContribution／小窩貢獻 | PK(groupId,accountId,policyDay); moodId, creditedEpoch, emotionCodeSnapshot, creditedAt, sourceRevision, lifecycle；不複製心情文字 | 推薦有效參與時建立/更新最小統計事實；離群保留已成立貢獻、退出後個人編輯不回寫；重入不重複計數。入群前是否計入、同日重入是否重取快照、撤回/刪帳影響及日界待共同裁決；未核可前不生成真實統計。 |
-| Activity／活動 | PK(activityId); groupId; startsAt, endsAt, lifecycle, topic, origin; endsAt=startsAt+24h（候選以服務端時間） | 只於 active 且 startsAt<=serverNow<endsAt 接受新參與；發起權、修改與終止後互動未定，拒絕未核准動作。 |
-| ActivityParticipation／參與槽 | PK(activityId,accountId); groupId; postId? UNIQUE; originEpoch; lifecycle; FK(activityId,groupId), FK(postId,groupId)；Post 的發表 scope ordinary / activity(activityId) | 與 Post 同一交易提交；無另行簽到，只有有效提交形成參與；撤回後保留 slot tombstone，推薦不允許再發直至政策明確（另一方案以同槽新 generation 替代且保留舊 tombstone）；禁止跨窩、重複有效作品及一般生活集混排。 |
-| Feedback／生活集回饋 | PK(groupId,postId,actorId); feedbackId UNIQUE; revision, lifecycle；元素 PK(feedbackId,elementId)；position unique per current revision；Emoji identity 在該回饋中唯一；畫作/文字元素按各自 identity | 同一人一份可編輯，重點 Emoji 移至尾端；不強制其他元素去重；無 second-level reply；附加層與原媒體分離。舊 draft.1 Comment 不遷移或改義；多筆舊留言如何轉換仍待採用及 migration 策略。 |
-| RecipientPreference／接收偏好 | PK(accountId,groupId); revision, notificationPolicy, unreadPolicy（具名事件 allowlist，預設/值域待裁決） | 本人專屬 writer，群主不可覆寫；退出 dormant，不可通知或授權；重入時恢復與否待政策，安全預設不自動投遞；合法跨機設定恢復；OS 權限與服務偏好皆須允許。 |
-| ReviewProjection／回顧 | 非權威；query scope + policy/window + sourceRevision/recoveryEpoch；結果可重建 | 個人綜合回顧僅本人合法資料；小窩情緒瓶用有效貢獻；小窩綜合回顧延期。回顧/快取不得超越現行來源權利或復活 tombstone。 |
-
-**心情與貢獻的選項：**A 即時以 MoodRecord 重算所有群統計（退出後修改會改寫歷史，拒絕）；B 每群每人每日最小貢獻事實，在有效參與期間按核可規則更新，離群凍結（推薦，需處理刪帳/撤回）；C 每次心情修改保存完整版本（無歷史版本需求，成本及隱私較高，不推薦）。發布 MoodRecord 不等於形成每群貢獻；個人寫入與群貢獻計算可分開，群貢獻候選若非同交易完成須透過持久意圖/工作紀錄和可重入處理，於處理時重驗資格及來源版本；禁止事後根據目前 membership 推定過去已成立貢獻。需要歷史時序語意前先選定當時資格證據與貢獻提交線性化點。資料刪除政策可以撤銷貢獻/互動可見性；凍結不代表永久不可刪。合法歷史觀看與群貢獻集合不可互推。
-
-**活動提交：**交易外驗可信 actor→OperationSlot→按 G1 順序取得 Account／Group／Membership／Domain locks 並重驗 fence/group/epoch→在同一交易驗活動 scope、服務端有效時窗與參與槽→建立 Post/attach 已驗媒體/占用 slot/Guard/Detail 同 commit；結束時窗是服務端鎖內接受線性化時點候選，不宣稱真 DB 時間語意已驗。若鎖內接受時點已過期則拒絕新提交；已成功回執重放不重新建立。發布未知走 G2 Resolve，已知未提交才允許使用者重新意圖。
-
-**回饋提交：**命令攜帶 parent、actor scope、operationId、expectedRevision 及確定的元素變更意圖。相同 operationId 重試由 Guard 去重；新意圖對舊 revision 回 conflict/unknown 分離，重取合法內容後由使用者確認或經證明的可交換元素操作才可 rebase；不得靜默以晚到整份資料覆蓋新裝置內容。相同 Emoji 在同份回饋內再點移至末位；如已在末位且資料無差異為 no-op。新增/實質編輯是否觸發上升：推薦實質新回饋或新增表達才更新 `lastActivityAt/activityOrder`，純調序、no-op、刪除不 bump；仍待 DM-D11 政策裁決。原發布時間不變。離線 queue 僅允許獲選定的回饋意圖，綁 account/group/epoch/parent/base revision，重連後重驗；失權／父文撤回即停止並清理，不重播到新 epoch。普通貼文/心情已知失敗不自動補發；F001 專屬畫板草稿保留。
-
-**投影：**history 用不可變 createdOrder 及插入上界；活動排序用動態 activityOrder，refresh/dedupe，不承諾跨頁完整靜態快照；投影分普通生活集、活動頁、成員牆、心情日曆、情緒瓶及 Widget，不以通用作品庫統一。所有受保護查詢依 G1 當前 fence/資格、來源 lifecycle/本人狀態、G2 reset generation 消費；Widget 不因 App 選群或未讀偏好改變綁定。
-
-## 7. 需求覆蓋與詳細設計深度
-
-下表逐需求承接 SAD 分派。標記「已具候選」只表示本文件/ICD 有設計段落；不表示實作或共同核可。探索/延期不創造新元件。品質與價值必須另由 UI/V&V/OPS 承接。
-
-| 需求 | SAD 配置（原樣） | 設計位置 | 深度／剩餘 |
-| --- | --- | --- | --- |
-| REQ-AUTH | MOD-CLIENT-AUTH, MOD-AUTH-SDK, MOD-API, MOD-CLIENT-SESSION | §2、§3、§6；ICD §2–4 | 具核心候選；政策/真實實證未完成 |
-| REQ-GROUP | MOD-APP-NAV, MOD-GROUP-MEM, MOD-GROUP-INV, MOD-CLIENT-SESSION | §2、§3、§6；ICD §2–4 | 具核心候選；政策/真實實證未完成 |
-| REQ-GROUP-CREATE | MOD-GROUP-MEM, MOD-RECEIPT, MOD-STORE, MOD-APP-NAV | §2、§3、§6；ICD §2–4 | 具核心候選；政策/真實實證未完成 |
-| REQ-INV | MOD-GROUP-INV, MOD-GROUP-MEM, MOD-AUTHZ-RULE, MOD-APP-NAV | §2、§3、§6；ICD §2–4 | 具核心候選；政策/真實實證未完成 |
-| REQ-GOV | MOD-GROUP-GOV, MOD-GROUP-MEM, MOD-GROUP-INV, MOD-AUTHZ-RULE | §2、§3、§6；ICD §2–4 | 具核心候選；政策/真實實證未完成 |
-| REQ-LEAVE | MOD-GROUP-MEM, MOD-AUTHZ-RULE, MOD-SYNC-STATE, MOD-CLIENT-SESSION | §2、§3、§6；ICD §2–4 | 具核心候選；政策/真實實證未完成 |
-| REQ-OWNER | MOD-GROUP-GOV, MOD-GROUP-MEM, MOD-RECEIPT | §2、§3、§6；ICD §2–4 | 具核心候選；政策/真實實證未完成 |
-| REQ-HISTORY | MOD-PROJ-QUERY, MOD-AUTHZ-RULE, MOD-MEDIA-READ, MOD-CONTENT-HIDE, MOD-CLIENT-READ | §2、§3、§6；ICD §2–4 | 具核心候選；政策/真實實證未完成 |
-| REQ-PRIVACY | MOD-AUTHZ-RULE, MOD-GROUP-MEM, MOD-CONTENT-POST, MOD-CONTENT-HIDE, MOD-MEDIA-READ, MOD-CLIENT-SESSION | §2、§3、§6；ICD §2–4 | 具核心候選；政策/真實實證未完成 |
-| REQ-HIDE | MOD-CONTENT-HIDE, MOD-PROJ-QUERY, MOD-SYNC-STATE, MOD-CLIENT-READ | §2、§3、§6；ICD §2–4 | 具核心候選；政策/真實實證未完成 |
-| REQ-WITHDRAW | MOD-CONTENT-POST, MOD-AUTHZ-RULE, MOD-MEDIA-READ, MOD-PROJ-QUERY | §2、§3、§6；ICD §2–4 | 具核心候選；政策/真實實證未完成 |
-| REQ-ACCOUNT | MOD-IDENTITY, MOD-CONTENT-POST, MOD-AUTHZ-RULE, MOD-SYNC-STATE | §3.1、§6.3；ICD §5 | 既有 F001 義務保留；通用刪帳及作者權限未決 |
-| REQ-SECURITY | MOD-AUTH-SDK, MOD-AUTHZ-RULE, MOD-STORE, MOD-MEDIA-READ, MOD-PROJ-QUERY, MOD-CLIENT-SESSION | §2、§3、§6；ICD §2–4 | 具核心候選；政策/真實實證未完成 |
-| REQ-PHOTO | MOD-APP-SHARE, MOD-CLIENT-WRITE, MOD-CONTENT-POST, MOD-MEDIA-PREP, MOD-MEDIA-READ, MOD-PROJ-QUERY, MOD-RECEIPT | §2、§3、§6；ICD §2–4 | 具核心候選；政策/真實實證未完成 |
-| REQ-RELIABILITY | MOD-CLIENT-WRITE, MOD-RECEIPT, MOD-CONTENT-POST, MOD-STORE | §2、§3、§6；ICD §2–4 | 具核心候選；政策/真實實證未完成 |
-| REQ-RETENTION | MOD-MEDIA-PREP, MOD-MEDIA-READ, MOD-CONTENT-POST, MOD-STORE | §2、§3、§6；ICD §2–4 | 具核心候選；政策/真實實證未完成 |
-| REQ-MEDIA | MOD-MEDIA-PREP, MOD-MEDIA-READ, MOD-CONTENT-POST | §5、§6；ICD §5 | 擴充部分候選，未共同採用 |
-| REQ-DRAW-POST | MOD-DRAW-EDITOR, MOD-APP-SHARE, MOD-CONTENT-POST, MOD-MEDIA-PREP | §5、§6；ICD §5 | 擴充部分候選，未共同採用 |
-| REQ-DRAW-REPLY | MOD-DRAW-EDITOR, MOD-INTERACT-COMMENT, MOD-MEDIA-PREP, MOD-AUTHZ-RULE | §5、§6；ICD §5 | 擴充部分候選，未共同採用 |
-| REQ-TOOLS | MOD-DRAW-EDITOR | §2、§5；另由 UI/V&V/OPS | 部分設計；UI/V&V/OPS 缺證或細節 |
-| REQ-DRAFT | MOD-DRAW-EDITOR, MOD-CLIENT-WRITE | §5、§6；ICD §5 | 擴充部分候選，未共同採用 |
-| REQ-COMMENT | MOD-INTERACT-COMMENT, MOD-PROJ-QUERY, MOD-CONTENT-POST, MOD-CLIENT-WRITE | §5、§6；ICD §5 | 擴充部分候選，未共同採用 |
-| REQ-DECOR | MOD-INTERACT-DECOR, MOD-MEDIA-READ, MOD-APP-VIEW | §5、§6；ICD §5 | 擴充部分候選，未共同採用 |
-| REQ-DECOR-ACTOR | MOD-INTERACT-DECOR, MOD-AUTHZ-RULE, MOD-CONTENT-POST | §5、§6；ICD §5 | 擴充部分候選，未共同採用 |
-| REQ-MOOD | MOD-TOPIC-MOOD, MOD-PROJ-QUERY, MOD-AUTHZ-RULE | §5、§6；ICD §5 | 擴充部分候選，未共同採用 |
-| REQ-TOPIC | MOD-TOPIC-DAILY, MOD-CONTENT-POST, MOD-PROJ-QUERY | §5、§6；ICD §5 | 擴充部分候選，未共同採用 |
-| REQ-SUG | MOD-TOPIC-DAILY, MOD-APP-VIEW | SRS/後續 UI 與 ICD | 僅保留意見入口需求；未定資料/交換 |
-| REQ-AUTHOR | MOD-PROJ-QUERY, MOD-GROUP-MEM, MOD-AUTHZ-RULE | §5、§6；ICD §5 | 擴充部分候選，未共同採用 |
-| REQ-GAME | 不分派 | 保留 SRS/SAD 範圍 | 探索/延期；不作首版前置 |
-| REQ-SPACE | 不分派 | 保留 SRS/SAD 範圍 | 探索/延期；不作首版前置 |
-| REQ-LIVE-DRAW | 不分派 | 保留 SRS/SAD 範圍 | 探索/延期；不作首版前置 |
-| REQ-WIDGET | MOD-WIDGET-BIND, MOD-WIDGET-RENDER, MOD-CLIENT-READ, MOD-PROJ-QUERY | §2、§3、§6；ICD §2–4 | 具核心候選；政策/真實實證未完成 |
-| REQ-WIDGET-SET | MOD-WIDGET-BIND, MOD-CLIENT-SESSION | §2、§5；另由 UI/V&V/OPS | 部分設計；UI/V&V/OPS 缺證或細節 |
-| REQ-WIDGET-VIEW | MOD-WIDGET-RENDER, MOD-CLIENT-READ, MOD-PROJ-QUERY, MOD-MEDIA-READ | §2、§5；另由 UI/V&V/OPS | 部分設計；UI/V&V/OPS 缺證或細節 |
-| REQ-SYNC | MOD-SYNC-STATE, MOD-CLIENT-SESSION, MOD-CLIENT-READ, MOD-CLIENT-WRITE, MOD-CONTENT-HIDE | §2、§3、§6；ICD §2–4 | 具核心候選；政策/真實實證未完成 |
-| REQ-CACHE | MOD-CLIENT-SESSION, MOD-CLIENT-READ, MOD-SYNC-STATE | §2、§3、§6；ICD §2–4 | 具核心候選；政策/真實實證未完成 |
-| REQ-UX | MOD-APP-NAV, MOD-APP-SHARE, MOD-APP-VIEW, MOD-WIDGET-RENDER | §2、§5；另由 UI/V&V/OPS | 部分設計；UI/V&V/OPS 缺證或細節 |
-| REQ-SETTINGS | MOD-APP-NAV, MOD-WIDGET-BIND, MOD-CLIENT-SESSION | §2、§5；另由 UI/V&V/OPS | 部分設計；UI/V&V/OPS 缺證或細節 |
-| REQ-VALUE | MOD-APP, MOD-WIDGET | §2、§5；另由 UI/V&V/OPS | 部分設計；UI/V&V/OPS 缺證或細節 |
-| REQ-SPEED | MOD-PLATFORM, MOD-PROJ-QUERY, MOD-MEDIA-PREP, MOD-CLIENT-READ, MOD-WIDGET-RENDER | §2、§5；另由 UI/V&V/OPS | 部分設計；UI/V&V/OPS 缺證或細節 |
-| REQ-COMPAT | MOD-API, MOD-CLIENT-TRANSPORT, MOD-PLATFORM, MOD-UPDATE-INSTALL | §2、§5；另由 UI/V&V/OPS | 部分設計；UI/V&V/OPS 缺證或細節 |
-| REQ-UPDATE | MOD-UPDATE-INSTALL, MOD-PLATFORM | 保留 SRS/SAD 範圍 | 探索/延期；不作首版前置 |
-| REQ-MOOD-HISTORY | MOD-TOPIC-MOOD, MOD-PROJ-QUERY | §5、§6；ICD §5 | 獨立貢獻候選；統計/修改/撤回政策待議 |
-| REQ-REVIEW | MOD-PROJ-QUERY, MOD-AUTHZ-RULE | §5、§6；ICD §5 | 擴充部分候選，未共同採用 |
-| REQ-PREF | MOD-CLIENT-SESSION, MOD-APP-NAV | §5、§6；ICD §5 | 資料規格候選；候選 writer 由 SAD R7 §12 配置於 MOD-SYNC-STATE 的獨立本人偏好責任 |
-| REQ-FEED-ACTIVITY | MOD-CONTENT-POST, MOD-INTERACT-COMMENT, MOD-PROJ-QUERY | §5、§6；ICD §5 | 擴充部分候選，未共同採用 |
-| REQ-FEEDBACK-DELIVERY | MOD-CLIENT-WRITE, MOD-INTERACT-COMMENT, MOD-RECEIPT, MOD-AUTHZ-RULE | §5、§6；ICD §5 | 擴充部分候選，未共同採用 |
-| REQ-APPLICATION-BOUNDARY | MOD-GROUP, MOD-CONTENT, MOD-TOPIC, MOD-INTERACTION | §5、§6；ICD §5 | 擴充部分候選，未共同採用 |
-
-## 8. 來源、模型驗證與待整合責任
-
-**R4 接續（2026-12-13）。** C10-G1／G2 來源為 NSD v34 LA-C08～10、B1/B2、AR-02、draft.1 及[C10-G1/G2 R2 研究原件](nsd/c10-g1-g2-r2.md)（另存的完整 NSD 候選副本，未原位修改 NSD；內容由本文件及 ICD 原位承接，副本只保留來源）。§3.2、§5、§6.1.1 是 R4 歷史細化候選；G1/G2 R3 及本版 §11 統一現行差異。下表為前版歷史設計／有限模型證據，未重跑，不涵蓋新增 Account lock、提交水位、版本化恢復及真實平台。驗證義務沿既有 VV-AUTH-001、VV-GOV-001、VV-OWNER-001、VV-MEDIA-002、VV-OP-001/002、VV-OP-003（候選限定）、VV-SYNC-001、VV-Q09；新增候選判準不自動算現行 draft.1 測例或 PASS。
+| Activity | 活動候選 | MOD-TOPIC-DAILY | activityId: Id PK; groupId: Id; initiatorKind: system/member; initiatorId: Id?; prompt: Text; startsAt: Instant; endsAt: Instant; state: scheduled/open/closed/withdrawn | endsAt=startsAt+24h P；採服務端時間，區間 相關設計研究資料（另存的完整 NSD 候選副本，未原位修改 NSD；內容由本文件及 ICD 原位承接，副本只保留來源）。§3.2、§5、§6.1.1 是 R4 歷史細化候選；G1/G2 R3 及本版 §11 統一現行差異。下表為前版歷史設計／有限模型證據，未重跑，不涵蓋新增 Account lock、提交水位、版本化恢復及真實平台。驗證義務沿既有 VV-AUTH-001、VV-GOV-001、VV-OWNER-001、VV-MEDIA-002、VV-OP-001/002、VV-OP-003（候選限定）、VV-SYNC-001、VV-Q09；新增候選判準不自動算現行 draft.1 測例或 PASS。
 
 | 檢查 | 本輪結果 |
 | --- | --- |
