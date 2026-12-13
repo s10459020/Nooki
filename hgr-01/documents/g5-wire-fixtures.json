@@ -1,0 +1,4978 @@
+{
+  "version": "NCK-C10-G5-wire.R1",
+  "scope": "synthetic schema shape only; no provider/consumer or transaction proof",
+  "cases": [
+    {
+      "id": "ListGroups-shape",
+      "valid": true,
+      "value": {
+        "operation": "ListGroups",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "cursor": "sample",
+            "limit": 1
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "items": [],
+            "nextCursor": "sample"
+          }
+        }
+      }
+    },
+    {
+      "id": "ListGroups-wrong-version",
+      "valid": false,
+      "value": {
+        "operation": "ListGroups",
+        "request": {
+          "contractVersion": "MVP-C01-draft.1",
+          "requestId": "sample",
+          "args": {
+            "cursor": "sample",
+            "limit": 1
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "items": [],
+            "nextCursor": "sample"
+          }
+        }
+      }
+    },
+    {
+      "id": "ListGroups-extra-arg",
+      "valid": false,
+      "value": {
+        "operation": "ListGroups",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "cursor": "sample",
+            "limit": 1,
+            "unexpected": true
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "items": [],
+            "nextCursor": "sample"
+          }
+        }
+      }
+    },
+    {
+      "id": "ListGroups-mixed-response",
+      "valid": false,
+      "value": {
+        "operation": "ListGroups",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "cursor": "sample",
+            "limit": 1
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "items": [],
+            "nextCursor": "sample"
+          },
+          "error": {
+            "code": "NOT_AVAILABLE"
+          }
+        }
+      }
+    },
+    {
+      "id": "ListGroups-error-shape",
+      "valid": true,
+      "value": {
+        "operation": "ListGroups",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "cursor": "sample",
+            "limit": 1
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "error": {
+            "code": "NOT_AVAILABLE"
+          }
+        }
+      }
+    },
+    {
+      "id": "CreateGroup-shape",
+      "valid": true,
+      "value": {
+        "operation": "CreateGroup",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "operationId": "sample",
+            "name": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "operationId": "sample",
+            "group": {
+              "groupId": "sample",
+              "membershipEpoch": "sample",
+              "name": "sample",
+              "role": "owner"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "CreateGroup-wrong-version",
+      "valid": false,
+      "value": {
+        "operation": "CreateGroup",
+        "request": {
+          "contractVersion": "MVP-C01-draft.1",
+          "requestId": "sample",
+          "args": {
+            "operationId": "sample",
+            "name": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "operationId": "sample",
+            "group": {
+              "groupId": "sample",
+              "membershipEpoch": "sample",
+              "name": "sample",
+              "role": "owner"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "CreateGroup-extra-arg",
+      "valid": false,
+      "value": {
+        "operation": "CreateGroup",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "operationId": "sample",
+            "name": "sample",
+            "unexpected": true
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "operationId": "sample",
+            "group": {
+              "groupId": "sample",
+              "membershipEpoch": "sample",
+              "name": "sample",
+              "role": "owner"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "CreateGroup-mixed-response",
+      "valid": false,
+      "value": {
+        "operation": "CreateGroup",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "operationId": "sample",
+            "name": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "operationId": "sample",
+            "group": {
+              "groupId": "sample",
+              "membershipEpoch": "sample",
+              "name": "sample",
+              "role": "owner"
+            }
+          },
+          "error": {
+            "code": "NOT_AVAILABLE"
+          }
+        }
+      }
+    },
+    {
+      "id": "CreateGroup-error-shape",
+      "valid": true,
+      "value": {
+        "operation": "CreateGroup",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "operationId": "sample",
+            "name": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "error": {
+            "code": "NOT_AVAILABLE"
+          }
+        }
+      }
+    },
+    {
+      "id": "CreateInvite-shape",
+      "valid": true,
+      "value": {
+        "operation": "CreateInvite",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "inviteId": "sample",
+            "generation": 1,
+            "credential": {
+              "token": "sample",
+              "expiresAt": "2026-12-13T00:00:00.000Z"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "CreateInvite-wrong-version",
+      "valid": false,
+      "value": {
+        "operation": "CreateInvite",
+        "request": {
+          "contractVersion": "MVP-C01-draft.1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "inviteId": "sample",
+            "generation": 1,
+            "credential": {
+              "token": "sample",
+              "expiresAt": "2026-12-13T00:00:00.000Z"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "CreateInvite-extra-arg",
+      "valid": false,
+      "value": {
+        "operation": "CreateInvite",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "unexpected": true
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "inviteId": "sample",
+            "generation": 1,
+            "credential": {
+              "token": "sample",
+              "expiresAt": "2026-12-13T00:00:00.000Z"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "CreateInvite-mixed-response",
+      "valid": false,
+      "value": {
+        "operation": "CreateInvite",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "inviteId": "sample",
+            "generation": 1,
+            "credential": {
+              "token": "sample",
+              "expiresAt": "2026-12-13T00:00:00.000Z"
+            }
+          },
+          "error": {
+            "code": "NOT_AVAILABLE"
+          }
+        }
+      }
+    },
+    {
+      "id": "CreateInvite-error-shape",
+      "valid": true,
+      "value": {
+        "operation": "CreateInvite",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "error": {
+            "code": "NOT_AVAILABLE"
+          }
+        }
+      }
+    },
+    {
+      "id": "PreviewInvite-shape",
+      "valid": true,
+      "value": {
+        "operation": "PreviewInvite",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "token": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "state": "available"
+          }
+        }
+      }
+    },
+    {
+      "id": "PreviewInvite-wrong-version",
+      "valid": false,
+      "value": {
+        "operation": "PreviewInvite",
+        "request": {
+          "contractVersion": "MVP-C01-draft.1",
+          "requestId": "sample",
+          "args": {
+            "token": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "state": "available"
+          }
+        }
+      }
+    },
+    {
+      "id": "PreviewInvite-extra-arg",
+      "valid": false,
+      "value": {
+        "operation": "PreviewInvite",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "token": "sample",
+            "unexpected": true
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "state": "available"
+          }
+        }
+      }
+    },
+    {
+      "id": "PreviewInvite-mixed-response",
+      "valid": false,
+      "value": {
+        "operation": "PreviewInvite",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "token": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "state": "available"
+          },
+          "error": {
+            "code": "NOT_AVAILABLE"
+          }
+        }
+      }
+    },
+    {
+      "id": "PreviewInvite-error-shape",
+      "valid": true,
+      "value": {
+        "operation": "PreviewInvite",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "token": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "error": {
+            "code": "NOT_AVAILABLE"
+          }
+        }
+      }
+    },
+    {
+      "id": "AcceptInvite-shape",
+      "valid": true,
+      "value": {
+        "operation": "AcceptInvite",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "operationId": "sample",
+            "token": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "operationId": "sample",
+            "group": {
+              "groupId": "sample",
+              "membershipEpoch": "sample",
+              "name": "sample",
+              "role": "owner"
+            },
+            "state": "joined"
+          }
+        }
+      }
+    },
+    {
+      "id": "AcceptInvite-wrong-version",
+      "valid": false,
+      "value": {
+        "operation": "AcceptInvite",
+        "request": {
+          "contractVersion": "MVP-C01-draft.1",
+          "requestId": "sample",
+          "args": {
+            "operationId": "sample",
+            "token": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "operationId": "sample",
+            "group": {
+              "groupId": "sample",
+              "membershipEpoch": "sample",
+              "name": "sample",
+              "role": "owner"
+            },
+            "state": "joined"
+          }
+        }
+      }
+    },
+    {
+      "id": "AcceptInvite-extra-arg",
+      "valid": false,
+      "value": {
+        "operation": "AcceptInvite",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "operationId": "sample",
+            "token": "sample",
+            "unexpected": true
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "operationId": "sample",
+            "group": {
+              "groupId": "sample",
+              "membershipEpoch": "sample",
+              "name": "sample",
+              "role": "owner"
+            },
+            "state": "joined"
+          }
+        }
+      }
+    },
+    {
+      "id": "AcceptInvite-mixed-response",
+      "valid": false,
+      "value": {
+        "operation": "AcceptInvite",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "operationId": "sample",
+            "token": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "operationId": "sample",
+            "group": {
+              "groupId": "sample",
+              "membershipEpoch": "sample",
+              "name": "sample",
+              "role": "owner"
+            },
+            "state": "joined"
+          },
+          "error": {
+            "code": "NOT_AVAILABLE"
+          }
+        }
+      }
+    },
+    {
+      "id": "AcceptInvite-error-shape",
+      "valid": true,
+      "value": {
+        "operation": "AcceptInvite",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "operationId": "sample",
+            "token": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "error": {
+            "code": "NOT_AVAILABLE"
+          }
+        }
+      }
+    },
+    {
+      "id": "LeaveGroup-shape",
+      "valid": true,
+      "value": {
+        "operation": "LeaveGroup",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "operationId": "sample",
+            "state": "left"
+          }
+        }
+      }
+    },
+    {
+      "id": "LeaveGroup-wrong-version",
+      "valid": false,
+      "value": {
+        "operation": "LeaveGroup",
+        "request": {
+          "contractVersion": "MVP-C01-draft.1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "operationId": "sample",
+            "state": "left"
+          }
+        }
+      }
+    },
+    {
+      "id": "LeaveGroup-extra-arg",
+      "valid": false,
+      "value": {
+        "operation": "LeaveGroup",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "unexpected": true
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "operationId": "sample",
+            "state": "left"
+          }
+        }
+      }
+    },
+    {
+      "id": "LeaveGroup-mixed-response",
+      "valid": false,
+      "value": {
+        "operation": "LeaveGroup",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "operationId": "sample",
+            "state": "left"
+          },
+          "error": {
+            "code": "NOT_AVAILABLE"
+          }
+        }
+      }
+    },
+    {
+      "id": "LeaveGroup-error-shape",
+      "valid": true,
+      "value": {
+        "operation": "LeaveGroup",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "error": {
+            "code": "NOT_AVAILABLE"
+          }
+        }
+      }
+    },
+    {
+      "id": "ProposeTransfer-shape",
+      "valid": true,
+      "value": {
+        "operation": "ProposeTransfer",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "targetAccountId": "sample",
+            "targetMembershipEpoch": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "proposalId": "sample",
+            "state": "proposed"
+          }
+        }
+      }
+    },
+    {
+      "id": "ProposeTransfer-wrong-version",
+      "valid": false,
+      "value": {
+        "operation": "ProposeTransfer",
+        "request": {
+          "contractVersion": "MVP-C01-draft.1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "targetAccountId": "sample",
+            "targetMembershipEpoch": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "proposalId": "sample",
+            "state": "proposed"
+          }
+        }
+      }
+    },
+    {
+      "id": "ProposeTransfer-extra-arg",
+      "valid": false,
+      "value": {
+        "operation": "ProposeTransfer",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "targetAccountId": "sample",
+            "targetMembershipEpoch": "sample",
+            "unexpected": true
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "proposalId": "sample",
+            "state": "proposed"
+          }
+        }
+      }
+    },
+    {
+      "id": "ProposeTransfer-mixed-response",
+      "valid": false,
+      "value": {
+        "operation": "ProposeTransfer",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "targetAccountId": "sample",
+            "targetMembershipEpoch": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "proposalId": "sample",
+            "state": "proposed"
+          },
+          "error": {
+            "code": "NOT_AVAILABLE"
+          }
+        }
+      }
+    },
+    {
+      "id": "ProposeTransfer-error-shape",
+      "valid": true,
+      "value": {
+        "operation": "ProposeTransfer",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "targetAccountId": "sample",
+            "targetMembershipEpoch": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "error": {
+            "code": "NOT_AVAILABLE"
+          }
+        }
+      }
+    },
+    {
+      "id": "AcceptTransfer-shape",
+      "valid": true,
+      "value": {
+        "operation": "AcceptTransfer",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "proposalId": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "proposalId": "sample",
+            "role": "owner"
+          }
+        }
+      }
+    },
+    {
+      "id": "AcceptTransfer-wrong-version",
+      "valid": false,
+      "value": {
+        "operation": "AcceptTransfer",
+        "request": {
+          "contractVersion": "MVP-C01-draft.1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "proposalId": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "proposalId": "sample",
+            "role": "owner"
+          }
+        }
+      }
+    },
+    {
+      "id": "AcceptTransfer-extra-arg",
+      "valid": false,
+      "value": {
+        "operation": "AcceptTransfer",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "proposalId": "sample",
+            "unexpected": true
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "proposalId": "sample",
+            "role": "owner"
+          }
+        }
+      }
+    },
+    {
+      "id": "AcceptTransfer-mixed-response",
+      "valid": false,
+      "value": {
+        "operation": "AcceptTransfer",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "proposalId": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "proposalId": "sample",
+            "role": "owner"
+          },
+          "error": {
+            "code": "NOT_AVAILABLE"
+          }
+        }
+      }
+    },
+    {
+      "id": "AcceptTransfer-error-shape",
+      "valid": true,
+      "value": {
+        "operation": "AcceptTransfer",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "proposalId": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "error": {
+            "code": "NOT_AVAILABLE"
+          }
+        }
+      }
+    },
+    {
+      "id": "CancelTransfer-shape",
+      "valid": true,
+      "value": {
+        "operation": "CancelTransfer",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "proposalId": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "proposalId": "sample",
+            "state": "cancelled"
+          }
+        }
+      }
+    },
+    {
+      "id": "CancelTransfer-wrong-version",
+      "valid": false,
+      "value": {
+        "operation": "CancelTransfer",
+        "request": {
+          "contractVersion": "MVP-C01-draft.1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "proposalId": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "proposalId": "sample",
+            "state": "cancelled"
+          }
+        }
+      }
+    },
+    {
+      "id": "CancelTransfer-extra-arg",
+      "valid": false,
+      "value": {
+        "operation": "CancelTransfer",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "proposalId": "sample",
+            "unexpected": true
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "proposalId": "sample",
+            "state": "cancelled"
+          }
+        }
+      }
+    },
+    {
+      "id": "CancelTransfer-mixed-response",
+      "valid": false,
+      "value": {
+        "operation": "CancelTransfer",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "proposalId": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "proposalId": "sample",
+            "state": "cancelled"
+          },
+          "error": {
+            "code": "NOT_AVAILABLE"
+          }
+        }
+      }
+    },
+    {
+      "id": "CancelTransfer-error-shape",
+      "valid": true,
+      "value": {
+        "operation": "CancelTransfer",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "proposalId": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "error": {
+            "code": "NOT_AVAILABLE"
+          }
+        }
+      }
+    },
+    {
+      "id": "DissolveGroup-shape",
+      "valid": true,
+      "value": {
+        "operation": "DissolveGroup",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "confirmed": true
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "operationId": "sample",
+            "state": "dissolved"
+          }
+        }
+      }
+    },
+    {
+      "id": "DissolveGroup-wrong-version",
+      "valid": false,
+      "value": {
+        "operation": "DissolveGroup",
+        "request": {
+          "contractVersion": "MVP-C01-draft.1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "confirmed": true
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "operationId": "sample",
+            "state": "dissolved"
+          }
+        }
+      }
+    },
+    {
+      "id": "DissolveGroup-extra-arg",
+      "valid": false,
+      "value": {
+        "operation": "DissolveGroup",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "confirmed": true,
+            "unexpected": true
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "operationId": "sample",
+            "state": "dissolved"
+          }
+        }
+      }
+    },
+    {
+      "id": "DissolveGroup-mixed-response",
+      "valid": false,
+      "value": {
+        "operation": "DissolveGroup",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "confirmed": true
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "operationId": "sample",
+            "state": "dissolved"
+          },
+          "error": {
+            "code": "NOT_AVAILABLE"
+          }
+        }
+      }
+    },
+    {
+      "id": "DissolveGroup-error-shape",
+      "valid": true,
+      "value": {
+        "operation": "DissolveGroup",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "confirmed": true
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "error": {
+            "code": "NOT_AVAILABLE"
+          }
+        }
+      }
+    },
+    {
+      "id": "RevokeInvite-shape",
+      "valid": true,
+      "value": {
+        "operation": "RevokeInvite",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "inviteId": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "inviteId": "sample",
+            "state": "revoked"
+          }
+        }
+      }
+    },
+    {
+      "id": "RevokeInvite-wrong-version",
+      "valid": false,
+      "value": {
+        "operation": "RevokeInvite",
+        "request": {
+          "contractVersion": "MVP-C01-draft.1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "inviteId": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "inviteId": "sample",
+            "state": "revoked"
+          }
+        }
+      }
+    },
+    {
+      "id": "RevokeInvite-extra-arg",
+      "valid": false,
+      "value": {
+        "operation": "RevokeInvite",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "inviteId": "sample",
+            "unexpected": true
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "inviteId": "sample",
+            "state": "revoked"
+          }
+        }
+      }
+    },
+    {
+      "id": "RevokeInvite-mixed-response",
+      "valid": false,
+      "value": {
+        "operation": "RevokeInvite",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "inviteId": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "inviteId": "sample",
+            "state": "revoked"
+          },
+          "error": {
+            "code": "NOT_AVAILABLE"
+          }
+        }
+      }
+    },
+    {
+      "id": "RevokeInvite-error-shape",
+      "valid": true,
+      "value": {
+        "operation": "RevokeInvite",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "inviteId": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "error": {
+            "code": "NOT_AVAILABLE"
+          }
+        }
+      }
+    },
+    {
+      "id": "PrepareMedia-shape",
+      "valid": true,
+      "value": {
+        "operation": "PrepareMedia",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "kind": "PHOTO",
+            "contentType": "image/jpeg",
+            "byteLength": 1,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "mediaId": "sample",
+            "generation": 1,
+            "state": "prepared",
+            "credential": {
+              "uploadRef": "sample",
+              "expiresAt": "2026-12-13T00:00:00.000Z"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "PrepareMedia-wrong-version",
+      "valid": false,
+      "value": {
+        "operation": "PrepareMedia",
+        "request": {
+          "contractVersion": "MVP-C01-draft.1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "kind": "PHOTO",
+            "contentType": "image/jpeg",
+            "byteLength": 1,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "mediaId": "sample",
+            "generation": 1,
+            "state": "prepared",
+            "credential": {
+              "uploadRef": "sample",
+              "expiresAt": "2026-12-13T00:00:00.000Z"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "PrepareMedia-extra-arg",
+      "valid": false,
+      "value": {
+        "operation": "PrepareMedia",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "kind": "PHOTO",
+            "contentType": "image/jpeg",
+            "byteLength": 1,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "unexpected": true
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "mediaId": "sample",
+            "generation": 1,
+            "state": "prepared",
+            "credential": {
+              "uploadRef": "sample",
+              "expiresAt": "2026-12-13T00:00:00.000Z"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "PrepareMedia-mixed-response",
+      "valid": false,
+      "value": {
+        "operation": "PrepareMedia",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "kind": "PHOTO",
+            "contentType": "image/jpeg",
+            "byteLength": 1,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "mediaId": "sample",
+            "generation": 1,
+            "state": "prepared",
+            "credential": {
+              "uploadRef": "sample",
+              "expiresAt": "2026-12-13T00:00:00.000Z"
+            }
+          },
+          "error": {
+            "code": "NOT_AVAILABLE"
+          }
+        }
+      }
+    },
+    {
+      "id": "PrepareMedia-error-shape",
+      "valid": true,
+      "value": {
+        "operation": "PrepareMedia",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "kind": "PHOTO",
+            "contentType": "image/jpeg",
+            "byteLength": 1,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "error": {
+            "code": "NOT_AVAILABLE"
+          }
+        }
+      }
+    },
+    {
+      "id": "PublishPost-shape",
+      "valid": true,
+      "value": {
+        "operation": "PublishPost",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "kind": "PHOTO",
+            "mediaId": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "post": {
+              "postId": "sample",
+              "groupId": "sample",
+              "authorId": "sample",
+              "kind": "PHOTO",
+              "mediaId": "sample",
+              "createdAt": "2026-12-13T00:00:00.000Z",
+              "lastActivityAt": "2026-12-13T00:00:00.000Z",
+              "revision": 1,
+              "displayState": "available"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "PublishPost-wrong-version",
+      "valid": false,
+      "value": {
+        "operation": "PublishPost",
+        "request": {
+          "contractVersion": "MVP-C01-draft.1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "kind": "PHOTO",
+            "mediaId": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "post": {
+              "postId": "sample",
+              "groupId": "sample",
+              "authorId": "sample",
+              "kind": "PHOTO",
+              "mediaId": "sample",
+              "createdAt": "2026-12-13T00:00:00.000Z",
+              "lastActivityAt": "2026-12-13T00:00:00.000Z",
+              "revision": 1,
+              "displayState": "available"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "PublishPost-extra-arg",
+      "valid": false,
+      "value": {
+        "operation": "PublishPost",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "kind": "PHOTO",
+            "mediaId": "sample",
+            "unexpected": true
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "post": {
+              "postId": "sample",
+              "groupId": "sample",
+              "authorId": "sample",
+              "kind": "PHOTO",
+              "mediaId": "sample",
+              "createdAt": "2026-12-13T00:00:00.000Z",
+              "lastActivityAt": "2026-12-13T00:00:00.000Z",
+              "revision": 1,
+              "displayState": "available"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "PublishPost-mixed-response",
+      "valid": false,
+      "value": {
+        "operation": "PublishPost",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "kind": "PHOTO",
+            "mediaId": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "post": {
+              "postId": "sample",
+              "groupId": "sample",
+              "authorId": "sample",
+              "kind": "PHOTO",
+              "mediaId": "sample",
+              "createdAt": "2026-12-13T00:00:00.000Z",
+              "lastActivityAt": "2026-12-13T00:00:00.000Z",
+              "revision": 1,
+              "displayState": "available"
+            }
+          },
+          "error": {
+            "code": "NOT_AVAILABLE"
+          }
+        }
+      }
+    },
+    {
+      "id": "PublishPost-error-shape",
+      "valid": true,
+      "value": {
+        "operation": "PublishPost",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "kind": "PHOTO",
+            "mediaId": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "error": {
+            "code": "NOT_AVAILABLE"
+          }
+        }
+      }
+    },
+    {
+      "id": "ListGroupPosts-shape",
+      "valid": true,
+      "value": {
+        "operation": "ListGroupPosts",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "cursor": "sample",
+            "limit": 1
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "items": [],
+            "nextCursor": "sample"
+          }
+        }
+      }
+    },
+    {
+      "id": "ListGroupPosts-wrong-version",
+      "valid": false,
+      "value": {
+        "operation": "ListGroupPosts",
+        "request": {
+          "contractVersion": "MVP-C01-draft.1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "cursor": "sample",
+            "limit": 1
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "items": [],
+            "nextCursor": "sample"
+          }
+        }
+      }
+    },
+    {
+      "id": "ListGroupPosts-extra-arg",
+      "valid": false,
+      "value": {
+        "operation": "ListGroupPosts",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "cursor": "sample",
+            "limit": 1,
+            "unexpected": true
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "items": [],
+            "nextCursor": "sample"
+          }
+        }
+      }
+    },
+    {
+      "id": "ListGroupPosts-mixed-response",
+      "valid": false,
+      "value": {
+        "operation": "ListGroupPosts",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "cursor": "sample",
+            "limit": 1
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "items": [],
+            "nextCursor": "sample"
+          },
+          "error": {
+            "code": "NOT_AVAILABLE"
+          }
+        }
+      }
+    },
+    {
+      "id": "ListGroupPosts-error-shape",
+      "valid": true,
+      "value": {
+        "operation": "ListGroupPosts",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "cursor": "sample",
+            "limit": 1
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "error": {
+            "code": "NOT_AVAILABLE"
+          }
+        }
+      }
+    },
+    {
+      "id": "GetPost-shape",
+      "valid": true,
+      "value": {
+        "operation": "GetPost",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "postId": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "post": {
+              "postId": "sample",
+              "groupId": "sample",
+              "authorId": "sample",
+              "kind": "PHOTO",
+              "mediaId": "sample",
+              "createdAt": "2026-12-13T00:00:00.000Z",
+              "lastActivityAt": "2026-12-13T00:00:00.000Z",
+              "revision": 1,
+              "displayState": "available"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "GetPost-wrong-version",
+      "valid": false,
+      "value": {
+        "operation": "GetPost",
+        "request": {
+          "contractVersion": "MVP-C01-draft.1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "postId": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "post": {
+              "postId": "sample",
+              "groupId": "sample",
+              "authorId": "sample",
+              "kind": "PHOTO",
+              "mediaId": "sample",
+              "createdAt": "2026-12-13T00:00:00.000Z",
+              "lastActivityAt": "2026-12-13T00:00:00.000Z",
+              "revision": 1,
+              "displayState": "available"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "GetPost-extra-arg",
+      "valid": false,
+      "value": {
+        "operation": "GetPost",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "postId": "sample",
+            "unexpected": true
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "post": {
+              "postId": "sample",
+              "groupId": "sample",
+              "authorId": "sample",
+              "kind": "PHOTO",
+              "mediaId": "sample",
+              "createdAt": "2026-12-13T00:00:00.000Z",
+              "lastActivityAt": "2026-12-13T00:00:00.000Z",
+              "revision": 1,
+              "displayState": "available"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "GetPost-mixed-response",
+      "valid": false,
+      "value": {
+        "operation": "GetPost",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "postId": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "post": {
+              "postId": "sample",
+              "groupId": "sample",
+              "authorId": "sample",
+              "kind": "PHOTO",
+              "mediaId": "sample",
+              "createdAt": "2026-12-13T00:00:00.000Z",
+              "lastActivityAt": "2026-12-13T00:00:00.000Z",
+              "revision": 1,
+              "displayState": "available"
+            }
+          },
+          "error": {
+            "code": "NOT_AVAILABLE"
+          }
+        }
+      }
+    },
+    {
+      "id": "GetPost-error-shape",
+      "valid": true,
+      "value": {
+        "operation": "GetPost",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "postId": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "error": {
+            "code": "NOT_AVAILABLE"
+          }
+        }
+      }
+    },
+    {
+      "id": "GetMedia-shape",
+      "valid": true,
+      "value": {
+        "operation": "GetMedia",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "postId": "sample",
+            "mediaId": "sample",
+            "variant": "thumbnail"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "postId": "sample",
+            "mediaId": "sample",
+            "variant": "thumbnail",
+            "state": "available",
+            "resourceRef": "sample",
+            "expiresAt": "2026-12-13T00:00:00.000Z"
+          }
+        }
+      }
+    },
+    {
+      "id": "GetMedia-wrong-version",
+      "valid": false,
+      "value": {
+        "operation": "GetMedia",
+        "request": {
+          "contractVersion": "MVP-C01-draft.1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "postId": "sample",
+            "mediaId": "sample",
+            "variant": "thumbnail"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "postId": "sample",
+            "mediaId": "sample",
+            "variant": "thumbnail",
+            "state": "available",
+            "resourceRef": "sample",
+            "expiresAt": "2026-12-13T00:00:00.000Z"
+          }
+        }
+      }
+    },
+    {
+      "id": "GetMedia-extra-arg",
+      "valid": false,
+      "value": {
+        "operation": "GetMedia",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "postId": "sample",
+            "mediaId": "sample",
+            "variant": "thumbnail",
+            "unexpected": true
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "postId": "sample",
+            "mediaId": "sample",
+            "variant": "thumbnail",
+            "state": "available",
+            "resourceRef": "sample",
+            "expiresAt": "2026-12-13T00:00:00.000Z"
+          }
+        }
+      }
+    },
+    {
+      "id": "GetMedia-mixed-response",
+      "valid": false,
+      "value": {
+        "operation": "GetMedia",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "postId": "sample",
+            "mediaId": "sample",
+            "variant": "thumbnail"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "postId": "sample",
+            "mediaId": "sample",
+            "variant": "thumbnail",
+            "state": "available",
+            "resourceRef": "sample",
+            "expiresAt": "2026-12-13T00:00:00.000Z"
+          },
+          "error": {
+            "code": "NOT_AVAILABLE"
+          }
+        }
+      }
+    },
+    {
+      "id": "GetMedia-error-shape",
+      "valid": true,
+      "value": {
+        "operation": "GetMedia",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "postId": "sample",
+            "mediaId": "sample",
+            "variant": "thumbnail"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "error": {
+            "code": "NOT_AVAILABLE"
+          }
+        }
+      }
+    },
+    {
+      "id": "HideForSelf-shape",
+      "valid": true,
+      "value": {
+        "operation": "HideForSelf",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "postId": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "postId": "sample",
+            "state": "hidden"
+          }
+        }
+      }
+    },
+    {
+      "id": "HideForSelf-wrong-version",
+      "valid": false,
+      "value": {
+        "operation": "HideForSelf",
+        "request": {
+          "contractVersion": "MVP-C01-draft.1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "postId": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "postId": "sample",
+            "state": "hidden"
+          }
+        }
+      }
+    },
+    {
+      "id": "HideForSelf-extra-arg",
+      "valid": false,
+      "value": {
+        "operation": "HideForSelf",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "postId": "sample",
+            "unexpected": true
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "postId": "sample",
+            "state": "hidden"
+          }
+        }
+      }
+    },
+    {
+      "id": "HideForSelf-mixed-response",
+      "valid": false,
+      "value": {
+        "operation": "HideForSelf",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "postId": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "postId": "sample",
+            "state": "hidden"
+          },
+          "error": {
+            "code": "NOT_AVAILABLE"
+          }
+        }
+      }
+    },
+    {
+      "id": "HideForSelf-error-shape",
+      "valid": true,
+      "value": {
+        "operation": "HideForSelf",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "postId": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "error": {
+            "code": "NOT_AVAILABLE"
+          }
+        }
+      }
+    },
+    {
+      "id": "WithdrawPost-shape",
+      "valid": true,
+      "value": {
+        "operation": "WithdrawPost",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "postId": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "postId": "sample",
+            "state": "withdrawn"
+          }
+        }
+      }
+    },
+    {
+      "id": "WithdrawPost-wrong-version",
+      "valid": false,
+      "value": {
+        "operation": "WithdrawPost",
+        "request": {
+          "contractVersion": "MVP-C01-draft.1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "postId": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "postId": "sample",
+            "state": "withdrawn"
+          }
+        }
+      }
+    },
+    {
+      "id": "WithdrawPost-extra-arg",
+      "valid": false,
+      "value": {
+        "operation": "WithdrawPost",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "postId": "sample",
+            "unexpected": true
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "postId": "sample",
+            "state": "withdrawn"
+          }
+        }
+      }
+    },
+    {
+      "id": "WithdrawPost-mixed-response",
+      "valid": false,
+      "value": {
+        "operation": "WithdrawPost",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "postId": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "postId": "sample",
+            "state": "withdrawn"
+          },
+          "error": {
+            "code": "NOT_AVAILABLE"
+          }
+        }
+      }
+    },
+    {
+      "id": "WithdrawPost-error-shape",
+      "valid": true,
+      "value": {
+        "operation": "WithdrawPost",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "postId": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "error": {
+            "code": "NOT_AVAILABLE"
+          }
+        }
+      }
+    },
+    {
+      "id": "GetActiveGroupFeed-shape",
+      "valid": true,
+      "value": {
+        "operation": "GetActiveGroupFeed",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "limit": 1
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "items": []
+          }
+        }
+      }
+    },
+    {
+      "id": "GetActiveGroupFeed-wrong-version",
+      "valid": false,
+      "value": {
+        "operation": "GetActiveGroupFeed",
+        "request": {
+          "contractVersion": "MVP-C01-draft.1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "limit": 1
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "items": []
+          }
+        }
+      }
+    },
+    {
+      "id": "GetActiveGroupFeed-extra-arg",
+      "valid": false,
+      "value": {
+        "operation": "GetActiveGroupFeed",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "limit": 1,
+            "unexpected": true
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "items": []
+          }
+        }
+      }
+    },
+    {
+      "id": "GetActiveGroupFeed-mixed-response",
+      "valid": false,
+      "value": {
+        "operation": "GetActiveGroupFeed",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "limit": 1
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "items": []
+          },
+          "error": {
+            "code": "NOT_AVAILABLE"
+          }
+        }
+      }
+    },
+    {
+      "id": "GetActiveGroupFeed-error-shape",
+      "valid": true,
+      "value": {
+        "operation": "GetActiveGroupFeed",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "limit": 1
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "error": {
+            "code": "NOT_AVAILABLE"
+          }
+        }
+      }
+    },
+    {
+      "id": "SyncGroupState-shape",
+      "valid": true,
+      "value": {
+        "operation": "SyncGroupState",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "resetRequired": true
+          }
+        }
+      }
+    },
+    {
+      "id": "SyncGroupState-wrong-version",
+      "valid": false,
+      "value": {
+        "operation": "SyncGroupState",
+        "request": {
+          "contractVersion": "MVP-C01-draft.1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "resetRequired": true
+          }
+        }
+      }
+    },
+    {
+      "id": "SyncGroupState-extra-arg",
+      "valid": false,
+      "value": {
+        "operation": "SyncGroupState",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "unexpected": true
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "resetRequired": true
+          }
+        }
+      }
+    },
+    {
+      "id": "SyncGroupState-mixed-response",
+      "valid": false,
+      "value": {
+        "operation": "SyncGroupState",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "resetRequired": true
+          },
+          "error": {
+            "code": "NOT_AVAILABLE"
+          }
+        }
+      }
+    },
+    {
+      "id": "SyncGroupState-error-shape",
+      "valid": true,
+      "value": {
+        "operation": "SyncGroupState",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "error": {
+            "code": "NOT_AVAILABLE"
+          }
+        }
+      }
+    },
+    {
+      "id": "ResolveOperation-shape",
+      "valid": true,
+      "value": {
+        "operation": "ResolveOperation",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "operationId": "sample",
+            "originalOperation": "PublishPost",
+            "originalContractVersion": "NCK-C10-G5-wire.R1",
+            "groupId": "sample",
+            "membershipEpoch": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "operationId": "sample",
+            "originalOperation": "PublishPost",
+            "outcomeKnowledge": "COMMITTED",
+            "terminalReason": "NONE",
+            "retryDisposition": "NOT_RETRYABLE",
+            "resultDisclosure": "MINIMAL_ACTOR_ONLY"
+          }
+        }
+      }
+    },
+    {
+      "id": "ResolveOperation-wrong-version",
+      "valid": false,
+      "value": {
+        "operation": "ResolveOperation",
+        "request": {
+          "contractVersion": "MVP-C01-draft.1",
+          "requestId": "sample",
+          "args": {
+            "operationId": "sample",
+            "originalOperation": "PublishPost",
+            "originalContractVersion": "NCK-C10-G5-wire.R1",
+            "groupId": "sample",
+            "membershipEpoch": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "operationId": "sample",
+            "originalOperation": "PublishPost",
+            "outcomeKnowledge": "COMMITTED",
+            "terminalReason": "NONE",
+            "retryDisposition": "NOT_RETRYABLE",
+            "resultDisclosure": "MINIMAL_ACTOR_ONLY"
+          }
+        }
+      }
+    },
+    {
+      "id": "ResolveOperation-extra-arg",
+      "valid": false,
+      "value": {
+        "operation": "ResolveOperation",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "operationId": "sample",
+            "originalOperation": "PublishPost",
+            "originalContractVersion": "NCK-C10-G5-wire.R1",
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "unexpected": true
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "operationId": "sample",
+            "originalOperation": "PublishPost",
+            "outcomeKnowledge": "COMMITTED",
+            "terminalReason": "NONE",
+            "retryDisposition": "NOT_RETRYABLE",
+            "resultDisclosure": "MINIMAL_ACTOR_ONLY"
+          }
+        }
+      }
+    },
+    {
+      "id": "ResolveOperation-mixed-response",
+      "valid": false,
+      "value": {
+        "operation": "ResolveOperation",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "operationId": "sample",
+            "originalOperation": "PublishPost",
+            "originalContractVersion": "NCK-C10-G5-wire.R1",
+            "groupId": "sample",
+            "membershipEpoch": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "operationId": "sample",
+            "originalOperation": "PublishPost",
+            "outcomeKnowledge": "COMMITTED",
+            "terminalReason": "NONE",
+            "retryDisposition": "NOT_RETRYABLE",
+            "resultDisclosure": "MINIMAL_ACTOR_ONLY"
+          },
+          "error": {
+            "code": "NOT_AVAILABLE"
+          }
+        }
+      }
+    },
+    {
+      "id": "ResolveOperation-error-shape",
+      "valid": true,
+      "value": {
+        "operation": "ResolveOperation",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "operationId": "sample",
+            "originalOperation": "PublishPost",
+            "originalContractVersion": "NCK-C10-G5-wire.R1",
+            "groupId": "sample",
+            "membershipEpoch": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "error": {
+            "code": "NOT_AVAILABLE"
+          }
+        }
+      }
+    },
+    {
+      "id": "SealPublication-shape",
+      "valid": true,
+      "value": {
+        "operation": "SealPublication",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "originalContractVersion": "NCK-C10-G5-wire.R1",
+            "originalPublishOperationId": "sample",
+            "kind": "PHOTO",
+            "mediaId": "sample",
+            "confirmed": true
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "operationId": "sample",
+            "originalOperation": "PublishPost",
+            "outcomeKnowledge": "COMMITTED",
+            "terminalReason": "NONE",
+            "retryDisposition": "NOT_RETRYABLE",
+            "resultDisclosure": "MINIMAL_ACTOR_ONLY"
+          }
+        }
+      }
+    },
+    {
+      "id": "SealPublication-wrong-version",
+      "valid": false,
+      "value": {
+        "operation": "SealPublication",
+        "request": {
+          "contractVersion": "MVP-C01-draft.1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "originalContractVersion": "NCK-C10-G5-wire.R1",
+            "originalPublishOperationId": "sample",
+            "kind": "PHOTO",
+            "mediaId": "sample",
+            "confirmed": true
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "operationId": "sample",
+            "originalOperation": "PublishPost",
+            "outcomeKnowledge": "COMMITTED",
+            "terminalReason": "NONE",
+            "retryDisposition": "NOT_RETRYABLE",
+            "resultDisclosure": "MINIMAL_ACTOR_ONLY"
+          }
+        }
+      }
+    },
+    {
+      "id": "SealPublication-extra-arg",
+      "valid": false,
+      "value": {
+        "operation": "SealPublication",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "originalContractVersion": "NCK-C10-G5-wire.R1",
+            "originalPublishOperationId": "sample",
+            "kind": "PHOTO",
+            "mediaId": "sample",
+            "confirmed": true,
+            "unexpected": true
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "operationId": "sample",
+            "originalOperation": "PublishPost",
+            "outcomeKnowledge": "COMMITTED",
+            "terminalReason": "NONE",
+            "retryDisposition": "NOT_RETRYABLE",
+            "resultDisclosure": "MINIMAL_ACTOR_ONLY"
+          }
+        }
+      }
+    },
+    {
+      "id": "SealPublication-mixed-response",
+      "valid": false,
+      "value": {
+        "operation": "SealPublication",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "originalContractVersion": "NCK-C10-G5-wire.R1",
+            "originalPublishOperationId": "sample",
+            "kind": "PHOTO",
+            "mediaId": "sample",
+            "confirmed": true
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "operationId": "sample",
+            "originalOperation": "PublishPost",
+            "outcomeKnowledge": "COMMITTED",
+            "terminalReason": "NONE",
+            "retryDisposition": "NOT_RETRYABLE",
+            "resultDisclosure": "MINIMAL_ACTOR_ONLY"
+          },
+          "error": {
+            "code": "NOT_AVAILABLE"
+          }
+        }
+      }
+    },
+    {
+      "id": "SealPublication-error-shape",
+      "valid": true,
+      "value": {
+        "operation": "SealPublication",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "originalContractVersion": "NCK-C10-G5-wire.R1",
+            "originalPublishOperationId": "sample",
+            "kind": "PHOTO",
+            "mediaId": "sample",
+            "confirmed": true
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "error": {
+            "code": "NOT_AVAILABLE"
+          }
+        }
+      }
+    },
+    {
+      "id": "GetMediaUploadState-shape",
+      "valid": true,
+      "value": {
+        "operation": "GetMediaUploadState",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "mediaId": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "mediaId": "sample",
+            "generation": 1,
+            "state": "prepared"
+          }
+        }
+      }
+    },
+    {
+      "id": "GetMediaUploadState-wrong-version",
+      "valid": false,
+      "value": {
+        "operation": "GetMediaUploadState",
+        "request": {
+          "contractVersion": "MVP-C01-draft.1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "mediaId": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "mediaId": "sample",
+            "generation": 1,
+            "state": "prepared"
+          }
+        }
+      }
+    },
+    {
+      "id": "GetMediaUploadState-extra-arg",
+      "valid": false,
+      "value": {
+        "operation": "GetMediaUploadState",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "mediaId": "sample",
+            "unexpected": true
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "mediaId": "sample",
+            "generation": 1,
+            "state": "prepared"
+          }
+        }
+      }
+    },
+    {
+      "id": "GetMediaUploadState-mixed-response",
+      "valid": false,
+      "value": {
+        "operation": "GetMediaUploadState",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "mediaId": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "mediaId": "sample",
+            "generation": 1,
+            "state": "prepared"
+          },
+          "error": {
+            "code": "NOT_AVAILABLE"
+          }
+        }
+      }
+    },
+    {
+      "id": "GetMediaUploadState-error-shape",
+      "valid": true,
+      "value": {
+        "operation": "GetMediaUploadState",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "mediaId": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "error": {
+            "code": "NOT_AVAILABLE"
+          }
+        }
+      }
+    },
+    {
+      "id": "RecoverUpload-shape",
+      "valid": true,
+      "value": {
+        "operation": "RecoverUpload",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "mediaId": "sample",
+            "expectedGeneration": 1,
+            "contentType": "image/jpeg",
+            "byteLength": 1,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "mediaId": "sample",
+            "generation": 1,
+            "state": "prepared",
+            "credential": {
+              "uploadRef": "sample",
+              "expiresAt": "2026-12-13T00:00:00.000Z"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "RecoverUpload-wrong-version",
+      "valid": false,
+      "value": {
+        "operation": "RecoverUpload",
+        "request": {
+          "contractVersion": "MVP-C01-draft.1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "mediaId": "sample",
+            "expectedGeneration": 1,
+            "contentType": "image/jpeg",
+            "byteLength": 1,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "mediaId": "sample",
+            "generation": 1,
+            "state": "prepared",
+            "credential": {
+              "uploadRef": "sample",
+              "expiresAt": "2026-12-13T00:00:00.000Z"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "RecoverUpload-extra-arg",
+      "valid": false,
+      "value": {
+        "operation": "RecoverUpload",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "mediaId": "sample",
+            "expectedGeneration": 1,
+            "contentType": "image/jpeg",
+            "byteLength": 1,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "unexpected": true
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "mediaId": "sample",
+            "generation": 1,
+            "state": "prepared",
+            "credential": {
+              "uploadRef": "sample",
+              "expiresAt": "2026-12-13T00:00:00.000Z"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "RecoverUpload-mixed-response",
+      "valid": false,
+      "value": {
+        "operation": "RecoverUpload",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "mediaId": "sample",
+            "expectedGeneration": 1,
+            "contentType": "image/jpeg",
+            "byteLength": 1,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "mediaId": "sample",
+            "generation": 1,
+            "state": "prepared",
+            "credential": {
+              "uploadRef": "sample",
+              "expiresAt": "2026-12-13T00:00:00.000Z"
+            }
+          },
+          "error": {
+            "code": "NOT_AVAILABLE"
+          }
+        }
+      }
+    },
+    {
+      "id": "RecoverUpload-error-shape",
+      "valid": true,
+      "value": {
+        "operation": "RecoverUpload",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "mediaId": "sample",
+            "expectedGeneration": 1,
+            "contentType": "image/jpeg",
+            "byteLength": 1,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "error": {
+            "code": "NOT_AVAILABLE"
+          }
+        }
+      }
+    },
+    {
+      "id": "ListGroupMembers-shape",
+      "valid": true,
+      "value": {
+        "operation": "ListGroupMembers",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "cursor": "sample",
+            "limit": 1
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "items": [],
+            "nextCursor": "sample"
+          }
+        }
+      }
+    },
+    {
+      "id": "ListGroupMembers-wrong-version",
+      "valid": false,
+      "value": {
+        "operation": "ListGroupMembers",
+        "request": {
+          "contractVersion": "MVP-C01-draft.1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "cursor": "sample",
+            "limit": 1
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "items": [],
+            "nextCursor": "sample"
+          }
+        }
+      }
+    },
+    {
+      "id": "ListGroupMembers-extra-arg",
+      "valid": false,
+      "value": {
+        "operation": "ListGroupMembers",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "cursor": "sample",
+            "limit": 1,
+            "unexpected": true
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "items": [],
+            "nextCursor": "sample"
+          }
+        }
+      }
+    },
+    {
+      "id": "ListGroupMembers-mixed-response",
+      "valid": false,
+      "value": {
+        "operation": "ListGroupMembers",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "cursor": "sample",
+            "limit": 1
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "items": [],
+            "nextCursor": "sample"
+          },
+          "error": {
+            "code": "NOT_AVAILABLE"
+          }
+        }
+      }
+    },
+    {
+      "id": "ListGroupMembers-error-shape",
+      "valid": true,
+      "value": {
+        "operation": "ListGroupMembers",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "cursor": "sample",
+            "limit": 1
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "error": {
+            "code": "NOT_AVAILABLE"
+          }
+        }
+      }
+    },
+    {
+      "id": "ListMyTransferProposals-shape",
+      "valid": true,
+      "value": {
+        "operation": "ListMyTransferProposals",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "cursor": "sample",
+            "limit": 1
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "items": [],
+            "nextCursor": "sample"
+          }
+        }
+      }
+    },
+    {
+      "id": "ListMyTransferProposals-wrong-version",
+      "valid": false,
+      "value": {
+        "operation": "ListMyTransferProposals",
+        "request": {
+          "contractVersion": "MVP-C01-draft.1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "cursor": "sample",
+            "limit": 1
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "items": [],
+            "nextCursor": "sample"
+          }
+        }
+      }
+    },
+    {
+      "id": "ListMyTransferProposals-extra-arg",
+      "valid": false,
+      "value": {
+        "operation": "ListMyTransferProposals",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "cursor": "sample",
+            "limit": 1,
+            "unexpected": true
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "items": [],
+            "nextCursor": "sample"
+          }
+        }
+      }
+    },
+    {
+      "id": "ListMyTransferProposals-mixed-response",
+      "valid": false,
+      "value": {
+        "operation": "ListMyTransferProposals",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "cursor": "sample",
+            "limit": 1
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "items": [],
+            "nextCursor": "sample"
+          },
+          "error": {
+            "code": "NOT_AVAILABLE"
+          }
+        }
+      }
+    },
+    {
+      "id": "ListMyTransferProposals-error-shape",
+      "valid": true,
+      "value": {
+        "operation": "ListMyTransferProposals",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "cursor": "sample",
+            "limit": 1
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "error": {
+            "code": "NOT_AVAILABLE"
+          }
+        }
+      }
+    },
+    {
+      "id": "DeclineTransfer-shape",
+      "valid": true,
+      "value": {
+        "operation": "DeclineTransfer",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "proposalId": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "proposalId": "sample",
+            "state": "declined"
+          }
+        }
+      }
+    },
+    {
+      "id": "DeclineTransfer-wrong-version",
+      "valid": false,
+      "value": {
+        "operation": "DeclineTransfer",
+        "request": {
+          "contractVersion": "MVP-C01-draft.1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "proposalId": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "proposalId": "sample",
+            "state": "declined"
+          }
+        }
+      }
+    },
+    {
+      "id": "DeclineTransfer-extra-arg",
+      "valid": false,
+      "value": {
+        "operation": "DeclineTransfer",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "proposalId": "sample",
+            "unexpected": true
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "proposalId": "sample",
+            "state": "declined"
+          }
+        }
+      }
+    },
+    {
+      "id": "DeclineTransfer-mixed-response",
+      "valid": false,
+      "value": {
+        "operation": "DeclineTransfer",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "proposalId": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "proposalId": "sample",
+            "state": "declined"
+          },
+          "error": {
+            "code": "NOT_AVAILABLE"
+          }
+        }
+      }
+    },
+    {
+      "id": "DeclineTransfer-error-shape",
+      "valid": true,
+      "value": {
+        "operation": "DeclineTransfer",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "proposalId": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "error": {
+            "code": "NOT_AVAILABLE"
+          }
+        }
+      }
+    },
+    {
+      "id": "ListMyInvitations-shape",
+      "valid": true,
+      "value": {
+        "operation": "ListMyInvitations",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "cursor": "sample",
+            "limit": 1
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "items": [],
+            "nextCursor": "sample"
+          }
+        }
+      }
+    },
+    {
+      "id": "ListMyInvitations-wrong-version",
+      "valid": false,
+      "value": {
+        "operation": "ListMyInvitations",
+        "request": {
+          "contractVersion": "MVP-C01-draft.1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "cursor": "sample",
+            "limit": 1
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "items": [],
+            "nextCursor": "sample"
+          }
+        }
+      }
+    },
+    {
+      "id": "ListMyInvitations-extra-arg",
+      "valid": false,
+      "value": {
+        "operation": "ListMyInvitations",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "cursor": "sample",
+            "limit": 1,
+            "unexpected": true
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "items": [],
+            "nextCursor": "sample"
+          }
+        }
+      }
+    },
+    {
+      "id": "ListMyInvitations-mixed-response",
+      "valid": false,
+      "value": {
+        "operation": "ListMyInvitations",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "cursor": "sample",
+            "limit": 1
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "items": [],
+            "nextCursor": "sample"
+          },
+          "error": {
+            "code": "NOT_AVAILABLE"
+          }
+        }
+      }
+    },
+    {
+      "id": "ListMyInvitations-error-shape",
+      "valid": true,
+      "value": {
+        "operation": "ListMyInvitations",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "cursor": "sample",
+            "limit": 1
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "error": {
+            "code": "NOT_AVAILABLE"
+          }
+        }
+      }
+    },
+    {
+      "id": "ReplaceInviteCredential-shape",
+      "valid": true,
+      "value": {
+        "operation": "ReplaceInviteCredential",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "inviteId": "sample",
+            "expectedGeneration": 1
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "inviteId": "sample",
+            "generation": 1,
+            "credential": {
+              "token": "sample",
+              "expiresAt": "2026-12-13T00:00:00.000Z"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "ReplaceInviteCredential-wrong-version",
+      "valid": false,
+      "value": {
+        "operation": "ReplaceInviteCredential",
+        "request": {
+          "contractVersion": "MVP-C01-draft.1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "inviteId": "sample",
+            "expectedGeneration": 1
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "inviteId": "sample",
+            "generation": 1,
+            "credential": {
+              "token": "sample",
+              "expiresAt": "2026-12-13T00:00:00.000Z"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "ReplaceInviteCredential-extra-arg",
+      "valid": false,
+      "value": {
+        "operation": "ReplaceInviteCredential",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "inviteId": "sample",
+            "expectedGeneration": 1,
+            "unexpected": true
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "inviteId": "sample",
+            "generation": 1,
+            "credential": {
+              "token": "sample",
+              "expiresAt": "2026-12-13T00:00:00.000Z"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "ReplaceInviteCredential-mixed-response",
+      "valid": false,
+      "value": {
+        "operation": "ReplaceInviteCredential",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "inviteId": "sample",
+            "expectedGeneration": 1
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "inviteId": "sample",
+            "generation": 1,
+            "credential": {
+              "token": "sample",
+              "expiresAt": "2026-12-13T00:00:00.000Z"
+            }
+          },
+          "error": {
+            "code": "NOT_AVAILABLE"
+          }
+        }
+      }
+    },
+    {
+      "id": "ReplaceInviteCredential-error-shape",
+      "valid": true,
+      "value": {
+        "operation": "ReplaceInviteCredential",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "inviteId": "sample",
+            "expectedGeneration": 1
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "error": {
+            "code": "NOT_AVAILABLE"
+          }
+        }
+      }
+    },
+    {
+      "id": "ListMyControlledWorks-shape",
+      "valid": true,
+      "value": {
+        "operation": "ListMyControlledWorks",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "cursor": "sample",
+            "limit": 1
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "items": [],
+            "nextCursor": "sample"
+          }
+        }
+      }
+    },
+    {
+      "id": "ListMyControlledWorks-wrong-version",
+      "valid": false,
+      "value": {
+        "operation": "ListMyControlledWorks",
+        "request": {
+          "contractVersion": "MVP-C01-draft.1",
+          "requestId": "sample",
+          "args": {
+            "cursor": "sample",
+            "limit": 1
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "items": [],
+            "nextCursor": "sample"
+          }
+        }
+      }
+    },
+    {
+      "id": "ListMyControlledWorks-extra-arg",
+      "valid": false,
+      "value": {
+        "operation": "ListMyControlledWorks",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "cursor": "sample",
+            "limit": 1,
+            "unexpected": true
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "items": [],
+            "nextCursor": "sample"
+          }
+        }
+      }
+    },
+    {
+      "id": "ListMyControlledWorks-mixed-response",
+      "valid": false,
+      "value": {
+        "operation": "ListMyControlledWorks",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "cursor": "sample",
+            "limit": 1
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "items": [],
+            "nextCursor": "sample"
+          },
+          "error": {
+            "code": "NOT_AVAILABLE"
+          }
+        }
+      }
+    },
+    {
+      "id": "ListMyControlledWorks-error-shape",
+      "valid": true,
+      "value": {
+        "operation": "ListMyControlledWorks",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "cursor": "sample",
+            "limit": 1
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "error": {
+            "code": "NOT_AVAILABLE"
+          }
+        }
+      }
+    },
+    {
+      "id": "WithdrawMyWork-shape",
+      "valid": true,
+      "value": {
+        "operation": "WithdrawMyWork",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "operationId": "sample",
+            "workId": "sample",
+            "expectedRevision": 1
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "operationId": "sample",
+            "workId": "sample",
+            "state": "withdrawn"
+          }
+        }
+      }
+    },
+    {
+      "id": "WithdrawMyWork-wrong-version",
+      "valid": false,
+      "value": {
+        "operation": "WithdrawMyWork",
+        "request": {
+          "contractVersion": "MVP-C01-draft.1",
+          "requestId": "sample",
+          "args": {
+            "operationId": "sample",
+            "workId": "sample",
+            "expectedRevision": 1
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "operationId": "sample",
+            "workId": "sample",
+            "state": "withdrawn"
+          }
+        }
+      }
+    },
+    {
+      "id": "WithdrawMyWork-extra-arg",
+      "valid": false,
+      "value": {
+        "operation": "WithdrawMyWork",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "operationId": "sample",
+            "workId": "sample",
+            "expectedRevision": 1,
+            "unexpected": true
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "operationId": "sample",
+            "workId": "sample",
+            "state": "withdrawn"
+          }
+        }
+      }
+    },
+    {
+      "id": "WithdrawMyWork-mixed-response",
+      "valid": false,
+      "value": {
+        "operation": "WithdrawMyWork",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "operationId": "sample",
+            "workId": "sample",
+            "expectedRevision": 1
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "operationId": "sample",
+            "workId": "sample",
+            "state": "withdrawn"
+          },
+          "error": {
+            "code": "NOT_AVAILABLE"
+          }
+        }
+      }
+    },
+    {
+      "id": "WithdrawMyWork-error-shape",
+      "valid": true,
+      "value": {
+        "operation": "WithdrawMyWork",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "operationId": "sample",
+            "workId": "sample",
+            "expectedRevision": 1
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "error": {
+            "code": "NOT_AVAILABLE"
+          }
+        }
+      }
+    },
+    {
+      "id": "RequestAccountDeletion-shape",
+      "valid": true,
+      "value": {
+        "operation": "RequestAccountDeletion",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "operationId": "sample",
+            "confirmed": true
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "operationId": "sample",
+            "state": "deleting"
+          }
+        }
+      }
+    },
+    {
+      "id": "RequestAccountDeletion-wrong-version",
+      "valid": false,
+      "value": {
+        "operation": "RequestAccountDeletion",
+        "request": {
+          "contractVersion": "MVP-C01-draft.1",
+          "requestId": "sample",
+          "args": {
+            "operationId": "sample",
+            "confirmed": true
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "operationId": "sample",
+            "state": "deleting"
+          }
+        }
+      }
+    },
+    {
+      "id": "RequestAccountDeletion-extra-arg",
+      "valid": false,
+      "value": {
+        "operation": "RequestAccountDeletion",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "operationId": "sample",
+            "confirmed": true,
+            "unexpected": true
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "operationId": "sample",
+            "state": "deleting"
+          }
+        }
+      }
+    },
+    {
+      "id": "RequestAccountDeletion-mixed-response",
+      "valid": false,
+      "value": {
+        "operation": "RequestAccountDeletion",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "operationId": "sample",
+            "confirmed": true
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "operationId": "sample",
+            "state": "deleting"
+          },
+          "error": {
+            "code": "NOT_AVAILABLE"
+          }
+        }
+      }
+    },
+    {
+      "id": "RequestAccountDeletion-error-shape",
+      "valid": true,
+      "value": {
+        "operation": "RequestAccountDeletion",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "operationId": "sample",
+            "confirmed": true
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "error": {
+            "code": "NOT_AVAILABLE"
+          }
+        }
+      }
+    },
+    {
+      "id": "GetAccountDeletionStatus-shape",
+      "valid": true,
+      "value": {
+        "operation": "GetAccountDeletionStatus",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "deletionOperationId": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "deletionOperationId": "sample",
+            "state": "deleting",
+            "cleanupState": "pending"
+          }
+        }
+      }
+    },
+    {
+      "id": "GetAccountDeletionStatus-wrong-version",
+      "valid": false,
+      "value": {
+        "operation": "GetAccountDeletionStatus",
+        "request": {
+          "contractVersion": "MVP-C01-draft.1",
+          "requestId": "sample",
+          "args": {
+            "deletionOperationId": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "deletionOperationId": "sample",
+            "state": "deleting",
+            "cleanupState": "pending"
+          }
+        }
+      }
+    },
+    {
+      "id": "GetAccountDeletionStatus-extra-arg",
+      "valid": false,
+      "value": {
+        "operation": "GetAccountDeletionStatus",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "deletionOperationId": "sample",
+            "unexpected": true
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "deletionOperationId": "sample",
+            "state": "deleting",
+            "cleanupState": "pending"
+          }
+        }
+      }
+    },
+    {
+      "id": "GetAccountDeletionStatus-mixed-response",
+      "valid": false,
+      "value": {
+        "operation": "GetAccountDeletionStatus",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "deletionOperationId": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "deletionOperationId": "sample",
+            "state": "deleting",
+            "cleanupState": "pending"
+          },
+          "error": {
+            "code": "NOT_AVAILABLE"
+          }
+        }
+      }
+    },
+    {
+      "id": "GetAccountDeletionStatus-error-shape",
+      "valid": true,
+      "value": {
+        "operation": "GetAccountDeletionStatus",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "deletionOperationId": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "error": {
+            "code": "NOT_AVAILABLE"
+          }
+        }
+      }
+    },
+    {
+      "id": "Resolve-unknown-retry-same",
+      "valid": true,
+      "value": {
+        "operation": "ResolveOperation",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "operationId": "sample",
+            "originalOperation": "PublishPost",
+            "originalContractVersion": "NCK-C10-G5-wire.R1",
+            "groupId": "sample",
+            "membershipEpoch": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "operationId": "sample",
+            "originalOperation": "PublishPost",
+            "outcomeKnowledge": "UNKNOWN",
+            "terminalReason": "NONE",
+            "retryDisposition": "SAME_INTENT_SAFE",
+            "resultDisclosure": "MINIMAL_ACTOR_ONLY"
+          }
+        }
+      }
+    },
+    {
+      "id": "Resolve-unknown-new-intent",
+      "valid": false,
+      "value": {
+        "operation": "ResolveOperation",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "operationId": "sample",
+            "originalOperation": "PublishPost",
+            "originalContractVersion": "NCK-C10-G5-wire.R1",
+            "groupId": "sample",
+            "membershipEpoch": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "operationId": "sample",
+            "originalOperation": "PublishPost",
+            "outcomeKnowledge": "UNKNOWN",
+            "terminalReason": "NONE",
+            "retryDisposition": "NEW_INTENT_REQUIRED",
+            "resultDisclosure": "MINIMAL_ACTOR_ONLY"
+          }
+        }
+      }
+    },
+    {
+      "id": "Resolve-sealed",
+      "valid": true,
+      "value": {
+        "operation": "ResolveOperation",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "operationId": "sample",
+            "originalOperation": "PublishPost",
+            "originalContractVersion": "NCK-C10-G5-wire.R1",
+            "groupId": "sample",
+            "membershipEpoch": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "operationId": "sample",
+            "originalOperation": "PublishPost",
+            "outcomeKnowledge": "NO_EFFECT_PROVEN",
+            "terminalReason": "CANCELLED_BEFORE_EFFECT",
+            "retryDisposition": "NEW_INTENT_REQUIRED",
+            "resultDisclosure": "MINIMAL_ACTOR_ONLY"
+          }
+        }
+      }
+    },
+    {
+      "id": "Resolve-sealed-no-reason",
+      "valid": false,
+      "value": {
+        "operation": "ResolveOperation",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "operationId": "sample",
+            "originalOperation": "PublishPost",
+            "originalContractVersion": "NCK-C10-G5-wire.R1",
+            "groupId": "sample",
+            "membershipEpoch": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "operationId": "sample",
+            "originalOperation": "PublishPost",
+            "outcomeKnowledge": "NO_EFFECT_PROVEN",
+            "terminalReason": "NONE",
+            "retryDisposition": "NEW_INTENT_REQUIRED",
+            "resultDisclosure": "MINIMAL_ACTOR_ONLY"
+          }
+        }
+      }
+    },
+    {
+      "id": "Resolve-committed-retry",
+      "valid": false,
+      "value": {
+        "operation": "ResolveOperation",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "operationId": "sample",
+            "originalOperation": "PublishPost",
+            "originalContractVersion": "NCK-C10-G5-wire.R1",
+            "groupId": "sample",
+            "membershipEpoch": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "operationId": "sample",
+            "originalOperation": "PublishPost",
+            "outcomeKnowledge": "COMMITTED",
+            "terminalReason": "NONE",
+            "retryDisposition": "SAME_INTENT_SAFE",
+            "resultDisclosure": "MINIMAL_ACTOR_ONLY"
+          }
+        }
+      }
+    },
+    {
+      "id": "Resolve-secret-leak",
+      "valid": false,
+      "value": {
+        "operation": "ResolveOperation",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "operationId": "sample",
+            "originalOperation": "PublishPost",
+            "originalContractVersion": "NCK-C10-G5-wire.R1",
+            "groupId": "sample",
+            "membershipEpoch": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "operationId": "sample",
+            "originalOperation": "PublishPost",
+            "outcomeKnowledge": "COMMITTED",
+            "terminalReason": "NONE",
+            "retryDisposition": "NOT_RETRYABLE",
+            "resultDisclosure": "MINIMAL_ACTOR_ONLY",
+            "token": "secret"
+          }
+        }
+      }
+    },
+    {
+      "id": "Resolve-none-disclosure",
+      "valid": false,
+      "value": {
+        "operation": "ResolveOperation",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "operationId": "sample",
+            "originalOperation": "PublishPost",
+            "originalContractVersion": "NCK-C10-G5-wire.R1",
+            "groupId": "sample",
+            "membershipEpoch": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "operationId": "sample",
+            "originalOperation": "PublishPost",
+            "outcomeKnowledge": "COMMITTED",
+            "terminalReason": "NONE",
+            "retryDisposition": "NOT_RETRYABLE",
+            "resultDisclosure": "NONE"
+          }
+        }
+      }
+    },
+    {
+      "id": "Resolve-half-scope",
+      "valid": false,
+      "value": {
+        "operation": "ResolveOperation",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "operationId": "sample",
+            "originalOperation": "PublishPost",
+            "originalContractVersion": "NCK-C10-G5-wire.R1",
+            "groupId": "sample",
+            "membershipEpoch": null
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "operationId": "sample",
+            "originalOperation": "PublishPost",
+            "outcomeKnowledge": "COMMITTED",
+            "terminalReason": "NONE",
+            "retryDisposition": "NOT_RETRYABLE",
+            "resultDisclosure": "MINIMAL_ACTOR_ONLY"
+          }
+        }
+      }
+    },
+    {
+      "id": "SealPublication-semantic-shape-negative",
+      "valid": false,
+      "value": {
+        "operation": "SealPublication",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "originalContractVersion": "NCK-C10-G5-wire.R1",
+            "originalPublishOperationId": "sample",
+            "kind": "PHOTO",
+            "mediaId": "sample",
+            "confirmed": true
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "operationId": "sample",
+            "originalOperation": "CreateGroup",
+            "outcomeKnowledge": "COMMITTED",
+            "terminalReason": "NONE",
+            "retryDisposition": "NOT_RETRYABLE",
+            "resultDisclosure": "MINIMAL_ACTOR_ONLY"
+          }
+        }
+      }
+    },
+    {
+      "id": "GetAccountDeletionStatus-semantic-shape-negative",
+      "valid": false,
+      "value": {
+        "operation": "GetAccountDeletionStatus",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "deletionOperationId": "sample"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "deletionOperationId": "sample",
+            "state": "deleting",
+            "cleanupState": "verified_complete"
+          }
+        }
+      }
+    },
+    {
+      "id": "RecoverUpload-semantic-shape-negative",
+      "valid": false,
+      "value": {
+        "operation": "RecoverUpload",
+        "request": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "args": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "mediaId": "sample",
+            "expectedGeneration": 1,
+            "contentType": "image/jpeg",
+            "byteLength": 1,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        },
+        "response": {
+          "contractVersion": "NCK-C10-G5-wire.R1",
+          "requestId": "sample",
+          "data": {
+            "groupId": "sample",
+            "membershipEpoch": "sample",
+            "operationId": "sample",
+            "mediaId": "sample",
+            "generation": 1,
+            "state": "verified",
+            "credential": {
+              "uploadRef": "sample",
+              "expiresAt": "2026-12-13T00:00:00.000Z"
+            }
+          }
+        }
+      }
+    }
+  ]
+}
