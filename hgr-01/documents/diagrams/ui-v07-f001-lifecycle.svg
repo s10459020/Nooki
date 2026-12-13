@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="800" viewBox="0 0 1500 800" role="img" aria-labelledby="title desc">
+<title id="title">UI-V07 F001 draft lifecycle</title><desc id="desc">Nooki F-06 engineering diagram. Neutral structural diagram only; not App brand styling.</desc>
+<defs>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#64748b"/></marker>
+  <style>
+    text { font-family: "Noto Sans CJK TC","Microsoft JhengHei",sans-serif; fill:#1f2937; }
+    .title { font-size:28px; font-weight:700; }
+    .subtitle { font-size:15px; fill:#475569; }
+    .box { fill:#f8fafc; stroke:#64748b; stroke-width:2; rx:12; }
+    .baseline { fill:#eff6ff; stroke:#3b82f6; stroke-width:2; rx:12; }
+    .future { fill:#f8fafc; stroke:#94a3b8; stroke-width:2; stroke-dasharray:7 5; rx:12; }
+    .warning { fill:#fffbeb; stroke:#d97706; stroke-width:2; rx:12; }
+    .text { font-size:18px; font-weight:600; }
+    .small { font-size:14px; fill:#475569; }
+    .line { stroke:#64748b; stroke-width:2; fill:none; marker-end:url(#arrow); }
+    .dashed { stroke:#94a3b8; stroke-width:2; fill:none; stroke-dasharray:7 5; marker-end:url(#arrow); }
+    .divider { stroke:#cbd5e1; stroke-width:1.5; }
+  </style>
+</defs>
+<rect x="0" y="0" width="1500" height="800" fill="#ffffff"/>
+<text class="title" x="55" y="55">UI-V07｜F001 畫板草稿與作者權利生命週期</text><text class="subtitle" x="55" y="84">繼承義務保留；此圖描述 UI 可見狀態，不代表後端契約或實作已驗證。</text><rect class="baseline" x="50" y="180" width="210" height="100" rx="12"/><text class="text" x="155.0" y="230.0" text-anchor="middle">畫板編輯</text><rect class="baseline" x="330" y="180" width="210" height="100" rx="12"/><text class="text" x="435.0" y="230.0" text-anchor="middle">本機自動保存</text><rect class="baseline" x="610" y="180" width="210" height="100" rx="12"/><text class="text" x="715.0" y="230.0" text-anchor="middle">預覽／確認群組</text><rect class="baseline" x="890" y="180" width="210" height="100" rx="12"/><text class="text" x="995.0" y="230.0" text-anchor="middle">提交原操作</text><path class="line" d="M260 230 H330"/><path class="line" d="M540 230 H610"/><path class="line" d="M820 230 H890"/><rect class="baseline" x="1190" y="100" width="230" height="100" rx="12"/><text class="text" x="1305.0" y="137.0" text-anchor="middle">可信成功</text><text class="text" x="1305.0" y="163.0" text-anchor="middle">清除草稿</text><rect class="warning" x="1190" y="250" width="230" height="100" rx="12"/><text class="text" x="1305.0" y="287.0" text-anchor="middle">已知失敗</text><text class="text" x="1305.0" y="313.0" text-anchor="middle">保留草稿</text><rect class="warning" x="1190" y="400" width="230" height="100" rx="12"/><text class="text" x="1305.0" y="437.0" text-anchor="middle">未知結果</text><text class="text" x="1305.0" y="463.0" text-anchor="middle">保留草稿／查原操作</text><path class="line" d="M1100 230 H1150 V150 H1190"/><path class="line" d="M1150 230 V300 H1190"/><path class="line" d="M1150 300 V450 H1190"/><text class="small" x="1150" y="125" text-anchor="middle">分流</text><rect class="future" x="80" y="560" width="400" height="110" rx="12"/><text class="text" x="280.0" y="602.0" text-anchor="middle">離群／解散後</text><text class="text" x="280.0" y="628.0" text-anchor="middle">作者專屬管理入口</text><rect class="future" x="590" y="560" width="400" height="110" rx="12"/><text class="text" x="790.0" y="602.0" text-anchor="middle">只列本人仍可管理作品</text><text class="text" x="790.0" y="628.0" text-anchor="middle">不得取得群組一般歷史</text><path class="dashed" d="M280 560 V520 H790 V280"/><path class="dashed" d="M480 615 H590"/><text class="small" x="800" y="735" text-anchor="middle">帳號刪除另走帳號生命週期；F001-OBL-06 撤回本人作品且不得影響其他作者。</text>
+</svg>
