@@ -1,0 +1,603 @@
+{
+  "version": "L3-R1",
+  "title": "Nooki 雙層閱讀模型與內容責任",
+  "purpose": "讓一般讀者不依賴內部工程背景即可理解 Nooki；同時讓工程讀者能沿入口找到責任邊界、設計細節及權威文件。",
+  "principles": [
+    "雙層是閱讀深度，不是兩份互相複製的網站內容，也不強制加入切換按鈕。",
+    "一般閱讀以產品目的、使用情境、功能行為、權利及目前範圍為主；不要求理解架構名詞、識別碼或內部工程流程。",
+    "工程閱讀在一般語意之上增加責任、資料權威、狀態、交換、依賴、限制與未決事項；正式細節回到 HGR-01 權威文件。",
+    "前兩頁（產品、功能）必須足以讓一般讀者理解整個產品；前端、後端及 HGR-01 是工程深化路徑，不是一般讀者的必要前置。",
+    "每一項內容只設一個主要歸屬；跨頁重複只允許因讀者問題不同而作必要摘要。",
+    "已核可共同產品方向、首階段工程基線、後續方向、設計候選、實作及驗證必須分開表述。",
+    "不得把 HGR-01、Feature ID、內部版本、工具或協作流程當成一般讀者理解產品的前置知識."
+  ],
+  "layers": {
+    "general": {
+      "name": "一般閱讀",
+      "goal": "讀者能用自己的話說明 Nooki 為誰而做、如何使用、主要能力、內容權利、首階段範圍及尚未提供的內容。",
+      "entryPages": [
+        "index.html",
+        "functions.html"
+      ],
+      "languageRules": [
+        "先說使用者看得到的行為與結果，再說抽象概念。",
+        "首次出現 Widget 時解釋為手機桌面上的小工具。",
+        "不使用未解釋的縮寫、工程代號、資料表、API、交易、Schema 或版本識別。",
+        "用「目前共同方向」「首階段先完成」「後續方向」「尚待釐清」等一般語言呈現狀態。"
+      ],
+      "completionQuestions": [
+        "Nooki 是什麼、服務哪些人？",
+        "它如何讓熟悉的人自然看見彼此？",
+        "小窩、貼文、留言、心情與每日主題各代表什麼？",
+        "誰能看見內容，作者與成員各有哪些權利？",
+        "第一階段先完成什麼，哪些不是第一階段？"
+      ]
+    },
+    "engineering": {
+      "name": "工程閱讀",
+      "goal": "讀者能理解前端、後端及跨層責任，辨識候選與採用狀態，並找到正式需求、設計契約與證據。",
+      "entryPages": [
+        "functions.html",
+        "frontend.html",
+        "backend.html",
+        "hgr-01/"
+      ],
+      "languageRules": [
+        "保留正式識別、型別、契約、狀態及技術名詞。",
+        "首次使用專業概念時提供中文目的、責任及上下游關係。",
+        "每項候選、未決、採用、實作與驗證狀態必須分開。",
+        "網站內容只作閱讀投影；正式需求、設計、契約及證據回到 HGR-01。"
+      ],
+      "completionQuestions": [
+        "每項能力由哪個領域負責？",
+        "前端、後端及外部服務如何交換資訊？",
+        "資料權威、授權、狀態與生命週期如何維持一致？",
+        "哪些內容是候選、已採用、已實作或已驗證？",
+        "要查核某項設計時，應閱讀哪份權威文件？"
+      ]
+    }
+  },
+  "paths": {
+    "general-product-understanding": [
+      {
+        "page": "index.html",
+        "sections": [
+          "hero",
+          "purpose",
+          "value",
+          "first-release",
+          "future",
+          "scenarios",
+          "boundaries",
+          "status"
+        ]
+      },
+      {
+        "page": "functions.html",
+        "sections": [
+          "overview",
+          "group",
+          "content",
+          "interaction",
+          "views",
+          "rights",
+          "scope"
+        ]
+      }
+    ],
+    "engineering-understanding": [
+      {
+        "page": "index.html",
+        "sections": [
+          "purpose",
+          "first-release",
+          "status"
+        ]
+      },
+      {
+        "page": "functions.html",
+        "sections": [
+          "group",
+          "content",
+          "rights",
+          "scope",
+          "feature-obligations"
+        ]
+      },
+      {
+        "page": "frontend.html",
+        "sections": [
+          "overview",
+          "boundary",
+          "app",
+          "screen-rules",
+          "shared",
+          "widget",
+          "state",
+          "extensions",
+          "visual-system",
+          "journey"
+        ]
+      },
+      {
+        "page": "backend.html",
+        "sections": [
+          "overview",
+          "system",
+          "data",
+          "services",
+          "interfaces",
+          "publication-flow",
+          "security",
+          "operations",
+          "data-lifecycle",
+          "architecture-status"
+        ]
+      },
+      {
+        "page": "hgr-01/",
+        "role": "權威工程文件、原件與證據入口"
+      }
+    ]
+  },
+  "pages": {
+    "index.html": {
+      "primaryLayer": "general",
+      "secondaryLayer": null,
+      "question": "Nooki 是什麼，為什麼熟悉的人會想使用它？",
+      "readerOutcome": "一般讀者理解產品目的、陪伴方式、主要能力、邊界及目前發展範圍。",
+      "authorityRefs": [
+        "共同產品認知.md",
+        "hgr-01/review-documents/PRD.md"
+      ],
+      "sectionOrder": [
+        "hero",
+        "purpose",
+        "value",
+        "first-release",
+        "future",
+        "boundaries",
+        "status",
+        "scenarios"
+      ],
+      "sections": {
+        "hero": {
+          "layer": "general",
+          "purpose": "讓第一次接觸的人立即知道 Nooki 是什麼。",
+          "readerQuestion": "Nooki 是什麼？",
+          "authorityRefs": [
+            "共同產品認知.md",
+            "hgr-01/review-documents/PRD.md"
+          ]
+        },
+        "purpose": {
+          "layer": "general",
+          "purpose": "說明熟人群組、陪伴及低負擔的產品目的。",
+          "readerQuestion": "Nooki 為什麼存在？",
+          "authorityRefs": [
+            "共同產品認知.md",
+            "hgr-01/review-documents/PRD.md"
+          ]
+        },
+        "value": {
+          "layer": "general",
+          "purpose": "界定自願分享、無打卡與不量化互動的價值。",
+          "readerQuestion": "它和一般社群有何不同？",
+          "authorityRefs": [
+            "共同產品認知.md",
+            "hgr-01/review-documents/PRD.md"
+          ]
+        },
+        "first-release": {
+          "layer": "general",
+          "purpose": "說明首階段實際要先完成的體驗，不混同全部願景。",
+          "readerQuestion": "第一階段先做到什麼？",
+          "authorityRefs": [
+            "共同產品認知.md",
+            "hgr-01/review-documents/PRD.md"
+          ]
+        },
+        "future": {
+          "layer": "general",
+          "purpose": "說明共同產品方向中的心情、每日主題與多媒體表達。",
+          "readerQuestion": "未來還能怎麼分享？",
+          "authorityRefs": [
+            "共同產品認知.md",
+            "hgr-01/review-documents/PRD.md"
+          ]
+        },
+        "boundaries": {
+          "layer": "general",
+          "purpose": "說明私人群組範圍、內容權利及明確排除項目。",
+          "readerQuestion": "哪些事情不會發生？",
+          "authorityRefs": [
+            "共同產品認知.md",
+            "hgr-01/review-documents/PRD.md"
+          ]
+        },
+        "status": {
+          "layer": "general",
+          "purpose": "說明產品尚未推出及首階段工程基線。",
+          "readerQuestion": "目前進展到哪裡？",
+          "authorityRefs": [
+            "共同產品認知.md",
+            "hgr-01/review-documents/PRD.md"
+          ]
+        },
+        "scenarios": {
+          "layer": "general",
+          "purpose": "以生活情境串起分享、看見與共同回憶。",
+          "readerQuestion": "實際使用時會是什麼感覺？",
+          "authorityRefs": [
+            "共同產品認知.md",
+            "hgr-01/review-documents/PRD.md"
+          ]
+        }
+      }
+    },
+    "functions.html": {
+      "primaryLayer": "general",
+      "secondaryLayer": "engineering",
+      "question": "群組成員能做什麼，內容及權利如何區分？",
+      "readerOutcome": "一般讀者理解小窩、內容、互動、檢視與權利；工程讀者可追溯既有功能責任。",
+      "authorityRefs": [
+        "共同產品認知.md",
+        "hgr-01/review-documents/PRD.md",
+        "hgr-01/review-documents/SRS.md"
+      ],
+      "sectionOrder": [
+        "overview",
+        "group",
+        "content",
+        "interaction",
+        "views",
+        "rights",
+        "scope",
+        "feature-obligations"
+      ],
+      "sections": {
+        "overview": {
+          "layer": "general",
+          "purpose": "建立功能全貌及各功能按範圍、內容與權利組織的概念。",
+          "readerQuestion": "Nooki 有哪些主要能力？",
+          "authorityRefs": [
+            "共同產品認知.md",
+            "hgr-01/review-documents/PRD.md",
+            "hgr-01/review-documents/SRS.md"
+          ]
+        },
+        "group": {
+          "layer": "general",
+          "purpose": "解釋一群組一小窩、帳號、成員資格及邀請治理。",
+          "readerQuestion": "誰可以進入小窩？",
+          "authorityRefs": [
+            "共同產品認知.md",
+            "hgr-01/review-documents/PRD.md",
+            "hgr-01/review-documents/SRS.md"
+          ]
+        },
+        "content": {
+          "layer": "general",
+          "purpose": "解釋生活貼文、心情、每日主題與媒體的差異。",
+          "readerQuestion": "不同內容有何不同？",
+          "authorityRefs": [
+            "共同產品認知.md",
+            "hgr-01/review-documents/PRD.md",
+            "hgr-01/review-documents/SRS.md"
+          ]
+        },
+        "interaction": {
+          "layer": "general",
+          "purpose": "解釋留言、創作及內容依附關係。",
+          "readerQuestion": "成員如何回應彼此？",
+          "authorityRefs": [
+            "共同產品認知.md",
+            "hgr-01/review-documents/PRD.md",
+            "hgr-01/review-documents/SRS.md"
+          ]
+        },
+        "views": {
+          "layer": "general",
+          "purpose": "說明生活集、心情日曆、成員個人版與 Widget 的用途。",
+          "readerQuestion": "從哪裡查看內容？",
+          "authorityRefs": [
+            "共同產品認知.md",
+            "hgr-01/review-documents/PRD.md",
+            "hgr-01/review-documents/SRS.md"
+          ]
+        },
+        "rights": {
+          "layer": "general",
+          "purpose": "說明隱藏、撤回、到期、退出及刪帳的不同結果。",
+          "readerQuestion": "內容由誰管理？",
+          "authorityRefs": [
+            "共同產品認知.md",
+            "hgr-01/review-documents/PRD.md",
+            "hgr-01/review-documents/SRS.md"
+          ]
+        },
+        "scope": {
+          "layer": "general",
+          "purpose": "區分首階段工程範圍、共同產品方向及探索方向。",
+          "readerQuestion": "哪些能力先做、哪些之後再做？",
+          "authorityRefs": [
+            "共同產品認知.md",
+            "hgr-01/review-documents/PRD.md",
+            "hgr-01/review-documents/SRS.md"
+          ]
+        },
+        "feature-obligations": {
+          "layer": "engineering",
+          "purpose": "說明已確認畫板能力的繼承責任及工程追溯入口。",
+          "readerQuestion": "後續推出如何保留既有作品責任？",
+          "authorityRefs": [
+            "共同產品認知.md",
+            "hgr-01/review-documents/PRD.md",
+            "hgr-01/review-documents/SRS.md"
+          ]
+        }
+      }
+    },
+    "frontend.html": {
+      "primaryLayer": "engineering",
+      "secondaryLayer": "general-summary",
+      "question": "使用者如何透過 App 與 Widget 完成操作？",
+      "readerOutcome": "工程讀者理解前端資訊架構、操作旅程、狀態與共用責任；一般讀者可只讀開頭摘要。",
+      "authorityRefs": [
+        "hgr-01/review-documents/UI.md",
+        "hgr-01/review-documents/ICD.md",
+        "hgr-01/review-documents/SRS.md"
+      ],
+      "sectionOrder": [
+        "overview",
+        "boundary",
+        "app",
+        "screen-rules",
+        "shared",
+        "widget",
+        "state",
+        "extensions",
+        "visual-system",
+        "journey"
+      ],
+      "sections": {
+        "overview": {
+          "layer": "both",
+          "purpose": "先以使用者角度解釋 App 與 Widget，再說明前端責任。",
+          "readerQuestion": "使用者透過哪些入口使用 Nooki？",
+          "authorityRefs": [
+            "hgr-01/review-documents/UI.md",
+            "hgr-01/review-documents/ICD.md",
+            "hgr-01/review-documents/SRS.md"
+          ]
+        },
+        "boundary": {
+          "layer": "engineering",
+          "purpose": "界定 App、Widget 與共用客戶端能力的責任邊界。",
+          "readerQuestion": "App 和 Widget 如何分工？",
+          "authorityRefs": [
+            "hgr-01/review-documents/UI.md",
+            "hgr-01/review-documents/ICD.md",
+            "hgr-01/review-documents/SRS.md"
+          ]
+        },
+        "app": {
+          "layer": "engineering",
+          "purpose": "呈現 App 的資訊架構及主要操作領域。",
+          "readerQuestion": "App 內有哪些操作？",
+          "authorityRefs": [
+            "hgr-01/review-documents/UI.md",
+            "hgr-01/review-documents/ICD.md",
+            "hgr-01/review-documents/SRS.md"
+          ]
+        },
+        "screen-rules": {
+          "layer": "engineering",
+          "purpose": "說明畫面資訊優先順序與操作回饋規則。",
+          "readerQuestion": "畫面如何呈現內容與狀態？",
+          "authorityRefs": [
+            "hgr-01/review-documents/UI.md",
+            "hgr-01/review-documents/ICD.md",
+            "hgr-01/review-documents/SRS.md"
+          ]
+        },
+        "shared": {
+          "layer": "engineering",
+          "purpose": "定義身分、群組範圍、讀取、寫入、媒體與同步的共用責任。",
+          "readerQuestion": "哪些規則必須共用？",
+          "authorityRefs": [
+            "hgr-01/review-documents/UI.md",
+            "hgr-01/review-documents/ICD.md",
+            "hgr-01/review-documents/SRS.md"
+          ]
+        },
+        "widget": {
+          "layer": "both",
+          "purpose": "說明 Widget 的獨立小窩綁定、最近活躍貼文及更新限制。",
+          "readerQuestion": "Widget 如何顯示群組近況？",
+          "authorityRefs": [
+            "hgr-01/review-documents/UI.md",
+            "hgr-01/review-documents/ICD.md",
+            "hgr-01/review-documents/SRS.md"
+          ]
+        },
+        "state": {
+          "layer": "engineering",
+          "purpose": "區分載入、空內容、發布成功、未知結果、失權及離線狀態。",
+          "readerQuestion": "操作結果如何被正確呈現？",
+          "authorityRefs": [
+            "hgr-01/review-documents/UI.md",
+            "hgr-01/review-documents/ICD.md",
+            "hgr-01/review-documents/SRS.md"
+          ]
+        },
+        "extensions": {
+          "layer": "engineering",
+          "purpose": "說明新增內容領域如何沿用必要能力而不強迫共用資料模型。",
+          "readerQuestion": "後續功能如何擴充？",
+          "authorityRefs": [
+            "hgr-01/review-documents/UI.md",
+            "hgr-01/review-documents/ICD.md",
+            "hgr-01/review-documents/SRS.md"
+          ]
+        },
+        "visual-system": {
+          "layer": "engineering",
+          "purpose": "定義品牌基礎、資訊層級及共用元件原則。",
+          "readerQuestion": "前端如何維持一致？",
+          "authorityRefs": [
+            "hgr-01/review-documents/UI.md",
+            "hgr-01/review-documents/ICD.md",
+            "hgr-01/review-documents/SRS.md"
+          ]
+        },
+        "journey": {
+          "layer": "engineering",
+          "purpose": "以端到端旅程連接畫面、群組範圍及操作結果。",
+          "readerQuestion": "使用者如何完成一次分享？",
+          "authorityRefs": [
+            "hgr-01/review-documents/UI.md",
+            "hgr-01/review-documents/ICD.md",
+            "hgr-01/review-documents/SRS.md"
+          ]
+        }
+      }
+    },
+    "backend.html": {
+      "primaryLayer": "engineering",
+      "secondaryLayer": "general-summary",
+      "question": "系統如何管理身分、權限、資料與可信操作結果？",
+      "readerOutcome": "工程讀者理解系統邊界、資料、服務、交換、安全與運行責任；一般讀者可只讀開頭摘要。",
+      "authorityRefs": [
+        "hgr-01/review-documents/SAD.md",
+        "hgr-01/review-documents/SDD-DDS.md",
+        "hgr-01/review-documents/ICD.md",
+        "hgr-01/review-documents/OPS.md"
+      ],
+      "sectionOrder": [
+        "overview",
+        "system",
+        "data",
+        "services",
+        "interfaces",
+        "publication-flow",
+        "security",
+        "operations",
+        "data-lifecycle",
+        "architecture-status"
+      ],
+      "sections": {
+        "overview": {
+          "layer": "both",
+          "purpose": "以一般語言說明後端如何確認身分、權限並管理資料，再引入工程責任。",
+          "readerQuestion": "系統如何讓分享安全且可靠？",
+          "authorityRefs": [
+            "hgr-01/review-documents/SAD.md",
+            "hgr-01/review-documents/SDD-DDS.md",
+            "hgr-01/review-documents/ICD.md",
+            "hgr-01/review-documents/OPS.md"
+          ]
+        },
+        "system": {
+          "layer": "engineering",
+          "purpose": "說明系統邊界、模組化服務候選及外部依賴。",
+          "readerQuestion": "系統由哪些部分組成？",
+          "authorityRefs": [
+            "hgr-01/review-documents/SAD.md",
+            "hgr-01/review-documents/SDD-DDS.md",
+            "hgr-01/review-documents/ICD.md",
+            "hgr-01/review-documents/OPS.md"
+          ]
+        },
+        "data": {
+          "layer": "engineering",
+          "purpose": "說明資料領域的權威、歸屬及主要寫入責任。",
+          "readerQuestion": "每種資料由誰負責？",
+          "authorityRefs": [
+            "hgr-01/review-documents/SAD.md",
+            "hgr-01/review-documents/SDD-DDS.md",
+            "hgr-01/review-documents/ICD.md",
+            "hgr-01/review-documents/OPS.md"
+          ]
+        },
+        "services": {
+          "layer": "engineering",
+          "purpose": "說明操作協調、領域規則與外部技術連接的分工。",
+          "readerQuestion": "服務內部如何分工？",
+          "authorityRefs": [
+            "hgr-01/review-documents/SAD.md",
+            "hgr-01/review-documents/SDD-DDS.md",
+            "hgr-01/review-documents/ICD.md",
+            "hgr-01/review-documents/OPS.md"
+          ]
+        },
+        "interfaces": {
+          "layer": "engineering",
+          "purpose": "說明前後端交換契約、請求、結果及錯誤語意。",
+          "readerQuestion": "前端如何與後端交換資料？",
+          "authorityRefs": [
+            "hgr-01/review-documents/SAD.md",
+            "hgr-01/review-documents/SDD-DDS.md",
+            "hgr-01/review-documents/ICD.md",
+            "hgr-01/review-documents/OPS.md"
+          ]
+        },
+        "publication-flow": {
+          "layer": "engineering",
+          "purpose": "說明媒體傳輸、貼文提交與結果查核的先後關係。",
+          "readerQuestion": "一次發布如何完成？",
+          "authorityRefs": [
+            "hgr-01/review-documents/SAD.md",
+            "hgr-01/review-documents/SDD-DDS.md",
+            "hgr-01/review-documents/ICD.md",
+            "hgr-01/review-documents/OPS.md"
+          ]
+        },
+        "security": {
+          "layer": "engineering",
+          "purpose": "說明可信身分、群組授權、媒體保護與狀態隔離。",
+          "readerQuestion": "如何避免跨群存取？",
+          "authorityRefs": [
+            "hgr-01/review-documents/SAD.md",
+            "hgr-01/review-documents/SDD-DDS.md",
+            "hgr-01/review-documents/ICD.md",
+            "hgr-01/review-documents/OPS.md"
+          ]
+        },
+        "operations": {
+          "layer": "engineering",
+          "purpose": "說明部署能力、環境、備份、恢復與技術候選。",
+          "readerQuestion": "系統如何部署與維護？",
+          "authorityRefs": [
+            "hgr-01/review-documents/SAD.md",
+            "hgr-01/review-documents/SDD-DDS.md",
+            "hgr-01/review-documents/ICD.md",
+            "hgr-01/review-documents/OPS.md"
+          ]
+        },
+        "data-lifecycle": {
+          "layer": "engineering",
+          "purpose": "區分發布、回應、隱藏、撤回、退出及媒體到期。",
+          "readerQuestion": "資料與權利如何經歷生命週期？",
+          "authorityRefs": [
+            "hgr-01/review-documents/SAD.md",
+            "hgr-01/review-documents/SDD-DDS.md",
+            "hgr-01/review-documents/ICD.md",
+            "hgr-01/review-documents/OPS.md"
+          ]
+        },
+        "architecture-status": {
+          "layer": "engineering",
+          "purpose": "區分必要能力、架構候選、未決選型及採用狀態。",
+          "readerQuestion": "哪些架構決策已確定？",
+          "authorityRefs": [
+            "hgr-01/review-documents/SAD.md",
+            "hgr-01/review-documents/SDD-DDS.md",
+            "hgr-01/review-documents/ICD.md",
+            "hgr-01/review-documents/OPS.md"
+          ]
+        }
+      }
+    }
+  }
+}
