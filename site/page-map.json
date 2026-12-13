@@ -1,6 +1,6 @@
 {
-  "version": "R8",
-  "baseline": "R7",
+  "version": "R9",
+  "baseline": "R8",
   "baselineBlobs": {
     "index.html": "7e5a94b27c2e29d968a8dc18323f82ce3622956c",
     "functions.html": "4baf289fbf0a9fff32d4fbe43f4ffa555a249821",
@@ -359,7 +359,8 @@
         "first-release",
         "future",
         "boundaries",
-        "status"
+        "status",
+        "scenarios"
       ]
     },
     "functions.html": {
@@ -373,7 +374,8 @@
         "interaction",
         "views",
         "rights",
-        "scope"
+        "scope",
+        "feature-obligations"
       ]
     },
     "frontend.html": {
@@ -388,7 +390,9 @@
         "shared",
         "widget",
         "state",
-        "extensions"
+        "extensions",
+        "visual-system",
+        "journey"
       ]
     },
     "backend.html": {
@@ -403,7 +407,9 @@
         "interfaces",
         "publication-flow",
         "security",
-        "operations"
+        "operations",
+        "data-lifecycle",
+        "architecture-status"
       ]
     }
   }
