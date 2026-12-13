@@ -39,7 +39,7 @@ if(review.snapshot!=="nooki-engineering-review-20261213"||review.documents.lengt
 output["hgr-01/catalog.json"]=catalogText;
 output["hgr-01/index.html"]=readFileSync(join(reviewRoot,"index.html"),"utf8");
 for(const d of review.documents){
- if(!/^[a-zA-Z0-9&_.-]+$/.test(d.name)||d.name==="."||d.name===".."||!["documents/","review-documents/"].some(prefix=>d.path===prefix+encodeURIComponent(d.name)))throw Error("review path "+d.name);
+ if(!/^[a-zA-Z0-9&_.-]+$/.test(d.name)||d.name==="."||d.name===".."||!["documents/","review-documents/"].some(prefix=>d.path===prefix+d.name))throw Error("review path "+d.name);
  const buf=readFileSync(join(reviewRoot,d.path));
  if(buf.length!==d.bytes||createHash("sha256").update(buf).digest("hex")!==d.sha256)throw Error("review digest "+d.name);
  output["hgr-01/"+d.path]=buf.toString("utf8");
