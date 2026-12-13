@@ -227,7 +227,7 @@ A test suite may pass while a requirement remains untested; a requirement may ha
 R2 established explicit requirement IDs, test designs for previously unmapped MVP/F001 obligations, and the row-per-requirement traceability matrix. R3 repairs reverse traceability, separates current 現行交換草案 tests from next-version candidate tests/evidence, and aligns the matrix/control-register references. All test cases remain design-only unless an Evidence ID explicitly records execution. R3 does not execute tests, approve product decisions, authorize deployment, or close 整體工程審查.
 
 ## 10. 設計反例與後續驗證（尚未執行）
-以下是既有 REQ／OPS-AC 的局部驗證設計，不新增正式 Task/Check 或 current 現行交換草案 測試覆蓋；G3 屬未共同採用候選。用於 G5 查充分性及後續授權工程，證據仍需登錄；本輪沒有真實產品測試。
+以下為需求與運行規格的補充驗證情境。這些情境仍屬設計，未納入現行交換契約測試，也未執行真實產品測試；其用途是指出整體審查後仍需驗證的工程責任。
 
 | 局部情境 | 相關需求/控制 | 可觀察 oracle／必要環境 |
 |---|---|---|
@@ -250,7 +250,7 @@ R2 established explicit requirement IDs, test designs for previously unmapped MV
 既有 Requirement Verification Matrix R3 與 Evidence Register R1 為歷史現行驗證責任來源，本節是待 G5 整合的候選設計增量，非新增證據或驗收認列。
 
 ## 11. C10-本輪整合設計候選｜候選測試追溯與證據界線
-Matrix R4 保留 48 REQ、原 verified_by/evidenced_by/validated_by、F001 義務及狀態，candidate_verified_by 增加下列具名設計情境。候選驗證情境 來源 NSD 權利與一致性設計候選 §8；G34-M1/M2/A1/A2/F1/F2/F3/P1/R1/O1～O6 即本文件 §10 的 15 情境（加前綴避免局部 ID 衝突）。全部為候選設計，非現行 現行交換草案 測試數、正式 Task/Check 或已通過產品測試；candidate_evidenced_by 原值不變，未把新的 shape 測試冒充領域證據。
+需求驗證矩陣保留需求、既有測試設計、證據及已確認功能義務；本節增加的 15 個情境僅為候選驗證設計，不代表現行交換契約測試數或已通過的產品測試。
 
 | ID | 具體情境與 oracle | 未來證據 |
 |---|---|---|
