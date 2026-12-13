@@ -1,12 +1,12 @@
 {
-  "version": "R8",
-  "baseline": "R7",
+  "version": "R9",
+  "baseline": "R8",
   "baselineBlobs": {
-    "index.html": "7e5a94b27c2e29d968a8dc18323f82ce3622956c",
-    "functions.html": "4baf289fbf0a9fff32d4fbe43f4ffa555a249821",
-    "frontend.html": "dc1ae8000d1a1cb8b0a41ef1abaad5b3749558b0",
-    "backend.html": "88c6b1a40615faa8707522c1be7cb2afc8045785",
-    "design.css": "78015de3826190231458b080f65cab5283b33e94"
+    "index.html": "fc9b1c6ee71eecfa7be2ae89b6a1bd2bc79393a8",
+    "functions.html": "c1b78707afb27158372e74508bc538b66018103a",
+    "frontend.html": "e1e029029b059d9e8d840d0657cb6c360c6f3977",
+    "backend.html": "ef7d71bf19375905b57038dd89494dcc635a3b5a",
+    "design.css": "43e1ea4ddc9b17253ae663913e25354034d590b4"
   },
   "contractHashes": {
     "mvp-contract.schema.json": "8bffa2e360c583c753e8658b070d5802758fdc48cc9c9455b28d1a0fe39275ed",
@@ -359,7 +359,8 @@
         "first-release",
         "future",
         "boundaries",
-        "status"
+        "status",
+        "scenarios"
       ]
     },
     "functions.html": {
@@ -373,7 +374,8 @@
         "interaction",
         "views",
         "rights",
-        "scope"
+        "scope",
+        "feature-obligations"
       ]
     },
     "frontend.html": {
@@ -388,7 +390,9 @@
         "shared",
         "widget",
         "state",
-        "extensions"
+        "extensions",
+        "visual-system",
+        "journey"
       ]
     },
     "backend.html": {
@@ -403,7 +407,9 @@
         "interfaces",
         "publication-flow",
         "security",
-        "operations"
+        "operations",
+        "data-lifecycle",
+        "architecture-status"
       ]
     }
   }
