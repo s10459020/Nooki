@@ -43,7 +43,7 @@ edge [color="#64748b", fontcolor="#334155", fontname="Noto Sans CJK TC", fontsiz
 
 以下型別索引直接由現有 JSON Schema 生成；`?` 表欄位非 required，`or null` 表可空，`oneOf` 保留分支；縮寫 Id、Epoch、Opaque、Time、Post、GroupSummary 等以 Schema `$defs` 為唯一欄位、長度、格式、enum 規格來源，不在此另行定義；kind/policy 由原 operations.json，候選個人政策不等於共同採用。成功資料以 `data` 內部結構呈現；錯誤依 §4。
 
-| 操作 | scope / kind | policy | args（結構索引） | data（成功索引） | NSD 介面 |
+| 操作 | scope / kind | policy | args（結構索引） | data（成功索引） | 對應業務能力 |
 | --- | --- | --- | --- | --- | --- |
 | ListGroups | account / read | core | {cursor:Opaque or null, limit:PageLimit} | {items:Array<GroupSummary>, nextCursor:Opaque or null} | IF-GROUP-LIST |
 | CreateGroup | account / write | core | {operationId:Id, name:string} | {operationId:Id, group:GroupSummary} | IF-GROUP-CREATE |
@@ -105,8 +105,8 @@ GetMedia 的 available 分支含 resourceRef/expiresAt，expired 分支不含參
 
 `TxScope` 只在 UC 的 work 期間有效，`ScopedRepo` 不接受任意 caller SQL，且只提供必要資料權威操作。`PORT.OBJECT` 是交易外 adapter；驗證回報必具可信來源及 immutable key/generation 關聯。純規則只取 value/facts，不能自行 I/O。若交易結果不明，Store 不假回 rollback；回傳 unknown 供同原意圖查核。此為修訂 AR-02 INT-05/09 的內部設計，尚未改舊原件或正式跨方契約。
 
-### 3.2 C10-G4 R1｜AR-02／LA 內部契約整合差異（候選，不改 現行交換草案）
-沿用原 INT-01～12 ID，不造新的正式 wire operation。NSD 權利與一致性設計候選 是最新架構候選；下表補足原 INT 語意，未列差異沿 §3。跨角色交換名稱、欄位與錯誤仍待完整 vNext schema 和共同採用。禁止把本表新候選偷偷映射成 現行交換草案 的新 enum。
+### 3.2 介面與內部契約的整合差異（候選）
+沿用原 INT-01～12 ID，不造新的正式 wire operation。權利與一致性設計是目前的重要架構候選；下表補足原 INT 語意，未列差異沿 §3。跨角色交換名稱、欄位與錯誤仍待完整 vNext schema 和共同採用。禁止把本表新候選偷偷映射成 現行交換草案 的新 enum。
 
 | INT | 內部語意差異／提供者義務 | 消費者處理與驗證 |
 |---|---|---|
@@ -245,8 +245,8 @@ F001 v0.8 的繼承義務不授權修改現行 `現行資料交換草案`。目�
 
 本節是交換設計限制，不是新增 wire operation、enum、route 或 schema。
 
-## 8. C10-本輪整合設計候選｜單一審查交換候選 NCK-整合設計-wire.R1
-**效力：REVIEW_ONLY_NOT_ADOPTED。** [Schema](nsd/g5-wire.schema.json)、[33 操作目錄](nsd/g5-wire-operations.json)、[176 合成形狀案例](nsd/g5-wire-fixtures.json) 是本輪唯一機讀審查候選；不是 draft.2 或已上線 API。21 項 現行交換草案 原件（含 schema/catalog/fixtures）未更動。新增 12 項候選：SealPublication；GetMediaUploadState/RecoverUpload；ListGroupMembers/ListMyTransferProposals/DeclineTransfer；ListMyInvitations/ReplaceInviteCredential；ListMyControlledWorks/WithdrawMyWork；RequestAccountDeletion/GetAccountDeletionStatus。後四項是 F001 權利的最小交換候選，不擴展畫板／遠期回饋 wire。候選包括原照片/Widget 的 21 操作語意及必要權利修補，未包含 G3 擴充的 wire、F001 畫板/繪畫回覆發布及舊雙人 profile 的完整交換規格；這些不能被本 schema 視為取消、完整產品契約或已採用首版。GetActiveGroupFeed 保留 latest slice；G3 dynamic activity pagination 未啟用。
+## 8. 新版交換契約候選
+**效力：尚待整體人工審查，未正式採用。** [交換結構](g5-wire.schema.json)、[操作目錄](g5-wire-operations.json)、[合成案例](g5-wire-fixtures.json) 是新版交換契約候選；不是已上線 API。現行交換草案原件保持不變。新增 12 項候選：SealPublication；GetMediaUploadState/RecoverUpload；ListGroupMembers/ListMyTransferProposals/DeclineTransfer；ListMyInvitations/ReplaceInviteCredential；ListMyControlledWorks/WithdrawMyWork；RequestAccountDeletion/GetAccountDeletionStatus。後四項是 F001 權利的最小交換候選，不擴展畫板／遠期回饋 wire。候選包括原照片/Widget 的 21 操作語意及必要權利修補，未包含 G3 擴充的 wire、F001 畫板/繪畫回覆發布及舊雙人 profile 的完整交換規格；這些不能被本 schema 視為取消、完整產品契約或已採用首版。GetActiveGroupFeed 保留 latest slice；G3 dynamic activity pagination 未啟用。
 
 | 四維 | 值及約束 |
 |---|---|

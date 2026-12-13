@@ -167,7 +167,7 @@ This case is retained for future-version design traceability only. `現行資料
 | Evidence ID | Source / record | Class | Observed result / status |
 |---|---|---|---|
 | `EV-PROT-01`（alias `EV-MVP-P01`） | MVP-P01 local HTTP/SQLite prototype | OBSERVED / component | 66/66 assertions；80/80 HTTP JSON exchanges；21/21 operations |
-| `EV-MVP-EXCHANGE` | MVP-C01 C07 Python/Node fixture consumer | OBSERVED / synthetic | Python、Node 各 67/67 |
+| `EV-MVP-EXCHANGE` | 本機原型與 Python/Node 範例資料消費測試 | OBSERVED / synthetic | Python、Node 各 67/67 |
 | `EV-MVP-CONSUME` | MVP-D01 E01 response-consumption oracle | OBSERVED / synthetic | 28/28 |
 | `EV-B1-MODEL` | B1 governance model | MODEL_ONLY | 22/22 bounded checks |
 | `EV-B2-MODEL` | B2 publication model | MODEL_ONLY | 21/21 checks |
@@ -184,7 +184,7 @@ This case is retained for future-version design traceability only. `現行資料
 | `EV-BC01-SEMANTIC` | BC-01 | REPORTED_ONLY / synthetic | 38/38 |
 | `EV-BC03-EXCHANGE` | BC-03-現行交換草案 | REPORTED_ONLY / synthetic cross-language | 40/40 |
 | `EV-BC04-PUBLISH` | BC-04 | REPORTED_ONLY / sequential model | 21/21 |
-| `EV-01` | architecture evolution / NSD structural review | REPORTED_ONLY / design-structure | 11/11 EV checks; related structural suites reported separately |
+| `EV-01` | 架構變更與設計模型結構檢查 | REPORTED_ONLY / design-structure | 11/11 EV checks; related structural suites reported separately |
 
 `EV-PROT-01` 與 需求與架構追溯模型 `EV-MVP-P01` 是同一原型證據，不重複計數。需求與架構追溯模型 其餘 7 個 evidence nodes、Matrix R3 既有映射、HGR docket 的 PG-01／EV-01 引用，均在 Evidence Register 的交叉表中逐一對應。Register-only IDs 不會因此自動成為 需求與架構追溯模型 nodes 或 Matrix current evidence。
 
@@ -226,7 +226,7 @@ A test suite may pass while a requirement remains untested; a requirement may ha
 
 R2 established explicit requirement IDs, test designs for previously unmapped MVP/F001 obligations, and the row-per-requirement traceability matrix. R3 repairs reverse traceability, separates current 現行交換草案 tests from next-version candidate tests/evidence, and aligns the matrix/control-register references. All test cases remain design-only unless an Evidence ID explicitly records execution. R3 does not execute tests, approve product decisions, authorize deployment, or close 整體工程審查.
 
-## 10. C10-G3／G4 R1｜設計反例與後續驗證（未執行）
+## 10. 設計反例與後續驗證（尚未執行）
 以下是既有 REQ／OPS-AC 的局部驗證設計，不新增正式 Task/Check 或 current 現行交換草案 測試覆蓋；G3 屬未共同採用候選。用於 G5 查充分性及後續授權工程，證據仍需登錄；本輪沒有真實產品測試。
 
 | 局部情境 | 相關需求/控制 | 可觀察 oracle／必要環境 |
