@@ -372,6 +372,7 @@
         "content",
         "interaction",
         "views",
+        "rights",
         "scope"
       ]
     },
@@ -381,12 +382,11 @@
       "components": "components/frontend.json",
       "readingOrder": [
         "overview",
-        "client-boundary",
-        "app-structure",
-        "screen-rules",
-        "shared-client",
+        "boundary",
+        "app",
+        "shared",
         "widget",
-        "states",
+        "state",
         "extensions"
       ]
     },
@@ -400,7 +400,7 @@
         "data",
         "services",
         "interfaces",
-        "publication-flow",
+        "flow",
         "security",
         "operations"
       ]
