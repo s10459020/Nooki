@@ -166,7 +166,7 @@
           "purpose": "讓第一次接觸的人立即知道 Nooki 是什麼。",
           "readerQuestion": "Nooki 是什麼？",
           "authorityRefs": [
-            "共同產品認知.md",
+            "../../共同產品認知.md",
             "hgr-01/review-documents/PRD.md"
           ]
         },
@@ -175,7 +175,7 @@
           "purpose": "說明熟人群組、陪伴及低負擔的產品目的。",
           "readerQuestion": "Nooki 為什麼存在？",
           "authorityRefs": [
-            "共同產品認知.md",
+            "../../共同產品認知.md",
             "hgr-01/review-documents/PRD.md"
           ]
         },
@@ -184,7 +184,7 @@
           "purpose": "界定自願分享、無打卡與不量化互動的價值。",
           "readerQuestion": "它和一般社群有何不同？",
           "authorityRefs": [
-            "共同產品認知.md",
+            "../../共同產品認知.md",
             "hgr-01/review-documents/PRD.md"
           ]
         },
@@ -193,8 +193,9 @@
           "purpose": "說明首階段實際要先完成的體驗，不混同全部願景。",
           "readerQuestion": "第一階段先做到什麼？",
           "authorityRefs": [
-            "共同產品認知.md",
-            "hgr-01/review-documents/PRD.md"
+            "../../共同產品認知.md",
+            "hgr-01/review-documents/PRD.md",
+            "hgr-01/review-documents/SRS.md"
           ]
         },
         "future": {
@@ -202,8 +203,7 @@
           "purpose": "說明共同產品方向中的心情、每日主題與多媒體表達。",
           "readerQuestion": "未來還能怎麼分享？",
           "authorityRefs": [
-            "共同產品認知.md",
-            "hgr-01/review-documents/PRD.md"
+            "../../共同產品認知.md"
           ]
         },
         "boundaries": {
@@ -211,8 +211,9 @@
           "purpose": "說明私人群組範圍、內容權利及明確排除項目。",
           "readerQuestion": "哪些事情不會發生？",
           "authorityRefs": [
-            "共同產品認知.md",
-            "hgr-01/review-documents/PRD.md"
+            "../../共同產品認知.md",
+            "hgr-01/review-documents/PRD.md",
+            "hgr-01/review-documents/SRS.md"
           ]
         },
         "status": {
@@ -220,8 +221,9 @@
           "purpose": "說明產品尚未推出及首階段工程基線。",
           "readerQuestion": "目前進展到哪裡？",
           "authorityRefs": [
-            "共同產品認知.md",
-            "hgr-01/review-documents/PRD.md"
+            "../../共同產品認知.md",
+            "hgr-01/review-documents/PRD.md",
+            "hgr-01/review-documents/SRS.md"
           ]
         },
         "scenarios": {
@@ -229,7 +231,7 @@
           "purpose": "以生活情境串起分享、看見與共同回憶。",
           "readerQuestion": "實際使用時會是什麼感覺？",
           "authorityRefs": [
-            "共同產品認知.md",
+            "../../共同產品認知.md",
             "hgr-01/review-documents/PRD.md"
           ]
         }
@@ -261,9 +263,8 @@
           "purpose": "建立功能全貌及各功能按範圍、內容與權利組織的概念。",
           "readerQuestion": "Nooki 有哪些主要能力？",
           "authorityRefs": [
-            "共同產品認知.md",
-            "hgr-01/review-documents/PRD.md",
-            "hgr-01/review-documents/SRS.md"
+            "../../共同產品認知.md",
+            "hgr-01/review-documents/PRD.md"
           ]
         },
         "group": {
@@ -271,8 +272,7 @@
           "purpose": "解釋一群組一小窩、帳號、成員資格及邀請治理。",
           "readerQuestion": "誰可以進入小窩？",
           "authorityRefs": [
-            "共同產品認知.md",
-            "hgr-01/review-documents/PRD.md",
+            "../../共同產品認知.md",
             "hgr-01/review-documents/SRS.md"
           ]
         },
@@ -281,7 +281,7 @@
           "purpose": "解釋生活貼文、心情、每日主題與媒體的差異。",
           "readerQuestion": "不同內容有何不同？",
           "authorityRefs": [
-            "共同產品認知.md",
+            "../../共同產品認知.md",
             "hgr-01/review-documents/PRD.md",
             "hgr-01/review-documents/SRS.md"
           ]
@@ -291,9 +291,9 @@
           "purpose": "解釋留言、創作及內容依附關係。",
           "readerQuestion": "成員如何回應彼此？",
           "authorityRefs": [
-            "共同產品認知.md",
-            "hgr-01/review-documents/PRD.md",
-            "hgr-01/review-documents/SRS.md"
+            "../../共同產品認知.md",
+            "hgr-01/review-documents/SRS.md",
+            "hgr-01/review-documents/UI.md"
           ]
         },
         "views": {
@@ -301,9 +301,9 @@
           "purpose": "說明生活集、心情日曆、成員個人版與 Widget 的用途。",
           "readerQuestion": "從哪裡查看內容？",
           "authorityRefs": [
-            "共同產品認知.md",
-            "hgr-01/review-documents/PRD.md",
-            "hgr-01/review-documents/SRS.md"
+            "../../共同產品認知.md",
+            "hgr-01/review-documents/SRS.md",
+            "hgr-01/review-documents/UI.md"
           ]
         },
         "rights": {
@@ -311,8 +311,7 @@
           "purpose": "說明隱藏、撤回、到期、退出及刪帳的不同結果。",
           "readerQuestion": "內容由誰管理？",
           "authorityRefs": [
-            "共同產品認知.md",
-            "hgr-01/review-documents/PRD.md",
+            "../../共同產品認知.md",
             "hgr-01/review-documents/SRS.md"
           ]
         },
@@ -321,7 +320,7 @@
           "purpose": "區分首階段工程範圍、共同產品方向及探索方向。",
           "readerQuestion": "哪些能力先做、哪些之後再做？",
           "authorityRefs": [
-            "共同產品認知.md",
+            "../../共同產品認知.md",
             "hgr-01/review-documents/PRD.md",
             "hgr-01/review-documents/SRS.md"
           ]
@@ -331,9 +330,9 @@
           "purpose": "說明已確認畫板能力的繼承責任及工程追溯入口。",
           "readerQuestion": "後續推出如何保留既有作品責任？",
           "authorityRefs": [
-            "共同產品認知.md",
-            "hgr-01/review-documents/PRD.md",
-            "hgr-01/review-documents/SRS.md"
+            "hgr-01/review-documents/SRS.md",
+            "hgr-01/review-documents/UI.md",
+            "hgr-01/review-documents/requirement-verification-matrix-R4.csv"
           ]
         }
       }
@@ -366,9 +365,9 @@
           "purpose": "先以使用者角度解釋 App 與 Widget，再說明前端責任。",
           "readerQuestion": "使用者透過哪些入口使用 Nooki？",
           "authorityRefs": [
-            "hgr-01/review-documents/UI.md",
-            "hgr-01/review-documents/ICD.md",
-            "hgr-01/review-documents/SRS.md"
+            "hgr-01/review-documents/PRD.md",
+            "hgr-01/review-documents/SRS.md",
+            "hgr-01/review-documents/UI.md"
           ]
         },
         "boundary": {
@@ -377,8 +376,7 @@
           "readerQuestion": "App 和 Widget 如何分工？",
           "authorityRefs": [
             "hgr-01/review-documents/UI.md",
-            "hgr-01/review-documents/ICD.md",
-            "hgr-01/review-documents/SRS.md"
+            "hgr-01/review-documents/SAD.md"
           ]
         },
         "app": {
@@ -387,7 +385,6 @@
           "readerQuestion": "App 內有哪些操作？",
           "authorityRefs": [
             "hgr-01/review-documents/UI.md",
-            "hgr-01/review-documents/ICD.md",
             "hgr-01/review-documents/SRS.md"
           ]
         },
@@ -396,9 +393,7 @@
           "purpose": "說明畫面資訊優先順序與操作回饋規則。",
           "readerQuestion": "畫面如何呈現內容與狀態？",
           "authorityRefs": [
-            "hgr-01/review-documents/UI.md",
-            "hgr-01/review-documents/ICD.md",
-            "hgr-01/review-documents/SRS.md"
+            "hgr-01/review-documents/UI.md"
           ]
         },
         "shared": {
@@ -408,7 +403,7 @@
           "authorityRefs": [
             "hgr-01/review-documents/UI.md",
             "hgr-01/review-documents/ICD.md",
-            "hgr-01/review-documents/SRS.md"
+            "hgr-01/review-documents/SDD-DDS.md"
           ]
         },
         "widget": {
@@ -416,8 +411,8 @@
           "purpose": "說明 Widget 的獨立小窩綁定、最近活躍貼文及更新限制。",
           "readerQuestion": "Widget 如何顯示群組近況？",
           "authorityRefs": [
+            "../../共同產品認知.md",
             "hgr-01/review-documents/UI.md",
-            "hgr-01/review-documents/ICD.md",
             "hgr-01/review-documents/SRS.md"
           ]
         },
@@ -428,7 +423,7 @@
           "authorityRefs": [
             "hgr-01/review-documents/UI.md",
             "hgr-01/review-documents/ICD.md",
-            "hgr-01/review-documents/SRS.md"
+            "hgr-01/review-documents/SDD-DDS.md"
           ]
         },
         "extensions": {
@@ -436,9 +431,8 @@
           "purpose": "說明新增內容領域如何沿用必要能力而不強迫共用資料模型。",
           "readerQuestion": "後續功能如何擴充？",
           "authorityRefs": [
-            "hgr-01/review-documents/UI.md",
-            "hgr-01/review-documents/ICD.md",
-            "hgr-01/review-documents/SRS.md"
+            "hgr-01/review-documents/SRS.md",
+            "hgr-01/review-documents/UI.md"
           ]
         },
         "visual-system": {
@@ -446,9 +440,7 @@
           "purpose": "定義品牌基礎、資訊層級及共用元件原則。",
           "readerQuestion": "前端如何維持一致？",
           "authorityRefs": [
-            "hgr-01/review-documents/UI.md",
-            "hgr-01/review-documents/ICD.md",
-            "hgr-01/review-documents/SRS.md"
+            "hgr-01/review-documents/UI.md"
           ]
         },
         "journey": {
@@ -458,7 +450,7 @@
           "authorityRefs": [
             "hgr-01/review-documents/UI.md",
             "hgr-01/review-documents/ICD.md",
-            "hgr-01/review-documents/SRS.md"
+            "hgr-01/review-documents/SDD-DDS.md"
           ]
         }
       }
@@ -492,10 +484,9 @@
           "purpose": "以一般語言說明後端如何確認身分、權限並管理資料，再引入工程責任。",
           "readerQuestion": "系統如何讓分享安全且可靠？",
           "authorityRefs": [
-            "hgr-01/review-documents/SAD.md",
-            "hgr-01/review-documents/SDD-DDS.md",
-            "hgr-01/review-documents/ICD.md",
-            "hgr-01/review-documents/OPS.md"
+            "hgr-01/review-documents/PRD.md",
+            "hgr-01/review-documents/SRS.md",
+            "hgr-01/review-documents/SAD.md"
           ]
         },
         "system": {
@@ -503,10 +494,7 @@
           "purpose": "說明系統邊界、模組化服務候選及外部依賴。",
           "readerQuestion": "系統由哪些部分組成？",
           "authorityRefs": [
-            "hgr-01/review-documents/SAD.md",
-            "hgr-01/review-documents/SDD-DDS.md",
-            "hgr-01/review-documents/ICD.md",
-            "hgr-01/review-documents/OPS.md"
+            "hgr-01/review-documents/SAD.md"
           ]
         },
         "data": {
@@ -514,10 +502,8 @@
           "purpose": "說明資料領域的權威、歸屬及主要寫入責任。",
           "readerQuestion": "每種資料由誰負責？",
           "authorityRefs": [
-            "hgr-01/review-documents/SAD.md",
             "hgr-01/review-documents/SDD-DDS.md",
-            "hgr-01/review-documents/ICD.md",
-            "hgr-01/review-documents/OPS.md"
+            "hgr-01/review-documents/SRS.md"
           ]
         },
         "services": {
@@ -526,9 +512,7 @@
           "readerQuestion": "服務內部如何分工？",
           "authorityRefs": [
             "hgr-01/review-documents/SAD.md",
-            "hgr-01/review-documents/SDD-DDS.md",
-            "hgr-01/review-documents/ICD.md",
-            "hgr-01/review-documents/OPS.md"
+            "hgr-01/review-documents/SDD-DDS.md"
           ]
         },
         "interfaces": {
@@ -536,10 +520,7 @@
           "purpose": "說明前後端交換契約、請求、結果及錯誤語意。",
           "readerQuestion": "前端如何與後端交換資料？",
           "authorityRefs": [
-            "hgr-01/review-documents/SAD.md",
-            "hgr-01/review-documents/SDD-DDS.md",
-            "hgr-01/review-documents/ICD.md",
-            "hgr-01/review-documents/OPS.md"
+            "hgr-01/review-documents/ICD.md"
           ]
         },
         "publication-flow": {
@@ -547,10 +528,8 @@
           "purpose": "說明媒體傳輸、貼文提交與結果查核的先後關係。",
           "readerQuestion": "一次發布如何完成？",
           "authorityRefs": [
-            "hgr-01/review-documents/SAD.md",
             "hgr-01/review-documents/SDD-DDS.md",
-            "hgr-01/review-documents/ICD.md",
-            "hgr-01/review-documents/OPS.md"
+            "hgr-01/review-documents/ICD.md"
           ]
         },
         "security": {
@@ -558,10 +537,8 @@
           "purpose": "說明可信身分、群組授權、媒體保護與狀態隔離。",
           "readerQuestion": "如何避免跨群存取？",
           "authorityRefs": [
-            "hgr-01/review-documents/SAD.md",
-            "hgr-01/review-documents/SDD-DDS.md",
-            "hgr-01/review-documents/ICD.md",
-            "hgr-01/review-documents/OPS.md"
+            "hgr-01/review-documents/SRS.md",
+            "hgr-01/review-documents/SDD-DDS.md"
           ]
         },
         "operations": {
@@ -569,10 +546,8 @@
           "purpose": "說明部署能力、環境、備份、恢復與技術候選。",
           "readerQuestion": "系統如何部署與維護？",
           "authorityRefs": [
-            "hgr-01/review-documents/SAD.md",
-            "hgr-01/review-documents/SDD-DDS.md",
-            "hgr-01/review-documents/ICD.md",
-            "hgr-01/review-documents/OPS.md"
+            "hgr-01/review-documents/OPS.md",
+            "hgr-01/review-documents/SAD.md"
           ]
         },
         "data-lifecycle": {
@@ -580,9 +555,8 @@
           "purpose": "區分發布、回應、隱藏、撤回、退出及媒體到期。",
           "readerQuestion": "資料與權利如何經歷生命週期？",
           "authorityRefs": [
-            "hgr-01/review-documents/SAD.md",
+            "hgr-01/review-documents/SRS.md",
             "hgr-01/review-documents/SDD-DDS.md",
-            "hgr-01/review-documents/ICD.md",
             "hgr-01/review-documents/OPS.md"
           ]
         },
@@ -592,8 +566,6 @@
           "readerQuestion": "哪些架構決策已確定？",
           "authorityRefs": [
             "hgr-01/review-documents/SAD.md",
-            "hgr-01/review-documents/SDD-DDS.md",
-            "hgr-01/review-documents/ICD.md",
             "hgr-01/review-documents/OPS.md"
           ]
         }
