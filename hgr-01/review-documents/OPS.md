@@ -37,7 +37,7 @@ OPS 描述如何建置、部署、更新、觀測、備份、恢復及處理故�
 
 | Option | Composition | Trade-off | Status |
 |---|---|---|---|
-| CL-01 | Managed Auth/DB/Storage + managed API service/container | 維運負擔較低；需驗證連線、冷啟、交易上下文、流量及完整備份 | Preferred comparison candidate, not approved |
+| 目前優先比較方案 | Managed Auth/DB/Storage + managed API service/container | 維運負擔較低；需驗證連線、冷啟、交易上下文、流量及完整備份 | Preferred comparison candidate, not approved |
 | CL-02 | Managed Auth/DB/Storage + self-managed API VM | API 控制度較高；主機修補、監控、故障轉移責任增加 | Alternative |
 | CL-03 | Self-managed API/Auth/DB/Storage | 控制較高但維運及復原責任最大 | Only if justified by actual constraints |
 
@@ -196,7 +196,7 @@ Android 一般不保證降版或雙 APK 即時回滾。已安裝新版有問題�
 
 | ID | Decision | Blocks |
 |---|---|---|
-| OPS-OPEN-01 | CL-01/02/03 正式雲端配置與供應商 | Deployment baseline |
+| OPS-OPEN-01 | 目前優先比較方案/02/03 正式雲端配置與供應商 | Deployment baseline |
 | OPS-OPEN-02 | Direct test / Play / future distribution channel | Android release design |
 | OPS-OPEN-03 | applicationId、signing owner、key custody | First external release |
 | OPS-OPEN-04 | Environment access and responsibility matrix | Shared environments |
@@ -214,10 +214,10 @@ R1 was the initial operational design candidate; R2 established the current oper
 
 本 OPS R3 仍是運行設計工作草案。F001 v0.8 的刪帳撤回、作者撤回、作者專屬管理、私有本機草稿及資料清理義務，要求未來運行設計具備可恢復、可觀測及不誤報完成的處理方式；但不授權建立雲端專案、選定供應商、開啟帳單、部署或發布。
 
-`REQ-UPDATE` 的產品能力目前為 `DEFERRED`；這不取消工程交付前必要的內部 build/test/rollback/recovery 控制。反過來，OPS 中存在 CI/CD 或更新流程候選，也不代表已核准一個面向使用者的自動更新功能。產品 Scope、Feature Obligation、Evidence 與 Implementation Authorization 必須分開，定義見 工程控制紀錄。
+`REQ-UPDATE` 的產品能力目前為 `DEFERRED`；這不取消工程交付前必要的內部 build/test/rollback/recovery 控制。反過來，OPS 中存在 CI/CD 或更新流程候選，也不代表已核准一個面向使用者的自動更新功能。產品範圍、既有功能義務、驗證證據及實作授權必須分開判讀。
 
-## 15. C10-G4 R1｜可運行技術配置、角色與復原證明（設計候選）
-承接 §2–12、EV-01、AR-02、NSD G1/G2 R3、SAD R6、ICD R5 §3.2。單一模組化 API + PostgreSQL + 私有 Storage + Auth、App/Widget 同包為最小部署候選。選 CL-01 優先比較而非供應商採用；本機以核可 Supabase/PostgreSQL 路線驗證真實交易/角色/Storage/Auth，不以 SQLite 原型冒認。若平台不能提供同連線交易、鎖/一致讀、受限角色及可驗恢復，先替換 adapter 或調整 hosting，不能放鬆權利與 Guard。無新服務、帳單、部署或正式環境授權。
+## 15. 可運行技術配置、角色與復原證明（設計候選）
+承接架構、詳細設計及介面文件中已定義的運行責任。單一模組化 API + PostgreSQL + 私有 Storage + Auth、App/Widget 同包為最小部署候選。選 目前優先比較方案 優先比較而非供應商採用；本機以核可 Supabase/PostgreSQL 路線驗證真實交易/角色/Storage/Auth，不以 SQLite 原型冒認。若平台不能提供同連線交易、鎖/一致讀、受限角色及可驗恢復，先替換 adapter 或調整 hosting，不能放鬆權利與 Guard。無新服務、帳單、部署或正式環境授權。
 
 ### 15.1 環境責任與資料流
 | 環境 | 最小配置／責任 | 隔離及退出條件 |
@@ -225,7 +225,7 @@ R1 was the initial operational design candidate; R2 established the current oper
 | 本機 | 開發者：可重現建置、單元及合成資料；本機 PostgreSQL/Auth/Storage 的適用實際功能 | 無正式憑據/資料；T15 仍暫停，具備合法環境及實作授權才開始 |
 | 隔離整合 | 工程責任人：固定版本的 API、真 PG/角色、兩合成帳號、私有媒體、Android/Glance 裝置測試 | 每環境獨立 issuer/audience/DB/bucket/key；跨環境 token 拒絕；CI 測試憑據最小、短期 |
 | Staging | 發布及恢復責任人：候選 release manifest、遷移、故障/恢復演練 | 不使用未授權真實資料；與正式帳號/桶/密鑰隔離；可依實際需要建立，不為湊環境而租用 |
-| Production | 具授權維運者：核可版本及真實使用者資料；操作、事故、備份、成本責任明確 | HGR 通過後仍需正式實作/資源/發布授權；監控及恢復證據必備；禁止測試角色或 Dev credential 連正式資源 |
+| Production | 具授權維運者：核可版本及真實使用者資料；操作、事故、備份、成本責任明確 | 完成整體工程審查後仍需正式實作/資源/發布授權；監控及恢復證據必備；禁止測試角色或 Dev credential 連正式資源 |
 
 責任角色是能力與權限，不等於指定人員：runtime role 只操作必要業務資料及私有媒體，不使用 owner/BYPASSRLS；migration role 獨立、有界命令及審計，不能作一般 API；maintenance role 僅對帳/清理/封存，不能隨意擴權；backup/restore role 獨立受控、不得繞過恢復隔離；release signer 與 CI builder 分離，簽署私鑰不進 repo/log，服務密鑰按環境輪替。事故責任人與替代聯絡人、批准及費用由後續實際工程核定，不設無授權 on-call。
 
@@ -249,7 +249,7 @@ G2 的 recoveryEpoch、Account fence、Membership epoch、withdrawal/hidden/cred
 
 正式 hosting、後端語言、provider 功能選擇、地區、費用、SLO/RPO/RTO 數值、保存期限及商店渠道可依真實資料與權限延後裁決；不能延後的設計責任是可判定授權、持久化一致性、錯誤知識、版本相容與恢復隔離。尚未做任何真平台或恢復演練。
 
-## 16. C10-G5 R1｜版本、刪帳及恢復責任整合
-G5 wire R1 只供審查，未發布；正式 API adapter 的 version allowlist、schema hash、migration checksum、app build/signature/channel、compatible version range、環境及批准須同一 release manifest。先在本機/隔離整合驗證真實 transaction/lock/Storage/Auth、失敗注入及舊新交換；Staging 僅按真實發布/restore 需要建立，Production 不提前操作。不可用回退 schema 復活已失效權利；回退需對應 data migration、negative facts、guard、key generation 及支持窗，不能證明安全則受影響範圍停止讀寫。API adapter 只轉 wire，不能複製領域權威；舊 credential replay 若不能安全承接需明確拒絕/退出支持，不偽相容。
+## 16. 版本、刪帳及恢復責任整合
+資料交換規格 只供審查，未發布；正式 API adapter 的 version allowlist、schema hash、migration checksum、app build/signature/channel、compatible version range、環境及批准須同一 release manifest。先在本機/隔離整合驗證真實 transaction/lock/Storage/Auth、失敗注入及舊新交換；Staging 僅按真實發布/restore 需要建立，Production 不提前操作。不可用回退 schema 復活已失效權利；回退需對應 data migration、negative facts、guard、key generation 及支持窗，不能證明安全則受影響範圍停止讀寫。API adapter 只轉 wire，不能複製領域權威；舊 credential replay 若不能安全承接需明確拒絕/退出支持，不偽相容。
 
-刪帳 lifecycle / cleanup：runtime UC 可信 fence close + durable deletion intent；maintenance 只在受限角色下經原 writer 重入處理本人作品撤回及 credential/qualification，不能繞過 domain/ownership；獨立證據記錄邏輯不可見與物理 cleanup 狀態；刪帳完成需對帳全部本人作品和負面事實，不以 Auth provider user absent 代替。restricted status mechanism 需有可驗本人的權限與期限、撤銷、事件／資料保存，不使用舊普通 session 或 operationId bearer；未證安全不發布該入口，保留核可人工處置。恢復時必驗 deletion fence、作者撤回、Guard 與資格水位；缺失 quarantine。日誌不含 bearer、原圖、私有草稿；事故角色/密鑰/保留期/清理窗口/恢復目標仍待實際責任與證據。F001 作者權利與刪帳承諾未取消。RPO/RTO、hosting、供應商、預算、上線時程等仍可依 後續工程審查項目/R07 延期；真實安全與恢復驗收不可免除。
+刪帳 lifecycle / cleanup：runtime UC 可信 fence close + durable deletion intent；maintenance 只在受限角色下經原 writer 重入處理本人作品撤回及 credential/qualification，不能繞過 domain/ownership；獨立證據記錄邏輯不可見與物理 cleanup 狀態；刪帳完成需對帳全部本人作品和負面事實，不以 Auth provider user absent 代替。restricted status mechanism 需有可驗本人的權限與期限、撤銷、事件／資料保存，不使用舊普通 session 或 operationId bearer；未證安全不發布該入口，保留核可人工處置。恢復時必驗 deletion fence、作者撤回、Guard 與資格水位；缺失 quarantine。日誌不含 bearer、原圖、私有草稿；事故角色/密鑰/保留期/清理窗口/恢復目標仍待實際責任與證據。F001 作者權利與刪帳承諾未取消。RPO/RTO、hosting、供應商、預算、上線時程等仍可依 後續整體人工審查待裁決事項/R07 延期；真實安全與恢復驗收不可免除。

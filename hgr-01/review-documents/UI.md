@@ -4,7 +4,7 @@
 
 ## 1. Purpose, authority and status
 
-本文件補足 F-06：使主要使用旅程能逐畫面檢視，並將正常、空白、載入、失敗、未知結果、失權及作者／個人權利狀態分開。它是介面規格與審查模型，不是 PRD、權利政策、API 契約、像素級視覺稿或實作授權。任何 UI 操作都必須消費 SDD+DDS／ICD 已定義的操作；UI 不自行推導授權。
+本文件補足 介面完整性要求：使主要使用旅程能逐畫面檢視，並將正常、空白、載入、失敗、未知結果、失權及作者／個人權利狀態分開。它是介面規格與審查模型，不是 PRD、權利政策、API 契約、像素級視覺稿或實作授權。任何 UI 操作都必須消費 SDD+DDS／ICD 已定義的操作；UI 不自行推導授權。
 
 ### 1.1 Status vocabulary
 
@@ -36,7 +36,7 @@
 - 共同基準 `共同產品基準` 優先於個人方向、公開提案與 mockup。
 - `product.md` 的 DM-D01～DM-D11、GJ-D01～03、DW-D01／02 等個人方向可供介面候選設計，但不因此成為共同契約。
 - F001 的畫板工具、私有本機草稿、目標確認、作者撤回、作者專屬管理及刪帳義務不得因其列為 Extension 而標示為永久 N/A。
-- 本輪不修改共同基準、PRD/SRS/SAD/SDD/ICD 的產品與權利語意，不改 `現行資料交換草案`，不啟動 本機開發工具、Android、資料庫、雲端或發布。
+- 本輪不修改共同基準、PRD/SRS/SAD/SDD/ICD 的產品與權利語意，不改 `現行資料交換草案`，本輪只整理介面規格，不執行 App、資料庫、雲端或發布實作。
 
 ## 2. Application information architecture
 
@@ -88,7 +88,7 @@ Widget (optional, independent binding per widget instance)
 
 ## 3. Screen inventory and per-screen contract
 
-以下是 F-06 的可審查畫面清單。畫面存在不等於功能已納入 MVP；各畫面的 Scope 欄位控制是否能在首版顯示。
+以下是 介面完整性要求 的可審查畫面清單。畫面存在不等於功能已納入 MVP；各畫面的 Scope 欄位控制是否能在首版顯示。
 
 | Screen ID | Screen | Scope | Required content / interaction | Main states and boundaries |
 |---|---|---|---|---|
@@ -392,8 +392,8 @@ F001 v0.8 的畫板工具與草稿生命週期是繼承義務。相關畫面雖�
 
 | Asset ID | Asset | Source / trace | Current status | Use rule |
 |---|---|---|---|---|
-| `UI-ASSET-LOGO-01` | Nooki 原始 Logo | 既有 Nooki 品牌設計來源（2026-12-10/11）；內部資產庫 根目錄另有 `溫馨友誼小角落「Nooki」.png` (``) 與 `Nooki溫暖貓咪抱枕窩.png` (``)，但兩者尚未驗證哪一份是 canonical Logo | `SOURCE_TRACEABLE_BINARY_NOT_PINNED` | 不重繪、不裁切、不以候選檔替換原 Logo；高保真實作前需鎖定正確原件 |
-| `UI-ASSET-BRAND-01` | 品牌色彩／字體／比例參考 | 同一品牌設計對話及使用者提供的視覺參考 | `SOURCE_TRACEABLE_TOKENS_NOT_EXTRACTED` | 保留原方向；不從低解析預覽猜色碼或比例 |
+| 品牌 Logo | Nooki 原始 Logo | 原始來源尚未鎖定為唯一審查資產；正式高保真設計前需確認正確原檔 | 尚待確認 | 不重繪、不裁切、不以低解析候選替代原件 |
+| `UI-ASSET-BRAND-01` | 品牌色彩／字體／比例參考 | 既有品牌視覺參考 | 來源可追溯，規格尚未整理 | 保留原方向；不從低解析預覽猜色碼或比例 |
 | `UI-ASSET-GROUP-COLOR-01` | 群組個別背景識別色 | 使用者於 2026-12-12 UI 討論確認的群組背景色方向 | `PERSONAL_DIRECTION_SOURCE_TRACEABLE_VALUES_NOT_PINNED` | 不改全域品牌色；實際群組色值沿用原始參考，不自行造值 |
 | `UI-ASSET-ACT-01` | 活動紀錄圖示替換稿 | 使用者在 Nooki UI 討論中提供的活動圖示參考（2026-12-11/12）；目前未找到可引用的獨立 內部資產庫 檔案 ID／路徑 | `CHAT_SOURCE_ONLY_BINARY_NOT_PINNED` | 不使用通用圖示替代；原始圖示需在高保真設計前重新連結到正式資產 |
 | `UI-ASSET-MOOD-01` | 心情頁視覺色彩方向 | 使用者在心情 UI 討論中選定的第二組色彩方向 | `CHAT_SOURCE_ONLY_TOKENS_NOT_PINNED` | 只作個人方向參考，不推導為全域品牌 token |
@@ -438,9 +438,9 @@ F001 v0.8 的畫板工具與草稿生命週期是繼承義務。相關畫面雖�
 | `UI-OPEN-11` | F001 作者專屬管理入口的精確導航位置及允許操作 | 繼承義務明確；具體權利契約仍待整合 |
 | `UI-OPEN-12` | 貼文文字與最新回饋預覽的實際版面比例、是否在首批展示 | 結構必須分離；留言功能非首版 |
 
-## 11. F-06 readiness assessment
+## 11. 介面完整性要求 readiness assessment
 
-| F-06 criterion | UI R4 coverage | Result |
+| 介面完整性要求 criterion | UI R4 coverage | Result |
 |---|---|---|
 | 主要旅程可逐畫面檢視 | `UI-SCR-01..16`, `UI-FLOW-01..12` | Covered |
 | 建群／邀請／治理 | `UI-SCR-02..05`, `UI-SCR-09`, `UI-FLOW-02/07` | Covered; policy-open items remain explicit |
@@ -453,21 +453,21 @@ F001 v0.8 的畫板工具與草稿生命週期是繼承義務。相關畫面雖�
 | App 生活集與 Widget 排序分離 | §3.4 | Covered |
 | 品牌 Logo／token／活動圖示來源 | `UI-ASSET-LOGO-01` / `UI-ASSET-BRAND-01` / `UI-ASSET-ACT-01` | Source traceable; binary pinning remains before high-fidelity implementation |
 
-**F-06 裁決：`CLOSED_FOR_REVIEW_READINESS_WITH_ASSET_LIMITATIONS`。** 主要畫面、旅程、狀態、權利分離、排序及既有資產來源均已可供一次性整體工程審查檢視。原始 Logo／品牌 token／活動圖示仍須在高保真視覺設計或實作前鎖定為可讀取的 內部資產庫 資產；不把此項誤稱為已完成像素級設計。
+**介面完整性要求 裁決：`CLOSED_FOR_REVIEW_READINESS_WITH_ASSET_LIMITATIONS`。** 主要畫面、旅程、狀態、權利分離、排序及既有資產來源均已可供一次性整體工程審查檢視。原始 Logo／品牌 token／活動圖示仍須在高保真視覺設計或實作前鎖定為可讀取的 內部資產庫 資產；不把此項誤稱為已完成像素級設計。
 
 ## 12. Revision history
 
 - R1：初始資訊架構與互動整理。
 - R2：延伸資訊架構、互動狀態及 F001 畫板義務。
 - R3：對齊文件集與 整體工程審查 追溯，保留未裁決項目。
-- R4：完成 F-06 16 個畫面、12 條旅程、獨立狀態模型、逐畫面區塊契約、App／Widget 排序分離、貼文／回饋分層、心情／活動未來頁面及資產來源登錄；新增 UI-V08/V09 結構圖，不改產品基準、權利契約或實作授權。
+- R4：完成 介面完整性要求 16 個畫面、12 條旅程、獨立狀態模型、逐畫面區塊契約、App／Widget 排序分離、貼文／回饋分層、心情／活動未來頁面及資產來源登錄；新增 UI-V08/V09 結構圖，不改產品基準、權利契約或實作授權。
 
-## 13. C10-G5 R1｜交換候選消費規格（非新畫面／未共同採用）
+## 13. 交換候選消費規格（非新畫面／未共同採用）
 保留 16 screens/12 journeys/20 state presentation、既有九張圖與品牌資產界線。以下是狀態語意與前端消費責任，實際畫面與工程實現須前端設計責任人核對，不納入未公開設計資料。
 
 | 旅程／狀態 | G5 候選消費與畫面行為 |
 |---|---|
-| UI-FLOW-01/03、ST-01/03/05/06 | 驗原 account/session/group/epoch/widget binding/query/request；晚回應丟棄。account reset 清該帳受控槽；group 清該群/epoch；resource 清已知項；query 只重載；credential 清 pending credential，不能推測存在或永久失權。draft.1 仍保守 revalidate。 |
+| UI-FLOW-01/03、ST-01/03/05/06 | 驗原 account/session/group/epoch/widget binding/query/request；晚回應丟棄。account reset 清該帳受控槽；group 清該群/epoch；resource 清已知項；query 只重載；credential 清 pending credential，不能推測存在或永久失權。現行資料交換草案 仍保守 revalidate。 |
 | UI-FLOW-02/07 | 現任成員/本人可處理移交提案需獨立入口（若治理採用）；通知非唯一入口；拒絕與取消角色分開。邀請回應遺失先查本人 state，再明示 replacement，提示舊碼失效；不重播秘密。 |
 | UI-FLOW-04、ST-10/11/12/13 | 送出後 unknown 保留原 op，Resolve 四維只映射已證結果；SAME_INTENT_SAFE 不等於未發，普通發布不自動補發。只有可信 NO_EFFECT_PROVEN 且使用者明示才建立新意圖；SealPublication 是明示封存舊發布，不宣稱沒上傳 bytes。COMMITTED + MINIMAL_ACTOR_ONLY 不顯示失權群內容，不由回執直接讀貼文。 |
 | UI-FLOW-05/06、ST-06/07/08/09 | 隱藏、撤回、媒體過期獨立；群失效不由單篇不可用推得；history keyset 與 Widget 最新活動分離；每頁 reauthorize，合法減少項不視成錯誤。 |
@@ -476,4 +476,4 @@ F001 v0.8 的畫板工具與草稿生命週期是繼承義務。相關畫面雖�
 | UI-FLOW-10、ST-17/18/20 | F001 草稿未知保留，可信提交才清；作者專屬入口僅本人可管理 metadata/撤回，不復活普通群歷史或默認媒體 bytes 讀取；完整畫板及舊雙人交換另行相容裁決。 |
 | UI-FLOW-11/12 | 個人心情/群互動/群貢獻獨立，日曆看歷史不構成貢獻；活動獨立呈現並消費 Post；回饋離線 queue 與一般發布分離；僅候選，未擴首版。 |
 
-工程審查項目 應由雙方確認正常/取消/未知/失權/恢復各主要畫面及責任；具體字句、互動視覺與資產可由前端專業主導，本節不改共同產品共識。後續實機仍需驗 Android/Widget 更新時效、可及性、版本拒絕、離線/跨機，T16 C35/C37 不結案。
+整體人工審查待裁決事項 應由雙方確認正常/取消/未知/失權/恢復各主要畫面及責任；具體字句、互動視覺與資產可由前端專業主導，本節不改共同產品共識。後續實機仍需驗 Android/Widget 更新時效、可及性、版本拒絕、離線/跨機，前後端獨立消費驗證 不結案。
