@@ -1,6 +1,6 @@
 {
-  "version": "R7",
-  "baseline": "R6.1",
+  "version": "R8",
+  "baseline": "R7",
   "baselineBlobs": {
     "index.html": "7e5a94b27c2e29d968a8dc18323f82ce3622956c",
     "functions.html": "4baf289fbf0a9fff32d4fbe43f4ffa555a249821",
@@ -349,65 +349,60 @@
   },
   "pages": {
     "index.html": {
-      "audience": "public",
+      "audience": "product",
       "template": "templates/index.html",
       "components": "components/index.json",
       "readingOrder": [
         "hero",
-        "concept",
-        "expression",
-        "experience",
-        "rhythm",
-        "trust",
-        "scope"
+        "purpose",
+        "value",
+        "first-release",
+        "future",
+        "boundaries",
+        "status"
       ]
     },
     "functions.html": {
-      "audience": "functional-design",
+      "audience": "functional-architecture",
       "template": "templates/functions.html",
       "components": "components/functions.json",
       "readingOrder": [
         "overview",
-        "design-now",
-        "groups",
-        "posts",
+        "group",
+        "content",
         "interaction",
-        "rhythm",
-        "control"
+        "views",
+        "scope"
       ]
     },
     "frontend.html": {
-      "audience": "frontend-design",
+      "audience": "frontend-architecture",
       "template": "templates/frontend.html",
       "components": "components/frontend.json",
       "readingOrder": [
         "overview",
-        "visual-language",
-        "navigation",
-        "screens",
-        "journey",
-        "drawing",
-        "tag-discussion",
-        "components",
+        "client-boundary",
+        "app-structure",
+        "screen-rules",
+        "shared-client",
         "widget",
-        "widget-options",
         "states",
-        "offline-ui"
+        "extensions"
       ]
     },
     "backend.html": {
-      "audience": "backend-design",
+      "audience": "backend-architecture",
       "template": "templates/backend.html",
       "components": "components/backend.json",
       "readingOrder": [
-        "architecture",
-        "model",
+        "overview",
+        "system",
+        "data",
         "services",
-        "contracts",
-        "dynamic",
-        "publish",
-        "rights",
-        "maintenance"
+        "interfaces",
+        "publication-flow",
+        "security",
+        "operations"
       ]
     }
   }

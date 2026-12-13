@@ -1,11 +1,21 @@
-# Nooki static design and engineering review site
+# Nooki 設計閱讀網站
 
-Node.js built-in modules only. `node site/build.mjs --check` compares the seven committed root outputs; `node site/build.mjs --output NEW_DIR` creates an isolated snapshot. Maintain templates, ordered named component fragments, approved public projections and pinned raw contracts; never edit generated root files directly. Candidate status is retained; private design originals remain authoritative. Contract digests are pinned. Do not publish source folder on gh-pages. B1/B2 publication blocks are concise manually reviewed projections; no automatic adoption or publication. Original prototypes and anchors are retained, except the nonpublic embedded-contract data element replaced by direct JSON downloads. Browser and actual deployment evidence is separate from source checks.
+網站由四個不同責任的閱讀入口組成，使用同一導覽與視覺基礎：
 
+- 產品：說明目的、價值、第一個完整版本與產品邊界，不放工程代號或候選比較。
+- 功能：依小窩、生活內容、互動、檢視及版本範圍說明能力與責任。
+- 前端：依 App/Widget 邊界、畫面、共用客戶端、狀態與後續擴充說明。
+- 後端：依系統邊界、資料、服務、介面、流程、安全及運行說明。
 
-## HGR-01 review snapshot
-The four domain pages are public reading projections; HGR-01 is the separate software-engineering review entry. `catalog.json` publishes 14 curated software-engineering review documents and 14 referenced diagrams. Preparation notes and document-set administration files remain in the source repository but are excluded from the published review reader. The build verifies every published review edition and technical artifact by byte length and SHA-256. Raw working documents, private collaboration notes, cross-project references and management files remain in the source repository and are not deployed. Do not publish personal workspaces, private discussion records, management notes or credentials. Public deployment and live-browser checks are separate evidence. Preserve `.nojekyll` in the published branch so raw artifacts are not transformed.
+四頁是經核對來源後的閱讀投影，不是新的產品或技術規格權威。候選、後續方向與未決事項須清楚標示；不得把未確認內容寫成已採用或已實作。
 
+## 公開內容界線
 
-## Shared navigation and HGR-01 reader
-All five top-level tags use the same shared `navigation.css` component. HGR-01 renders the selected engineering originals with a Markdown parser, sanitizes generated HTML, renders Graphviz DOT blocks in the browser, and serves the 14 referenced SVG originals from the pinned snapshot. DOMPurify is locally vendored. The original files remain available as direct sources. The reader is a presentation layer, not a new authority or adoption decision.
+公開頁面不得包含私人討論、個人工作區路徑、內部管理紀錄、秘密或無關的跨專案資料。HGR-01 僅發布經整理的軟體工程審查文件與必要技術圖檔；原始工作文件仍留在來源庫，不直接部署。
+
+## 建置與驗證
+
+node site/build.mjs --check 會核對四頁生成結果、交換契約指紋、HGR-01 審查文件及 14 張圖檔。
+node site/build.mjs --output NEW_DIR 會產生隔離的網站輸出。請修改 site/templates、site/components、site/page-map.json，不要直接修改生成後的根目錄頁面。
+
+五個入口共用 navigation.css；四個領域頁共用 design.css。各頁的閱讀順序與內容責任分開維護。
