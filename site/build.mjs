@@ -35,7 +35,7 @@ const map=JSON.parse(read("page-map.json"));
 for(const [n,h] of Object.entries(map.contractHashes))if(createHash("sha256").update(read("contracts/"+n)).digest("hex")!==h)throw Error("contract digest mismatch "+n);
 const output=renderSite(read);
 const reviewRoot=join(root,"..","hgr-01"),catalogText=readFileSync(join(reviewRoot,"catalog.json"),"utf8"),review=JSON.parse(catalogText);
-if(review.snapshot!=="NCK-DOCSET-R8-20261213"||review.documents.length!==14||new Set(review.documents.map(d=>d.name)).size!==14)throw Error("review catalog");
+if(review.snapshot!=="nooki-engineering-review-20261213"||review.documents.length!==14||new Set(review.documents.map(d=>d.name)).size!==14)throw Error("review catalog");
 output["hgr-01/catalog.json"]=catalogText;
 output["hgr-01/index.html"]=readFileSync(join(reviewRoot,"index.html"),"utf8");
 for(const d of review.documents){
