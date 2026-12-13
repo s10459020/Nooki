@@ -787,7 +787,7 @@
         "hgr-01/review-documents/SRS.md",
         "hgr-01/review-documents/UI.md",
         "hgr-01/review-documents/V&V.md",
-        "hgr-01/review-documents/requirement-verification-matrix-R4.csv"
+        "hgr-01/documents/requirement-verification-matrix-R4.csv"
       ],
       "status": "F001 已核可義務；不因交付分期消失",
       "question": "哪些既有核可責任必須被新架構保留？"
@@ -811,7 +811,7 @@
       ],
       "sources": [
         "hgr-01/review-documents/V&V.md",
-        "hgr-01/review-documents/requirement-verification-matrix-R4.csv",
+        "hgr-01/documents/requirement-verification-matrix-R4.csv",
         "hgr-01/review-documents/evidence-register-R1.md"
       ],
       "status": "設計覆蓋與實際執行證據分開",
