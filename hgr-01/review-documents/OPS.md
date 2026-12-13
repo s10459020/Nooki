@@ -214,7 +214,7 @@ R1 was the initial operational design candidate; R2 established the current oper
 
 本 OPS R3 仍是運行設計工作草案。F001 v0.8 的刪帳撤回、作者撤回、作者專屬管理、私有本機草稿及資料清理義務，要求未來運行設計具備可恢復、可觀測及不誤報完成的處理方式；但不授權建立雲端專案、選定供應商、開啟帳單、部署或發布。
 
-`REQ-UPDATE` 的產品能力目前為 `DEFERRED`；這不取消工程交付前必要的內部 build/test/rollback/recovery 控制。反過來，OPS 中存在 CI/CD 或更新流程候選，也不代表已核准一個面向使用者的自動更新功能。產品 Scope、Feature Obligation、Evidence 與 Implementation Authorization 必須分開，定義見 Engineering Control Register。
+`REQ-UPDATE` 的產品能力目前為 `DEFERRED`；這不取消工程交付前必要的內部 build/test/rollback/recovery 控制。反過來，OPS 中存在 CI/CD 或更新流程候選，也不代表已核准一個面向使用者的自動更新功能。產品 Scope、Feature Obligation、Evidence 與 Implementation Authorization 必須分開，定義見 工程控制紀錄。
 
 ## 15. C10-G4 R1｜可運行技術配置、角色與復原證明（設計候選）
 承接 §2–12、EV-01、AR-02、NSD G1/G2 R3、SAD R6、ICD R5 §3.2。單一模組化 API + PostgreSQL + 私有 Storage + Auth、App/Widget 同包為最小部署候選。選 CL-01 優先比較而非供應商採用；本機以核可 Supabase/PostgreSQL 路線驗證真實交易/角色/Storage/Auth，不以 SQLite 原型冒認。若平台不能提供同連線交易、鎖/一致讀、受限角色及可驗恢復，先替換 adapter 或調整 hosting，不能放鬆權利與 Guard。無新服務、帳單、部署或正式環境授權。
@@ -252,4 +252,4 @@ G2 的 recoveryEpoch、Account fence、Membership epoch、withdrawal/hidden/cred
 ## 16. C10-G5 R1｜版本、刪帳及恢復責任整合
 G5 wire R1 只供審查，未發布；正式 API adapter 的 version allowlist、schema hash、migration checksum、app build/signature/channel、compatible version range、環境及批准須同一 release manifest。先在本機/隔離整合驗證真實 transaction/lock/Storage/Auth、失敗注入及舊新交換；Staging 僅按真實發布/restore 需要建立，Production 不提前操作。不可用回退 schema 復活已失效權利；回退需對應 data migration、negative facts、guard、key generation 及支持窗，不能證明安全則受影響範圍停止讀寫。API adapter 只轉 wire，不能複製領域權威；舊 credential replay 若不能安全承接需明確拒絕/退出支持，不偽相容。
 
-刪帳 lifecycle / cleanup：runtime UC 可信 fence close + durable deletion intent；maintenance 只在受限角色下經原 writer 重入處理本人作品撤回及 credential/qualification，不能繞過 domain/ownership；獨立證據記錄邏輯不可見與物理 cleanup 狀態；刪帳完成需對帳全部本人作品和負面事實，不以 Auth provider user absent 代替。restricted status mechanism 需有可驗本人的權限與期限、撤銷、事件／資料保存，不使用舊普通 session 或 operationId bearer；未證安全不發布該入口，保留核可人工處置。恢復時必驗 deletion fence、作者撤回、Guard 與資格水位；缺失 quarantine。日誌不含 bearer、原圖、私有草稿；事故角色/密鑰/保留期/清理窗口/恢復目標仍待實際責任與證據。F001 作者權利與刪帳承諾未取消。RPO/RTO、hosting、供應商、預算、上線時程等仍可依 HGR-R06/R07 延期；真實安全與恢復驗收不可免除。
+刪帳 lifecycle / cleanup：runtime UC 可信 fence close + durable deletion intent；maintenance 只在受限角色下經原 writer 重入處理本人作品撤回及 credential/qualification，不能繞過 domain/ownership；獨立證據記錄邏輯不可見與物理 cleanup 狀態；刪帳完成需對帳全部本人作品和負面事實，不以 Auth provider user absent 代替。restricted status mechanism 需有可驗本人的權限與期限、撤銷、事件／資料保存，不使用舊普通 session 或 operationId bearer；未證安全不發布該入口，保留核可人工處置。恢復時必驗 deletion fence、作者撤回、Guard 與資格水位；缺失 quarantine。日誌不含 bearer、原圖、私有草稿；事故角色/密鑰/保留期/清理窗口/恢復目標仍待實際責任與證據。F001 作者權利與刪帳承諾未取消。RPO/RTO、hosting、供應商、預算、上線時程等仍可依 後續工程審查項目/R07 延期；真實安全與恢復驗收不可免除。

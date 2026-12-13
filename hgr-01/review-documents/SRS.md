@@ -7,7 +7,7 @@
 
 ### 1.1 狀態維度及繼承義務
 
-本文件舊欄位「範圍/效力」保留歷史 J/P/C 來源標記；它不能作為單一採用狀態。所有 48 項需求的 `Scope / Authority / Adoption / Evidence / Implementation Authorization` 已逐項拆分於 Requirement Verification Matrix R2，定義以 Engineering Control Register R2 §1 為準。Scope 不代表採用或實作許可；P 不等於共同採用；C 不等於正式契約。
+本文件舊欄位「範圍/效力」保留歷史 J/P/C 來源標記；它不能作為單一採用狀態。所有 48 項需求的 `Scope / Authority / Adoption / Evidence / Implementation Authorization` 已逐項拆分於 需求驗證對照表，定義以 工程控制紀錄 §1 為準。Scope 不代表採用或實作許可；P 不等於共同採用；C 不等於正式契約。
 
 `F001-DRAWING-v0.8` 的已核可繼承義務以獨立 `Inherited Obligation` 欄位管理。`REQ-TOOLS`、`REQ-DRAFT`、`REQ-ACCOUNT` 等雖列為 Extension，仍須保留 F001 對應義務；不得因目前 MVP 不包含完整畫板而標為永久 N/A。F001 舊雙人分享及舊 Widget 全來源選擇則依 T03 分別列為相容審查／已取代，不得自動恢復。
 
@@ -108,7 +108,7 @@
 ### SRS-V01｜角色與首版用例
 **關注點：** 界定首版各角色與可觀察的操作，不描述 UI 路徑或實作呼叫  **版本：** R2 工作候選。 **表達：** UML 用例風格的角色關聯圖（非完整 UML metamodel）；無箭頭實線=角色參與；角色可由同一帳號兼任，不宣稱 UML 角色泛化；局部 UC 識別只用於本圖。
 
-[歷史閱讀投影（PRD/SRS/SAD R2；非現行 R4）](engineering-review-R2.html#SRS-V01)
+歷史設計圖表
 
 <details><summary>可重現圖形來源（Graphviz DOT）</summary>
 
@@ -146,7 +146,7 @@ subgraph cluster_0 { style="rounded,dashed"; color="#94a3b8"; fontname="Noto San
 ### SRS-V02｜首版概念領域模型
 **關注點：** 明示群組、資格、貼文、媒體及隱藏的關係，非物理 schema  **版本：** R2 工作候選。 **表達：** ER 概念關聯圖（數字基數）；無方向關聯；標籤左/右基數對應 DOT source/target，媒體未附著時無貼文，已發布首版照片有一個邏輯媒體 ID（bytes 可過期）；基數不等於當前授權；完整鍵/欄位由 DDS。
 
-[歷史閱讀投影（PRD/SRS/SAD R2；非現行 R4）](engineering-review-R2.html#SRS-V02)
+歷史設計圖表
 
 <details><summary>可重現圖形來源（Graphviz DOT）</summary>
 
@@ -178,7 +178,7 @@ edge [color="#64748b", fontcolor="#334155", fontname="Noto Sans CJK TC", fontsiz
 ### SRS-V03｜擴充領域關係
 **關注點：** 個人心情與群組貼文分開；活動消費貼文，不構建通用作品模型  **版本：** R2 工作候選。 **表達：** ER 概念關聯圖（個人方向候選）；數字基數為候選概念；projection 是衍生而非持久關聯。活動與群歸屬、跨群分享及互動細節待共同裁決；MoodRecord 等局部名稱非新正式 DATA ID。
 
-[歷史閱讀投影（PRD/SRS/SAD R2；非現行 R4）](engineering-review-R2.html#SRS-V03)
+歷史設計圖表
 
 <details><summary>可重現圖形來源（Graphviz DOT）</summary>
 
@@ -244,7 +244,7 @@ edge [color="#64748b", fontcolor="#334155", fontname="Noto Sans CJK TC", fontsiz
 須共同裁決：完整有效歷史與 PHOTO 舊政策、F001 雙人與作者特例、心情互動非貼文例外、活動與回饋新語意、生活集排序、通知設定；首版前須收斂必要權利、邀請治理及發布結果。架構可獨立推進，不把未決假裝已核可。數值品質門檻（效能、成本、保留、Widget 更新與撤權時間、相容窗）缺實測，後續 V&V/OPS 形成可測判準。
 
 ## 7. 下游與來源
-[SAD](SAD.md) 配置責任；SDD+DDS、ICD、UI、V&V、OPS 均已建立為現行工程入口，版本由本文件集 R3 固定。各文件仍是 WORKING_DRAFT，並非已共同採用。現階段消費 [NSD](nsd/NSD.md) LA-C04～10、[MVP Contract](nsd/mvp-contract.md) draft.1、[B1](nsd/b1-membership-governance.md)、[B2](nsd/b2-photo-publication.md)（含 R2），保留原契約不變。來源 [product](product.md) v17、[photo](photo.md) v4、[drawing](drawing.md) v6、[experience](experience.md) v14、[model](nsd/nsd-model.json) v11。既有 TEST ID 是追溯，不是測試通過。
+[SAD](SAD.md) 配置責任；SDD+DDS、ICD、UI、V&V、OPS 均已建立為現行工程入口，版本由本文件集 R3 固定。各文件仍是 WORKING_DRAFT，並非已共同採用。現階段消費 [NSD](nsd/NSD.md) LA-C04～10、MVP Contract draft.1、相關設計研究資料、相關設計研究資料（含 R2），保留原契約不變。來源 產品來源資料 v17、產品來源資料 v4、產品來源資料 v6、產品來源資料 v14、架構模型摘要 v11。既有 TEST ID 是追溯，不是測試通過。
 
 ## 8. R2 規格一致性及有限模型證據（2026-12-12）
 本輪檢查 48 個需求 ID 唯一且都有 PRD 能力引用及 SAD 責任列（探索/延期可明示無分派，偏好等仍有缺責）；48 條 AC 是設計驗收規格，**不是已通過測試**。15 條 BR 為精確述詞/不變量；未全部可執行。實際執行 DR 表 2×3=6 種輸入全覆蓋；BR-01 6 筆正反例、BR-02/09/10/11 各 2 筆唯一性抽象正反例；皆符合預期。BR-07/08 重跑 既有可靠性模型 R6 的既有 Python 有限狀態檢查（15 states/27 transitions、4 述詞無反例、5 個 mutation 被偵測）。未重新設計可信 N fence，未模擬第二次真發布；非資料庫或 Android 實測。其他 BR 僅有邏輯規格與人工對照，後續 SDD/DDS/ICD/V&V 仍須消費。

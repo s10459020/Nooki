@@ -38,8 +38,8 @@
       "revision": "審查整理版",
       "renderMode": "markdown",
       "path": "review-documents/ICD.md",
-      "bytes": 37932,
-      "sha256": "94f4dbd06eee3f975835af6a143a3dc2dcbe54f85e4cf20aeb6285739a502a2b"
+      "bytes": 37863,
+      "sha256": "324185d25100f1e6bbeb437904bb92ad572c8493f058f71d8abbaa2b3136ad74"
     },
     {
       "name": "UI.md",
@@ -74,8 +74,8 @@
       "revision": "審查整理版",
       "renderMode": "markdown",
       "path": "review-documents/SAD.md",
-      "bytes": 44982,
-      "sha256": "d6b559e90eb48f2a56c66b2386a8818f65dce73a98dc1c8ffa8fd135537cb360"
+      "bytes": 44439,
+      "sha256": "cf49d99d3181fcf942a8d51a0a76fa371b95cf016fce8c764ed7829bee2aafb8"
     },
     {
       "name": "SDD-DDS.md",
@@ -83,8 +83,8 @@
       "revision": "審查整理版",
       "renderMode": "markdown",
       "path": "review-documents/SDD-DDS.md",
-      "bytes": 78335,
-      "sha256": "2bca053dfdd6c7ca9a1c0ee9d95fdb90e57e86784ffc4e24bd2ec8dc44d931fd"
+      "bytes": 55064,
+      "sha256": "642a6d931493e1a1edf10d6c6ec89f4a0f9d2a2f10ac52a96a2c9c71470fc40f"
     },
     {
       "name": "PRD.md",
@@ -92,8 +92,8 @@
       "revision": "審查整理版",
       "renderMode": "markdown",
       "path": "review-documents/PRD.md",
-      "bytes": 14223,
-      "sha256": "cfdf2a195cf7a8bd4de28e631b6a747cab593d7ca63cc0e718aaea02aa152f27"
+      "bytes": 14014,
+      "sha256": "72a10cb2202c3d0aeefd191f5448359e7ab5dab90d4dd81eff7ca2b4a8fb36db"
     },
     {
       "name": "SRS.md",
@@ -101,8 +101,8 @@
       "revision": "審查整理版",
       "renderMode": "markdown",
       "path": "review-documents/SRS.md",
-      "bytes": 39774,
-      "sha256": "eff6eba298d25e8fec4923901b09fac6b87791d4d7ed080d31f25c3ac5a798d4"
+      "bytes": 39461,
+      "sha256": "fcd5f3587e14d53305bc8f50705bba768fd33755ae0b5f28606e7ccb7c84cf81"
     },
     {
       "name": "evidence-register-R1.md",
@@ -129,8 +129,8 @@
       "revision": "審查整理版",
       "renderMode": "markdown",
       "path": "review-documents/OPS.md",
-      "bytes": 22056,
-      "sha256": "03980c486695dbb163133a21e4f87c52dbfababf726fa8fc64b31c7897a002cb"
+      "bytes": 22063,
+      "sha256": "0c5205518721c6bc0921006acbc5d9718935c3af1f733f8fa99adf1956bc18af"
     }
   ],
   "readerVersion": "R2",

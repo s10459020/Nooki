@@ -25,7 +25,7 @@ LA-D01～09 為已確認個人架構方向：業務語意/工程元件分離、�
 ### SAD-V01｜系統情境（C4 L1）
 **關注點：** 成員、維護者及 Nooki 與外部認證供應者的系統邊界  **版本：** R2 工作候選。 **表達：** C4 System Context 風格；箭頭使用者/系統→被使用者；此層不畫 App/Widget、DB 或程式類別；外部 Auth 為候選，未核定部署。
 
-[歷史閱讀投影（PRD/SRS/SAD R2；非現行 R4）](engineering-review-R2.html#SAD-V01)
+歷史設計圖表
 
 <details><summary>可重現圖形來源（Graphviz DOT）</summary>
 
@@ -49,7 +49,7 @@ edge [color="#64748b", fontcolor="#334155", fontname="Noto Sans CJK TC", fontsiz
 ### SAD-V02｜容器視圖（C4 L2）
 **關注點：** 區分實際應用運行單位、資料儲存及外部認證；Widget 不是獨立服務  **版本：** R2 工作候選。 **表達：** C4 Container 風格；箭頭為容器運行交換，非程式 imports；DB/Storage 是服務所用資料資源，實際託管/供應商未定；媒體 adapter 的具體上傳路徑待 ICD；不畫未核可直接存取。
 
-[歷史閱讀投影（PRD/SRS/SAD R2；非現行 R4）](engineering-review-R2.html#SAD-V02)
+歷史設計圖表
 
 <details><summary>可重現圖形來源（Graphviz DOT）</summary>
 
@@ -79,7 +79,7 @@ subgraph cluster_0 { style="rounded,dashed"; color="#94a3b8"; fontname="Noto San
 ### SAD-V03｜後端元件視圖（C4 L3）
 **關注點：** 後端交換、用例、領域規則及基礎設施的責任配置  **版本：** R2 工作候選。 **表達：** C4 Component 風格（選擇性投影）；箭頭為運行調用/消費；只選群資格與貼文代表規則，邀請、治理、隱藏及其他元件見 §3/4；完整 49 節點與用例協作見 §3/4；UC 為局部架構角色非新增正式 MOD。
 
-[歷史閱讀投影（PRD/SRS/SAD R2；非現行 R4）](engineering-review-R2.html#SAD-V03)
+歷史設計圖表
 
 <details><summary>可重現圖形來源（Graphviz DOT）</summary>
 
@@ -121,7 +121,7 @@ subgraph cluster_0 { style="rounded,dashed"; color="#94a3b8"; fontname="Noto San
 ### SAD-V04｜原始碼依賴方向
 **關注點：** 避免把 runtime 調用與接口實現混為一談；展示必要的依賴反轉  **版本：** R2 工作候選。 **表達：** 型別化依賴圖（UML-informed）；實線箭頭=原始碼必要依賴候選；虛線空三角=實現 port；純業務不依賴 I/O。實際套件與語言待 SDD，非完整 UML realization 規格。
 
-[歷史閱讀投影（PRD/SRS/SAD R2；非現行 R4）](engineering-review-R2.html#SAD-V04)
+歷史設計圖表
 
 <details><summary>可重現圖形來源（Graphviz DOT）</summary>
 
@@ -334,7 +334,7 @@ edge [color="#64748b", fontcolor="#334155", fontname="Noto Sans CJK TC", fontsiz
 ### SAD-V05｜可靠發布運行協作
 **關注點：** 以事件與效果顯示操作交易、外部 I/O 及未知結果的邊界  **版本：** R2 工作候選。 **表達：** 動態流程圖（非 UML 循序圖）；箭頭為先後/分支，非原始碼相依；圖省略一般輸入錯誤及失權，失權優先走 SRS DR-01；終止 fence 是待設計假設，非現有 wire 保證。
 
-[歷史閱讀投影（PRD/SRS/SAD R2；非現行 R4）](engineering-review-R2.html#SAD-V05)
+歷史設計圖表
 
 <details><summary>可重現圖形來源（Graphviz DOT）</summary>
 
@@ -380,7 +380,7 @@ edge [color="#64748b", fontcolor="#334155", fontname="Noto Sans CJK TC", fontsiz
 ### SAD-V06｜候選部署與信任邊界
 **關注點：** 端點、後端、私有資料資源與維護角色的信任隔離；本機/測試/雲端不得混用  **版本：** R2 工作候選。 **表達：** 部署/信任拓撲（C4 Deployment 風格的邏輯候選）；虛線群框=信任/部署邊界，箭頭=允許的候選通訊；每個環境各有獨立資源、secret 與權限；無實際主機/供應商/網路配置承諾。
 
-[歷史閱讀投影（PRD/SRS/SAD R2；非現行 R4）](engineering-review-R2.html#SAD-V06)
+歷史設計圖表
 
 <details><summary>可重現圖形來源（Graphviz DOT）</summary>
 
@@ -426,7 +426,7 @@ subgraph cluster_2 { style="rounded,dashed"; color="#94a3b8"; fontname="Noto San
 本文件覆蓋 AV-01～10 的架構責任，深度不等於全部完成。G1 可信權威、帳號 fence 與鎖序、G2 操作結果/終止/憑據恢復/失效/分頁已由 [SDD+DDS R4](SDD-DDS.md) 與 [ICD R4](ICD.md) 深化成候選；不是完整新版 schema 或共同採用。G3 遠期業務、G4 技術運行、G5 最終整合仍待；HGR 準備進行中。現有 draft.1 21 操作及 schema、原型、PG-01、B1/B2 有限設計證據不是實際服務驗收。需要 PostgreSQL 並行、真 Auth/RLS/Storage、Android/Widget、費用/延遲、遷移與復原測試，並核對共同權利政策與前端設計。整體工程審查 OPEN。
 
 ## 9. 來源及文件關係
-[SRS](SRS.md) 提供需求權威入口；[NSD](nsd/NSD.md) v34 LA-D01～09/LA-C04～10 與 [AR-02](nsd/architecture-ar02.md) 候選為設計來源；[nsd-model.json](nsd/nsd-model.json) v11 為原 219 物件/556 關係歷史追溯，尚未同步本稿，歷史 HTML 不作現行投影。SDD+DDS R4、ICD R4、UI R4、V&V R4、OPS R3 均已建立為文件入口，仍待語意整合及共同審查；暫時引用 [B1](nsd/b1-membership-governance.md)、[B2](nsd/b2-photo-publication.md)、[MVP Contract](nsd/mvp-contract.md)、[EV-01](nsd/architecture-evolution.md)。原 AR-02 交易入口、舊心情貼文索引、普通每日主題、通用草稿方向不作本稿現行候選；保留來源供追溯，不修改共同決議。
+[SRS](SRS.md) 提供需求權威入口；[NSD](nsd/NSD.md) v34 LA-D01～09/LA-C04～10 與 相關設計研究資料 候選為設計來源；架構模型摘要 v11 為原 219 物件/556 關係歷史追溯，尚未同步本稿，歷史 HTML 不作現行投影。SDD+DDS R4、ICD R4、UI R4、V&V R4、OPS R3 均已建立為文件入口，仍待語意整合及共同審查；暫時引用 相關設計研究資料、相關設計研究資料、MVP Contract、EV-01。原 AR-02 交易入口、舊心情貼文索引、普通每日主題、通用草稿方向不作本稿現行候選；保留來源供追溯，不修改共同決議。
 
 ## 10. 模型一致性與設計限制
 R2 以分離模型取代 R1 混合 Mermaid 圖。6 個 SAD 視圖與各表之間以相同識別及型別關係對應，實際 DOT→SVG 渲染並逐圖核對節點、邊端點及標籤。既有 49 MOD 與 48 REQ（含六個增量）已核對，增量保留明示缺責；19 組織/環境節點不計為獨立部署。原 NSD graph 219/556 仍為歷史追溯，未同步全部舊語意；不得由其舊描述推翻本 R2 工作候選。SRS 新增 AC/BR 不是新正式 Check 或 wire contract。圖形編譯、端點檢查與邏輯抽象驗證不能替代 V3 全語意一致性或 V4 實際工程驗收；整體工程審查 OPEN。

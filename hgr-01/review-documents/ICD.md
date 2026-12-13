@@ -4,14 +4,14 @@
 
 ## 1. 契約分層與版本權威
 
-* wire 現行交換候選唯一欄位來源：[mvp-contract.schema.json](nsd/mvp-contract.schema.json)（JSON Schema Draft 2020-12），[操作目錄](nsd/mvp-operations.json)（21 項）。`現行資料交換草案` 保持封閉結構；ICD 本文是其語意入口與新版差異設計，**不改其版本、操作或 enum**。非共同採用或正式 API。
+* wire 現行交換候選唯一欄位來源：[資料交換結構](g5-wire.schema.json)（JSON Schema Draft 2020-12），[資料交換操作](g5-wire-operations.json)（21 項）。`現行資料交換草案` 保持封閉結構；ICD 本文是其語意入口與新版差異設計，**不改其版本、操作或 enum**。非共同採用或正式 API。
 * 內部介面以 §3 定義；命令業務行為由 [SDD+DDS](SDD-DDS.md) 維護，權利依 [SRS](SRS.md)。HTTP route、OpenAPI、後端語言及 transport 實際形式尚未定，不提前新增假 endpoint。
 * envelope：`contractVersion`, `requestId`, `args`；response 回相同 version/requestId，`data XOR error`。可信 actor 由服務端核身取得，不接受 client authorId。group scope 帶 groupId/membershipEpoch；write 再帶固定 operationId；requestId 只是傳輸關聯，不作冪等鍵。每次收到 response 先驗當前 client context，再驗版本、schema、作用域、目標識別、父關係、排序/去重。過時回應直接 discard，不更新現在的帳號或群資料。
 
 ### ICD-V01｜交換與查核路徑
 概念交換流程，不是繞過 API 的網路路徑；丟失回應後只查核原意圖；新版 seal 是明示命令，尚未採用。
 
-[歷史閱讀投影（ICD R1；非現行 R3）](detail-review-R1.html#ICD-V01)
+歷史設計圖表
 
 <details><summary>可重現圖形來源（DOT）</summary>
 
