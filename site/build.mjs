@@ -26,7 +26,7 @@ function renderSite(read){
  }
  need(Object.keys(pub.blocks||{}).length===0&&used.size===0,"unexpected publication blocks");
  out["design.css"]=read("assets/design.css");out["navigation.css"]=read("assets/navigation.css");
- out["mvp-contract.schema.json"]=schema;out["mvp-operations.json"]=operations;
+
  return out;
 }
 const root=dirname(fileURLToPath(import.meta.url));
@@ -34,6 +34,7 @@ const read=n=>{const p=resolve(root,n),r=relative(root,p);if(r.startsWith("..")|
 const map=JSON.parse(read("page-map.json"));
 for(const [n,h] of Object.entries(map.contractHashes))if(createHash("sha256").update(read("contracts/"+n)).digest("hex")!==h)throw Error("contract digest mismatch "+n);
 const output=renderSite(read);
+if(existsSync(join(root,"..","mvp-contract.schema.json"))||existsSync(join(root,"..","mvp-operations.json")))throw Error("internal draft contracts must not be published");
 const reviewRoot=join(root,"..","hgr-01"),catalogText=readFileSync(join(reviewRoot,"catalog.json"),"utf8"),review=JSON.parse(catalogText);
 if(review.snapshot!=="nooki-engineering-review-20261213"||review.documents.length!==14||new Set(review.documents.map(d=>d.name)).size!==14)throw Error("review catalog");
 output["hgr-01/catalog.json"]=catalogText;
