@@ -1,15 +1,6 @@
 # PRD｜Nooki 產品需求文件
-> Document ID: `PRD-NOOKI-001`
-> Revision: `R4`
-> Document Status: `WORKING_DRAFT`
-> Document Responsibility: 產品目的、受眾、能力與範圍
-> Decision Authority: PRD 是產品意圖與範圍的整理入口；決策效力依共同基準、已核可 Feature、產品負責人方向及個人提案分別標示。
-> Maintainer: `Nooki SE-01`（文件責任，不代表人員任命）
-> Governing Product Baseline: `NCK-20261210-R1`（Git blob `17d0f160650663e9c436c4a905fecc45cf28a07d`）
-> Control Vocabulary: [Engineering Control Register](../management/document-control-remediation-R1/engineering-control-register-R2.md) §1
-> Document Set: `NCK-DOCSET-R3-20261212`（固定審查快照；不是核可基準）
-> Current Implementation Authorization: `RESEARCH_ONLY`
-> Last Reviewed: `2026-12-12`
+
+> 審查整理版。保留軟體需求、設計、介面、驗證與未決事項；省略內部管理、私人協作及跨專案資訊。
 
 ## 1. 產品目的與受眾
 Nooki 是為已有關係的私人群組打造的輕量生活分享與陪伴平台。使用者可自然感知彼此的日常，不要求同步在線、每日分享或回覆；不以陌生人交友、提高親密度、人氣或活躍率為目的。小窩是人際作用域，一群一窩；不是前置的虛擬房間工程。個人生活感知與共同脈絡並重，重視舒適、安心、自願、體面退出。
@@ -26,7 +17,7 @@ Nooki 是為已有關係的私人群組打造的輕量生活分享與陪伴平�
 
 ## 3. 交付範圍
 
-範圍標記只表示產品交付分期，不是決策權威、採用狀態或實作授權。已核可 Feature 的繼承義務獨立於 MVP／Extension 標記；即使相關能力列為 Extension，也不得將其既有義務標成不適用或靜默刪除。狀態維度與 F001 繼承義務以 [Engineering Control Register](../management/document-control-remediation-R1/engineering-control-register-R2.md) 為唯一共通定義，逐項映射見 [Requirement Verification Matrix R2](../management/document-control-remediation-R1/requirement-verification-matrix-R2.csv)。
+範圍標記只表示產品交付分期，不是決策權威、採用狀態或實作授權。已核可 Feature 的繼承義務獨立於 MVP／Extension 標記；即使相關能力列為 Extension，也不得將其既有義務標成不適用或靜默刪除。狀態維度與 F001 繼承義務以 Engineering Control Register 為唯一共通定義，逐項映射見 Requirement Verification Matrix R2。
 | 範圍 | 內容 | 權威及限制 |
 |---|---|---|
 | 第一個完整 MVP | Android 群組照片發布、合法觀看、自願群組 Widget；建立/加入、基本資格、安全退出、必要權利及可靠交換 | 共同核心方向；具體權利及契約仍有待共同裁決，不宣稱全部規格核可 |
@@ -43,7 +34,7 @@ Nooki 是為已有關係的私人群組打造的輕量生活分享與陪伴平�
 ## 5. 產品限制與真正的未決
 - 共同基準與 F001 v0.8 歷史/雙人/專屬草稿/作者特殊權利仍需發版相容；不以最新個人方向取消原義務。PHOTO 舊新人歷史限制與 DW-D01 完整有效歷史須共同裁決。
 - 資料權利、邀請、群主永久失效、保留及刪帳、媒體成本、安全與 Widget 殘留不可用低負擔為理由省略。
-- 前端體驗由雙方協作，現行候選不代替果子實際設計或共同採用。視覺、導航、活動呈現及偏好細節仍由 UI 工作文件深化。
+- 前端體驗由雙方協作，現行候選不代替前端設計責任人實際設計或共同採用。視覺、導航、活動呈現及偏好細節仍由 UI 工作文件深化。
 
 ## 6. 能力版圖（既有 ID，非新增發布承諾）
 以下 40 個 CAP 為歷史模型的穩定識別，已按現行語意校正描述；範圍是原模型分級，不等同共同採用。較新方向由 SRS 增量識別承接。
@@ -182,12 +173,12 @@ edge [color="#64748b", fontcolor="#334155", fontname="Noto Sans CJK TC", fontsiz
 [product.md](product.md) v17 為產品決策來源（DM-D01～11、DW-D01/D02、LP-D01、INV-D01、價值研究）；[photo.md](photo.md) v4、[drawing.md](drawing.md) v6、[experience.md](experience.md) v14 保留 Feature 與體驗研究義務；[SRS](SRS.md) 維護系統要求；[SAD](SAD.md) 維護架構。原始共同基準本輪未重新從 GitHub 取得，依已保存來源識別，不以本工作稿替換它。
 
 ## 9. R2 模型一致性
-40 項能力與 48 項 SRS 需求的明示引用已檢查；新增六個引用只為 R1 已有增量需求的追溯，不新增共同承諾。PRD-V01 選擇性能力圖及 PRD-V02 旅程圖由本文件 DOT 原件渲染；關係圖不替代完整能力表。R2 尚待人工大審查，價值未實測。
+40 項能力與 48 項 SRS 需求的明示引用已檢查；新增六個引用只為 R1 已有增量需求的追溯，不新增共同承諾。PRD-V01 選擇性能力圖及 PRD-V02 旅程圖由本文件 DOT 原件渲染；關係圖不替代完整能力表。R2 尚待整體工程審查，價值未實測。
 
 
 ## 10. 範圍、決策效力與繼承義務
 
 - §3 的 MVP／Extension／Exploration／Deferred 是交付範圍，不表示已共同採用或獲准實作。
 - 共同基準、共同方向、產品負責人方向、個人提案、已核可 Feature 義務及工程候選分別保留其來源效力；不得以單一「效力」欄位混合。
-- F001 v0.8 已核可義務另列於 [Engineering Control Register R2](../management/document-control-remediation-R1/engineering-control-register-R2.md) §2。REQ-TOOLS、REQ-DRAFT、REQ-ACCOUNT 等 Extension 標籤不取消繼承義務；但 F001 舊雙人分享與舊 Widget 選源已由 T03 進行相容／取代裁決，不得直接恢復為現行 MVP。
+- F001 v0.8 已核可義務另列於 Engineering Control Register R2 §2。REQ-TOOLS、REQ-DRAFT、REQ-ACCOUNT 等 Extension 標籤不取消繼承義務；但 F001 舊雙人分享與舊 Widget 選源已由 T03 進行相容／取代裁決，不得直接恢復為現行 MVP。
 - 本文件與其他七份文件目前均為 `WORKING_DRAFT`；`NCK-DOCSET-R2-20261212` 僅為固定審查快照，不是共同產品基準或實作授權。

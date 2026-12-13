@@ -1,14 +1,6 @@
 # UI Specification｜Nooki 使用者介面、旅程與狀態模型
 
-> Document ID: `UI-NOOKI-001`  
-> Revision: `R5`  
-> Document Status: `WORKING_DRAFT`  
-> Document Responsibility: 使用者介面資訊架構、畫面、互動、狀態呈現及可審查線框  
-> Decision Authority: UI 維護介面呈現與互動規格；產品規則及權利仍由 PRD/SRS 與有效共同基準決定。  
-> Governing Product Baseline: `NCK-20261210-R1`（Git blob `17d0f160650663e9c436c4a905fecc45cf28a07d`）  
-> Document Set: `NCK-DOCSET-R8-20261213`（工作文件快照，不是核可基準）
-> Current Implementation Authorization: `RESEARCH_ONLY`  
-> Last Reviewed: `2026-12-13`
+> 審查整理版。保留軟體需求、設計、介面、驗證與未決事項；省略內部管理、私人協作及跨專案資訊。
 
 ## 1. Purpose, authority and status
 
@@ -19,7 +11,7 @@
 | Label | Meaning |
 |---|---|
 | `BASELINE` | 共同基準已成立，可作現行 UI 工作依據 |
-| `PERSONAL_DIRECTION` | 菇菇雞已明示的產品方向；尚非共同基準，不得冒稱雙方已採用 |
+| `PERSONAL_DIRECTION` | 產品方向提出者已明示的產品方向；尚非共同基準，不得冒稱雙方已採用 |
 | `INHERITED_OBLIGATION` | F001 v0.8 等既有核可 Feature 的義務；不因 Extension 標記消失 |
 | `CANDIDATE` | 介面方案或呈現方式候選；尚待共同檢視／採用 |
 | `OPEN` | 缺少必要決定、來源資產或細部規格 |
@@ -41,10 +33,10 @@
 
 ### 1.3 Scope and authority guard
 
-- 共同基準 `NCK-20261210-R1` 優先於個人方向、公開提案與 mockup。
+- 共同基準 `共同產品基準` 優先於個人方向、公開提案與 mockup。
 - `product.md` 的 DM-D01～DM-D11、GJ-D01～03、DW-D01／02 等個人方向可供介面候選設計，但不因此成為共同契約。
 - F001 的畫板工具、私有本機草稿、目標確認、作者撤回、作者專屬管理及刪帳義務不得因其列為 Extension 而標示為永久 N/A。
-- 本輪不修改共同基準、PRD/SRS/SAD/SDD/ICD 的產品與權利語意，不改 `MVP-C01-draft.1`，不啟動 Codex、Android、資料庫、雲端或發布。
+- 本輪不修改共同基準、PRD/SRS/SAD/SDD/ICD 的產品與權利語意，不改 `現行資料交換草案`，不啟動 本機開發工具、Android、資料庫、雲端或發布。
 
 ## 2. Application information architecture
 
@@ -260,7 +252,7 @@ Widget (optional, independent binding per widget instance)
 2. 必須在確認前清楚列出尚待共同裁決的作品、群主角色、邀請、私人草稿、媒體及保留影響；不得用籠統「全部資料立即刪除」承諾。
 3. 提交後顯示處理中；部分失敗／結果未知不能顯示完成，也不能讓使用者以舊 session 繼續操作。
 4. 完成後不得恢復舊身分授權；F001-OBL-06 的作者作品撤回與其他作者作品保護義務仍須成立。
-5. 刪帳具體政策、保留期限及恢復／重試方式待 HGR-01 人工審查與後續權利契約，不由 UI 候選決定。
+5. 刪帳具體政策、保留期限及恢復／重試方式待 整體工程審查 人工審查與後續權利契約，不由 UI 候選決定。
 
 ### `UI-FLOW-10`｜F001 畫板、草稿恢復與作者專屬管理
 
@@ -400,10 +392,10 @@ F001 v0.8 的畫板工具與草稿生命週期是繼承義務。相關畫面雖�
 
 | Asset ID | Asset | Source / trace | Current status | Use rule |
 |---|---|---|---|---|
-| `UI-ASSET-LOGO-01` | Nooki 原始 Logo | 使用者提供的 Nooki 品牌設計對話（2026-12-10/11）；Library 根目錄另有 `溫馨友誼小角落「Nooki」.png` (`file_0000000018c88206bceb013e575d7153`) 與 `Nooki溫暖貓咪抱枕窩.png` (`file_0000000050c88206ac6d19ac865b1b62`)，但兩者尚未驗證哪一份是 canonical Logo | `SOURCE_TRACEABLE_BINARY_NOT_PINNED` | 不重繪、不裁切、不以候選檔替換原 Logo；高保真實作前需鎖定正確原件 |
+| `UI-ASSET-LOGO-01` | Nooki 原始 Logo | 既有 Nooki 品牌設計來源（2026-12-10/11）；內部資產庫 根目錄另有 `溫馨友誼小角落「Nooki」.png` (``) 與 `Nooki溫暖貓咪抱枕窩.png` (``)，但兩者尚未驗證哪一份是 canonical Logo | `SOURCE_TRACEABLE_BINARY_NOT_PINNED` | 不重繪、不裁切、不以候選檔替換原 Logo；高保真實作前需鎖定正確原件 |
 | `UI-ASSET-BRAND-01` | 品牌色彩／字體／比例參考 | 同一品牌設計對話及使用者提供的視覺參考 | `SOURCE_TRACEABLE_TOKENS_NOT_EXTRACTED` | 保留原方向；不從低解析預覽猜色碼或比例 |
 | `UI-ASSET-GROUP-COLOR-01` | 群組個別背景識別色 | 使用者於 2026-12-12 UI 討論確認的群組背景色方向 | `PERSONAL_DIRECTION_SOURCE_TRACEABLE_VALUES_NOT_PINNED` | 不改全域品牌色；實際群組色值沿用原始參考，不自行造值 |
-| `UI-ASSET-ACT-01` | 活動紀錄圖示替換稿 | 使用者在 Nooki UI 討論中提供的活動圖示參考（2026-12-11/12）；目前未找到可引用的獨立 Library 檔案 ID／路徑 | `CHAT_SOURCE_ONLY_BINARY_NOT_PINNED` | 不使用通用圖示替代；原始圖示需在高保真設計前重新連結到正式資產 |
+| `UI-ASSET-ACT-01` | 活動紀錄圖示替換稿 | 使用者在 Nooki UI 討論中提供的活動圖示參考（2026-12-11/12）；目前未找到可引用的獨立 內部資產庫 檔案 ID／路徑 | `CHAT_SOURCE_ONLY_BINARY_NOT_PINNED` | 不使用通用圖示替代；原始圖示需在高保真設計前重新連結到正式資產 |
 | `UI-ASSET-MOOD-01` | 心情頁視覺色彩方向 | 使用者在心情 UI 討論中選定的第二組色彩方向 | `CHAT_SOURCE_ONLY_TOKENS_NOT_PINNED` | 只作個人方向參考，不推導為全域品牌 token |
 
 以上明確記錄了可追溯來源與不可取得的原始位元；未聲稱已取得原始檔案 digest。這不阻止低保真架構審查，但在原始資產鎖定前不得進行像素級複製或正式視覺實作。
@@ -461,17 +453,17 @@ F001 v0.8 的畫板工具與草稿生命週期是繼承義務。相關畫面雖�
 | App 生活集與 Widget 排序分離 | §3.4 | Covered |
 | 品牌 Logo／token／活動圖示來源 | `UI-ASSET-LOGO-01` / `UI-ASSET-BRAND-01` / `UI-ASSET-ACT-01` | Source traceable; binary pinning remains before high-fidelity implementation |
 
-**F-06 裁決：`CLOSED_FOR_REVIEW_READINESS_WITH_ASSET_LIMITATIONS`。** 主要畫面、旅程、狀態、權利分離、排序及既有資產來源均已可供一次性人工大審查檢視。原始 Logo／品牌 token／活動圖示仍須在高保真視覺設計或實作前鎖定為可讀取的 Library 資產；不把此項誤稱為已完成像素級設計。
+**F-06 裁決：`CLOSED_FOR_REVIEW_READINESS_WITH_ASSET_LIMITATIONS`。** 主要畫面、旅程、狀態、權利分離、排序及既有資產來源均已可供一次性整體工程審查檢視。原始 Logo／品牌 token／活動圖示仍須在高保真視覺設計或實作前鎖定為可讀取的 內部資產庫 資產；不把此項誤稱為已完成像素級設計。
 
 ## 12. Revision history
 
 - R1：初始資訊架構與互動整理。
 - R2：延伸資訊架構、互動狀態及 F001 畫板義務。
-- R3：對齊文件集與 HGR-01 追溯，保留未裁決項目。
+- R3：對齊文件集與 整體工程審查 追溯，保留未裁決項目。
 - R4：完成 F-06 16 個畫面、12 條旅程、獨立狀態模型、逐畫面區塊契約、App／Widget 排序分離、貼文／回饋分層、心情／活動未來頁面及資產來源登錄；新增 UI-V08/V09 結構圖，不改產品基準、權利契約或實作授權。
 
 ## 13. C10-G5 R1｜交換候選消費規格（非新畫面／未共同採用）
-保留 16 screens/12 journeys/20 state presentation、既有九張圖與品牌資產界線。以下是狀態語意與前端消費責任，實際畫面與工程實現須果子核對，不跨讀私人研究。
+保留 16 screens/12 journeys/20 state presentation、既有九張圖與品牌資產界線。以下是狀態語意與前端消費責任，實際畫面與工程實現須前端設計責任人核對，不納入未公開設計資料。
 
 | 旅程／狀態 | G5 候選消費與畫面行為 |
 |---|---|
@@ -484,4 +476,4 @@ F001 v0.8 的畫板工具與草稿生命週期是繼承義務。相關畫面雖�
 | UI-FLOW-10、ST-17/18/20 | F001 草稿未知保留，可信提交才清；作者專屬入口僅本人可管理 metadata/撤回，不復活普通群歷史或默認媒體 bytes 讀取；完整畫板及舊雙人交換另行相容裁決。 |
 | UI-FLOW-11/12 | 個人心情/群互動/群貢獻獨立，日曆看歷史不構成貢獻；活動獨立呈現並消費 Post；回饋離線 queue 與一般發布分離；僅候選，未擴首版。 |
 
-HGR-R03 應由雙方確認正常/取消/未知/失權/恢復各主要畫面及責任；具體字句、互動視覺與資產可由前端專業主導，本節不改共同產品共識。後續實機仍需驗 Android/Widget 更新時效、可及性、版本拒絕、離線/跨機，T16 C35/C37 不結案。
+工程審查項目 應由雙方確認正常/取消/未知/失權/恢復各主要畫面及責任；具體字句、互動視覺與資產可由前端專業主導，本節不改共同產品共識。後續實機仍需驗 Android/Widget 更新時效、可及性、版本拒絕、離線/跨機，T16 C35/C37 不結案。

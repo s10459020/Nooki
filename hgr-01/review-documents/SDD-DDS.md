@@ -1,15 +1,6 @@
 # SDD+DDS｜Nooki 軟體詳細設計與資料設計規格
-> Document ID: `SDD-DDS-NOOKI-001`
-> Revision: `R6`
-> Document Status: `WORKING_DRAFT`
-> Document Responsibility: 軟體詳細設計、邏輯資料模型、操作及不變量
-> Decision Authority: SDD+DDS 是詳細設計與邏輯資料規格入口；不直接代表 SQL、程式碼或已驗證行為。
-> Maintainer: `Nooki SE-01`（文件責任，不代表人員任命）
-> Governing Product Baseline: `NCK-20261210-R1`（Git blob `17d0f160650663e9c436c4a905fecc45cf28a07d`）
-> Control Vocabulary: [Engineering Control Register](../management/document-control-remediation-R1/engineering-control-register-R2.md) §1
-> Document Set: `NCK-DOCSET-R8-20261213`（工作文件快照，不是核可基準）
-> Current Implementation Authorization: `RESEARCH_ONLY`
-> Last Reviewed: `2026-12-13`
+
+> 審查整理版。保留軟體需求、設計、介面、驗證與未決事項；省略內部管理、私人協作及跨專案資訊。
 
 ## 1. 適用範圍與消費關係
 
@@ -102,7 +93,7 @@
 | Post / RecipientState / Media | POST / HIDE / PREP；分別管理原文、本人隱藏、附著及位元 | Feed、回執、object key、已下載內容 |
 | Operation guard / detail | RECEIPT；一個 actor/op 終態；可清理明細 | requestId、HTTP 成功、client 自報 digest、逾時 |
 
-定義 `accountOK(a) := a.state=active`；`current(m) := m.endedAt=null`；`ownerOK(g) := card({m | m.group=g ∧ current(m) ∧ m.role=owner ∧ accountOK(m.account)})=1 ∧ card({m | m.group=g ∧ current(m) ∧ m.role=owner})=1`；`effectiveGroup(g) := g.state=active ∧ ownerOK(g)`。普通群操作須同時滿足 effectiveGroup、actor 的 accountOK、當前 membership epoch 及對資源的操作規則。初始入群、建群、帳號管理及 F001 作者專屬入口採各自 guard，不能藉例外提升普通群權。暫時 blocked、裝置登出、token expired 不能被當作永久 owner loss；若產品帳號 blocked，普通授權保守拒絕，是否採不同群可用政策留 HGR-R02 比較。
+定義 `accountOK(a) := a.state=active`；`current(m) := m.endedAt=null`；`ownerOK(g) := card({m | m.group=g ∧ current(m) ∧ m.role=owner ∧ accountOK(m.account)})=1 ∧ card({m | m.group=g ∧ current(m) ∧ m.role=owner})=1`；`effectiveGroup(g) := g.state=active ∧ ownerOK(g)`。普通群操作須同時滿足 effectiveGroup、actor 的 accountOK、當前 membership epoch 及對資源的操作規則。初始入群、建群、帳號管理及 F001 作者專屬入口採各自 guard，不能藉例外提升普通群權。暫時 blocked、裝置登出、token expired 不能被當作永久 owner loss；若產品帳號 blocked，普通授權保守拒絕，是否採不同群可用政策留 工程審查項目 比較。
 
 **帳號事件流程。** 可信生命週期用例以經核對的 eventId、subject、預期 accountRevision 及政策為輸入；排他鎖 Account 後提交狀態、revision++ 與必要事件去重證據，這是 fence 線性化點。永久刪帳意圖先以受控 deleting 停止新權利，最終 deleted 與實體資料清理分開；事件紀錄是邏輯責任，不預定新表。Auth webhook 只有在來源、簽章、重送、順序與對象對照成立後才能消費；未核實訊號不直接觸發永久失效。外部 session 撤銷及逐群治理在 fence commit 之後執行，失敗不回滾 fence。owner 不可用即使 Group row 仍 active，也先拒一般群操作；逐群處置依實際共同政策，不自動解散或選接任者。
 
@@ -527,7 +518,7 @@ Canonical intent 由服務端依版本正規化全部業務參數、actor、原 
 | 新增 seal 有限序列（下一版候選） | 32 條長度 5 的 write/seal 序列；效果唯一且封存後不提交；unsafe late-write mutation 被偵測；CANDIDATE_ONLY，非 draft.1 測試 |
 | 擴充回饋 guard | 8 個布林/版本組合；只是抽象真值表 |
 
-新 seal 驗證只假設單鍵原子步驟，不模擬交易持鎖、兩連線、備份復原或過期；它驗證未來契約候選的抽象規格方向而非 DB 能力。`MVP-C01-draft.1` 不包含 seal／terminal-fence operation 或 no-effect 終止證明；此模型不得用來宣稱 draft.1 支援安全終止。可重現的核心轉移與測試（Python，無服務）：
+新 seal 驗證只假設單鍵原子步驟，不模擬交易持鎖、兩連線、備份復原或過期；它驗證未來契約候選的抽象規格方向而非 DB 能力。`現行資料交換草案` 不包含 seal／terminal-fence operation 或 no-effect 終止證明；此模型不得用來宣稱 draft.1 支援安全終止。可重現的核心轉移與測試（Python，無服務）：
 
 ```python
 from itertools import product
@@ -552,7 +543,7 @@ for seq in product(("write", "seal"), repeat=5):
 assert step(step(("absent", 0), "seal"), "write", True)[1] == 1
 ```
 
-待整合：共同權利 profile、F001 特殊作者、群主永久失效例外、前端實際操作、版控協商、真正 PostgreSQL/Storage/Android 證據、容量/期限/復原、擴充政策。SAD R4 的偏好缺責以本稿候選回饋，不登記新正式 MOD；原 219/556 graph 未改。C10-G1/G2 已有詳細設計候選，尚非全部缺口結案；UI R3、V&V R3、OPS R3 均已建立現行入口，仍有 F-06/F-07 等審查缺口。HGR-01 OPEN。
+待整合：共同權利 profile、F001 特殊作者、群主永久失效例外、前端實際操作、版控協商、真正 PostgreSQL/Storage/Android 證據、容量/期限/復原、擴充政策。SAD R4 的偏好缺責以本稿候選回饋，不登記新正式 MOD；原 219/556 graph 未改。C10-G1/G2 已有詳細設計候選，尚非全部缺口結案；UI R3、V&V R3、OPS R3 均已建立現行入口，仍有 F-06/F-07 等審查缺口。整體工程審查 OPEN。
 
 | 來源原件（本輪實際消費版本） | Revision | SHA-256 |
 | --- | --- | --- |
@@ -567,7 +558,6 @@ assert step(step(("absent", 0), "seal"), "write", True)[1] == 1
 | mvp-contract.schema.json | Draft 2020-12 source snapshot | 8bffa2e360c583c753e8658b070d5802758fdc48cc9c9455b28d1a0fe39275ed |
 | mvp-operations.json | source snapshot | bc0613339be3078ced6a3fcf6e175180220911b1ad2ab0e628a5dddcf8e113cc |
 | mvp-fixtures.json | source snapshot | 66dacc47481ace9941c6ecad3f387337cb3cbd50dd70d95c9c69c14faf831104 |
-
 
 
 ## 10. F001 繼承設計責任與限制
@@ -593,7 +583,7 @@ OperationGuard：唯一 (trustedActorId,operationId)，保存 operationName、co
 
 **11.3 作者專屬控制與刪帳候選（保全 F001，待共同政策）**
 - Author-control UC：active ProductAccount + trusted actor；ListMyControlledWorks 以作者所有權查最小本人作品 metadata（workId, kind, lifecycle, revision），每頁重驗；不讀一般群歷史、不帶他人資料。WithdrawMyWork 同 actor/op→Account→必要 Group/Resource 依同鎖序查作者而非會員資格；expectedRevision 防晚到競爭；已撤回不得復活，原效果去重。群不存在/解散也不自動擴權；如需讀本人原圖，另需窄權利及受控 media route，候選不默認允許。PHOTO/DRAWING/DRAWING_REPLY 標籤僅為作者控制的原權利類別；不等同採用遠期畫板/回覆發布 wire。
-- 刪帳狀態：active → deleting（明示可信 RequestAccountDeletion 取得 Account fence 排他鎖，原子記錄 deletion intent + accountRevision/fence closed + Guard；此點起拒普通本人命令及其所有作品新的普通受控讀）→ logical_withdrawal_complete（遍歷全部本人作品，對各原 writer 以持久工作及可重入 tx 撤回、關閉舊資格/憑據、依原治理政策處理 affected groups；完成對帳及負面事實證據）→ 物理清理另列 cleanupState。群主未決不讓群回到無主 active，群處置按 HGR-R02。不得代撤其他作者內容；不以 provider deletion event、cleanup job submitted 或 HTTP success 宣稱完成。Auth 外部停用/清理與產品邏輯事實分離；先保存最低必要恢復與刪除證據再執行授權清理。
+- 刪帳狀態：active → deleting（明示可信 RequestAccountDeletion 取得 Account fence 排他鎖，原子記錄 deletion intent + accountRevision/fence closed + Guard；此點起拒普通本人命令及其所有作品新的普通受控讀）→ logical_withdrawal_complete（遍歷全部本人作品，對各原 writer 以持久工作及可重入 tx 撤回、關閉舊資格/憑據、依原治理政策處理 affected groups；完成對帳及負面事實證據）→ 物理清理另列 cleanupState。群主未決不讓群回到無主 active，群處置按 工程審查項目。不得代撤其他作者內容；不以 provider deletion event、cleanup job submitted 或 HTTP success 宣稱完成。Auth 外部停用/清理與產品邏輯事實分離；先保存最低必要恢復與刪除證據再執行授權清理。
 - 普通 access fence 關閉後，僅允許專用 deletion status 驗證：以同一可信身份重新證明 deletion intent 所有權及短範圍能力，不接受 operationId 當 bearer；若 provider 身分已刪或無可證安全機制，通用拒絕並走已核可人工作業。候選不指定密碼/憑據發行實作；普通群/作品/媒體 read 或 Resolve 不因此恢復。用戶端只在可信刪帳狀態清除相應本機 F001 草稿及受控 session/cache，離線裝置及外部副本的殘留需量測，不保證遠端回收。
 - G3 RecipientPreference：PK(accountId,groupId)，revision，notification/unread allowlist；MOD-SYNC-STATE 專屬本人 writer，UC 驗權/CAS，不由 SESSION 或群主寫。dormant/重入政策依 §6.4 候選。心情貢獻、回饋元素、活動 Post slot 仍用 §6.4；不將歷史讀權當貢獻、不把 G3 候選列為首版 schema。
 

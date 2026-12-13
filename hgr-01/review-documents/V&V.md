@@ -1,15 +1,6 @@
 # V&V Specification｜Nooki 驗證與確認規格
-> Document ID: `VV-NOOKI-001`
-> Revision: `R6`
-> Document Status: `WORKING_DRAFT`
-> Document Responsibility: 驗證策略、追溯、測試設計及證據解讀
-> Decision Authority: V&V 維護驗證方法與證據效力；測試設計不等於執行，模型證據不等於產品驗收。
-> Maintainer: `Nooki SE-01`（文件責任，不代表人員任命）
-> Governing Product Baseline: `NCK-20261210-R1`（Git blob `17d0f160650663e9c436c4a905fecc45cf28a07d`）
-> Control Vocabulary: [Engineering Control Register](../management/document-control-remediation-R1/engineering-control-register-R3.md) §1
-> Document Set: `NCK-DOCSET-R8-20261213`（工作文件快照，不是核可基準）
-> Current Implementation Authorization: `RESEARCH_ONLY`
-> Last Reviewed: `2026-12-13`
+
+> 審查整理版。保留軟體需求、設計、介面、驗證與未決事項；省略內部管理、私人協作及跨專案資訊。
 
 ## 1. Purpose and evidence rules
 
@@ -34,7 +25,7 @@ V&V 同時包含：
 
 ### 1.2 Evidence record minimum
 
-每筆證據必須記錄：`Evidence ID, requirement/test ID, source revision/commit, build or model digest, environment, input/setup, expected oracle, observed result, logs/artifacts, date, limitations, reviewer`。詳細原件與逐筆欄位唯一維護於 [Evidence Register R1](../management/document-control-remediation-R1/evidence-register-R1.md)；本節只保留索引，不複製第二份詳細權威。需區分執行當時 digest 與後續讀回的保存快照 digest，後者不得倒推證明歷史執行使用同一 bytes。未記錄欄位必須明示 `UNKNOWN/NOT_RECORDED`，不得推測補填。沒有環境、版本或可觀察結果的「PASS」不可當成正式證據。若證據只支持未採用的未來契約候選，必須標為 `CANDIDATE_ONLY` 並只列入 Matrix 的 `candidate_evidenced_by`；不得混入現行契約證據。
+每筆證據必須記錄：`Evidence ID, requirement/test ID, source revision/commit, build or model digest, environment, input/setup, expected oracle, observed result, logs/artifacts, date, limitations, reviewer`。詳細原件與逐筆欄位唯一維護於 Evidence Register R1；本節只保留索引，不複製第二份詳細權威。需區分執行當時 digest 與後續讀回的保存快照 digest，後者不得倒推證明歷史執行使用同一 bytes。未記錄欄位必須明示 `UNKNOWN/NOT_RECORDED`，不得推測補填。沒有環境、版本或可觀察結果的「PASS」不可當成正式證據。若證據只支持未採用的未來契約候選，必須標為 `CANDIDATE_ONLY` 並只列入 Matrix 的 `candidate_evidenced_by`；不得混入現行契約證據。
 
 ## 2. V&V lifecycle and gates
 
@@ -68,7 +59,7 @@ G0–G5 是驗證成熟度的工程檢查點，不新增人工逐項批准流程
 
 ## 4. Traceability model
 
-The single current row-per-requirement control is [requirement-verification-matrix-R4.csv](../management/document-control-remediation-R1/requirement-verification-matrix-R4.csv); R3 is historical. It expands every relationship into full stable IDs and separates architecture allocation, current-contract test design (`verified_by`), next-version candidate test design (`candidate_verified_by`), current-scope evidence (`evidenced_by`), candidate-only evidence (`candidate_evidenced_by`), validation, current-gate N/A and inherited Feature references. Candidate-only tests/evidence never count as current MVP coverage or draft.1 acceptance. The matrix field `feature_obligation_refs` is a trace reference; the Control Register defines whether each referenced obligation is retained, pending or superseded. This matrix is authoritative for coverage accounting; this catalogue remains the test-case definition.
+The single current row-per-requirement control is requirement-verification-matrix-R4.csv; R3 is historical. It expands every relationship into full stable IDs and separates architecture allocation, current-contract test design (`verified_by`), next-version candidate test design (`candidate_verified_by`), current-scope evidence (`evidenced_by`), candidate-only evidence (`candidate_evidenced_by`), validation, current-gate N/A and inherited Feature references. Candidate-only tests/evidence never count as current MVP coverage or draft.1 acceptance. The matrix field `feature_obligation_refs` is a trace reference; the Control Register defines whether each referenced obligation is retained, pending or superseded. This matrix is authoritative for coverage accounting; this catalogue remains the test-case definition.
 
 ![Traceability chain](diagrams/vv-v02-traceability.svg)
 
@@ -161,17 +152,17 @@ The following are **test designs only**. They are not executed evidence. Cases t
 | VV-F001-AUTHOR-001 | REQ-ACCOUNT; F001-OBL-05 | Author leaves or group dissolves; invoke author-specific management entry; try to enumerate/read another author's work | Author can manage/withdraw only their own still-valid works; no general group membership/history access and no access to other authors' content | L1–L6; design only, policy details require reconciliation |
 | VV-F001-ACCOUNT-001 | REQ-ACCOUNT, REQ-DRAFT; F001-OBL-06 | Delete account with works across groups and private local drafts; inject failure between lifecycle steps; retry recovery | Account lifecycle does not report completion early; all authored works become unreadable after completion; other authors' works remain governed by their rights; deleted account drafts cannot be restored | L1–L7; design only, real provider/DB proof absent |
 
-### 5.7 Candidate next-version contract tests (not MVP-C01-draft.1)
+### 5.7 Candidate next-version contract tests (not 現行資料交換草案)
 
 | Test ID | Requirement | Setup / action | Expected result | Level / effect |
 |---|---|---|---|---|
-| VV-OP-003 | REQ-RELIABILITY; next-version terminal-fence candidate (ICD G2-01 / DC-07) | Candidate seal/terminal proof races a late PublishPost write under one durable serialization key | If durable no-effect seal commits first, every late write with the original operation is permanently rejected; if publication commits first, seal cannot report no-effect | L1, L5; CANDIDATE_ONLY — not a test of MVP-C01-draft.1 and not counted in current MVP test-design coverage |
+| VV-OP-003 | REQ-RELIABILITY; next-version terminal-fence candidate (ICD G2-01 / DC-07) | Candidate seal/terminal proof races a late PublishPost write under one durable serialization key | If durable no-effect seal commits first, every late write with the original operation is permanently rejected; if publication commits first, seal cannot report no-effect | L1, L5; CANDIDATE_ONLY — not a test of 現行資料交換草案 and not counted in current MVP test-design coverage |
 
-This case is retained for future-version design traceability only. `MVP-C01-draft.1` has no seal/terminal-fence operation or no-effect proof; its `ResolveOperation` outcomes remain `committed`, `unknown`, or `retry_same`. `retry_same`, timeout, missing receipt, and client-side elapsed time do not establish safe termination. The candidate test must not be executed or reported as a current-contract acceptance test until a separately versioned contract is jointly adopted and implemented.
+This case is retained for future-version design traceability only. `現行資料交換草案` has no seal/terminal-fence operation or no-effect proof; its `ResolveOperation` outcomes remain `committed`, `unknown`, or `retry_same`. `retry_same`, timeout, missing receipt, and client-side elapsed time do not establish safe termination. The candidate test must not be executed or reported as a current-contract acceptance test until a separately versioned contract is jointly adopted and implemented.
 
 ## 6. Existing evidence inventory
 
-逐筆 Evidence Record、來源快照 digest、執行時綁定狀態、環境、oracle、輸出、限制及 reviewer，唯一詳見 [Evidence Register R1](../management/document-control-remediation-R1/evidence-register-R1.md)。本節為索引：
+逐筆 Evidence Record、來源快照 digest、執行時綁定狀態、環境、oracle、輸出、限制及 reviewer，唯一詳見 Evidence Register R1。本節為索引：
 
 | Evidence ID | Source / record | Class | Observed result / status |
 |---|---|---|---|
@@ -181,9 +172,9 @@ This case is retained for future-version design traceability only. `MVP-C01-draf
 | `EV-B1-MODEL` | B1 governance model | MODEL_ONLY | 22/22 bounded checks |
 | `EV-B2-MODEL` | B2 publication model | MODEL_ONLY | 21/21 checks |
 | `EV-R6-TERM` | SDD-V02 terminal-fence candidate | CANDIDATE_ONLY / MODEL_ONLY | 32 length-5 write/seal sequences; unsafe late-write mutation detected |
-| `EV-R6-BR07-08` | SE-RC01 R6-E reliability model | MODEL_ONLY | 15 states、27 transitions、4 predicates、5 mutations |
-| `EV-UI-RESEARCH` | experience / HGR-03 frontend | DESIGN_ONLY | journey and UI candidates documented |
-| `EV-OPS-DESIGN` | release / HGR-04 quality-cloud | DESIGN_ONLY | update and cloud operation candidates documented |
+| `EV-R6-BR07-08` | 既有可靠性模型 R6-E reliability model | MODEL_ONLY | 15 states、27 transitions、4 predicates、5 mutations |
+| `EV-UI-RESEARCH` | experience / 整體工程審查 frontend | DESIGN_ONLY | journey and UI candidates documented |
+| `EV-OPS-DESIGN` | release / 整體工程審查 quality-cloud | DESIGN_ONLY | update and cloud operation candidates documented |
 | `EV-02` | BC-02-draft.1 | REPORTED_ONLY / synthetic | 17/17 |
 | `EV-05` | BC-05 | REPORTED_ONLY / synthetic SQLite | 256/256 |
 | `EV-06` | BC-06 | REPORTED_ONLY / synthetic SQLite | 98/98 |
@@ -211,7 +202,7 @@ Report separate values:
 
 A test suite may pass while a requirement remains untested; a requirement may have test design but no execution; a model pass cannot close an integration test.
 
-### Minimum exit for HGR-01 readiness
+### Minimum exit for 整體工程審查 readiness
 
 - Every MVP SRS requirement is mapped to design objects and one or more explicit test cases; extension/exploration/deferred items have a justified current-gate N/A only where no inherited Feature obligation remains.
 - All blocking open product / rights / governance / API decisions (including REQ-HISTORY, REQ-OWNER and F001 dyadic compatibility) are visible and not silently assumed.
@@ -225,15 +216,15 @@ A test suite may pass while a requirement remains untested; a requirement may ha
 | ID | Issue | Blocking effect |
 |---|---|---|
 | VV-OPEN-01 | Production Auth/PostgreSQL/RLS/Storage provider not selected or exercised | Cannot claim real security or transaction acceptance |
-| VV-OPEN-02 | Candidate next-version terminal fence has no real DB concurrency proof | Cannot claim the candidate no-effect terminal proof is safe; MVP-C01-draft.1 remains unknown/retry_same and cannot infer no-effect |
+| VV-OPEN-02 | Candidate next-version terminal fence has no real DB concurrency proof | Cannot claim the candidate no-effect terminal proof is safe; 現行資料交換草案 remains unknown/retry_same and cannot infer no-effect |
 | VV-OPEN-03 | Android App/Widget not implemented or device-tested | Cannot claim UI, accessibility, refresh, or cache acceptance |
-| VV-OPEN-04 | HGR-01 product/rights/API decisions remain open | Cannot declare product baseline accepted |
+| VV-OPEN-04 | 整體工程審查 product/rights/API decisions remain open | Cannot declare product baseline accepted |
 | VV-OPEN-05 | Performance SLO, capacity and budget not approved | Cannot claim Q04/Q12 acceptance |
 | VV-OPEN-06 | DB + media backup/restore not rehearsed | Cannot claim operational recovery readiness |
 
 ## 9. Revision
 
-R2 established explicit requirement IDs, test designs for previously unmapped MVP/F001 obligations, and the row-per-requirement traceability matrix. R3 repairs reverse traceability, separates current draft.1 tests from next-version candidate tests/evidence, and aligns the matrix/control-register references. All test cases remain design-only unless an Evidence ID explicitly records execution. R3 does not execute tests, approve product decisions, authorize deployment, or close HGR-01.
+R2 established explicit requirement IDs, test designs for previously unmapped MVP/F001 obligations, and the row-per-requirement traceability matrix. R3 repairs reverse traceability, separates current draft.1 tests from next-version candidate tests/evidence, and aligns the matrix/control-register references. All test cases remain design-only unless an Evidence ID explicitly records execution. R3 does not execute tests, approve product decisions, authorize deployment, or close 整體工程審查.
 
 ## 10. C10-G3／G4 R1｜設計反例與後續驗證（未執行）
 以下是既有 REQ／OPS-AC 的局部驗證設計，不新增正式 Task/Check 或 current draft.1 測試覆蓋；G3 屬未共同採用候選。用於 G5 查充分性及後續授權工程，證據仍需登錄；本輪沒有真實產品測試。

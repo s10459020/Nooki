@@ -1,15 +1,6 @@
 # SAD｜Nooki 軟體架構描述
-> Document ID: `SAD-NOOKI-001`
-> Revision: `R7`
-> Document Status: `WORKING_DRAFT`
-> Document Responsibility: 系統架構視角、元件責任、依賴及運行策略
-> Decision Authority: SAD 是架構責任與關係的主要描述入口；模型候選不等於已採用架構或實作。
-> Maintainer: `Nooki SE-01`（文件責任，不代表人員任命）
-> Governing Product Baseline: `NCK-20261210-R1`（Git blob `17d0f160650663e9c436c4a905fecc45cf28a07d`）
-> Control Vocabulary: [Engineering Control Register](../management/document-control-remediation-R1/engineering-control-register-R2.md) §1
-> Document Set: `NCK-DOCSET-R8-20261213`（工作文件快照，不是核可基準）
-> Current Implementation Authorization: `RESEARCH_ONLY`
-> Last Reviewed: `2026-12-13`
+
+> 審查整理版。保留軟體需求、設計、介面、驗證與未決事項；省略內部管理、私人協作及跨專案資訊。
 
 ## 1. 架構目標與系統情境
 服務私人群組低負擔分享；首版 Android App、Widget、可信後端及外部 Auth/DB/Storage。產品範圍及權利以 [PRD](PRD.md)、[SRS](SRS.md) 為來源。利益相關者：一般成員、群主、作者、Widget 使用者、前後端開發及維護者；他們分別關注自願使用、合法操作、內容控制、低注意力、可驗證契約、故障復原。架構描述不決定 UI 美術或部署授權。品質目標：隔離、資料一致性、可理解結果、恢復、可維護與低成本；定量門檻仍待實測。
@@ -162,7 +153,7 @@ edge [color="#64748b", fontcolor="#334155", fontname="Noto Sans CJK TC", fontsiz
 |---|---|
 | MOD-SYSTEM | 系統邊界，不是程式元件 |
 | MOD-CLIENT | Android App/Widget 部署與共用客戶端責任 |
-| MOD-APP | App 視圖與操作協調；果子確認內部設計 |
+| MOD-APP | App 視圖與操作協調；前端設計責任人確認內部設計 |
 | MOD-WIDGET | 獨立選群與合法呈現；非 App 選群副本 |
 | MOD-BACKEND | 單一服務候選；容納交換、用例、業務及適配 |
 | MOD-GROUP | 成員、邀請及治理責任群；不是巨大聚合 |
@@ -182,11 +173,11 @@ edge [color="#64748b", fontcolor="#334155", fontname="Noto Sans CJK TC", fontsiz
 
 | 既有 ID | 處置 | 層次 | 核心及排除責任 | 影響／限制 |
 |---|---|---|---|---|
-| MOD-APP-NAV | 保留 | P+A | 選群導航、失效返回；不授權 | 果子核對 |
-| MOD-APP-SHARE | 保留 | P+A | 固定目的群、編輯與提交呈現；不決定共享結果 | 果子核對 |
-| MOD-APP-VIEW | 保留 | P+A | 內容與空/錯誤/失權呈現；不保存跨帳真值 | 果子核對 |
-| MOD-WIDGET-BIND | 保留 | P+A | 每個 Widget 獨立選群及配置；不依賴 App 選群 | 果子與平台驗證 |
-| MOD-WIDGET-RENDER | 保留 | P+A | 消費合法投影、更新與點入；不擁有原文 | 果子與平台驗證 |
+| MOD-APP-NAV | 保留 | P+A | 選群導航、失效返回；不授權 | 前端設計責任人核對 |
+| MOD-APP-SHARE | 保留 | P+A | 固定目的群、編輯與提交呈現；不決定共享結果 | 前端設計責任人核對 |
+| MOD-APP-VIEW | 保留 | P+A | 內容與空/錯誤/失權呈現；不保存跨帳真值 | 前端設計責任人核對 |
+| MOD-WIDGET-BIND | 保留 | P+A | 每個 Widget 獨立選群及配置；不依賴 App 選群 | 前端設計責任人與平台驗證 |
+| MOD-WIDGET-RENDER | 保留 | P+A | 消費合法投影、更新與點入；不擁有原文 | 前端設計責任人與平台驗證 |
 | MOD-CLIENT-SESSION | 保留 | A | 帳號/會話/群/查詢世代閘門；不代替服務端驗權 | INT-01 |
 | MOD-CLIENT-READ | 保留 | A+I | 合法快取、查詢/分頁與失效；不寫業務權威 | INT-01/03 |
 | MOD-CLIENT-WRITE | 調整 | A+I | 固定意圖、operationId、未知對帳；發布已知失敗不自動補發，回饋策略分離 | B2/DM-D07 |
@@ -276,7 +267,7 @@ edge [color="#64748b", fontcolor="#334155", fontname="Noto Sans CJK TC", fontsiz
 | REQ-ACCOUNT | MOD-IDENTITY, MOD-CONTENT-POST, MOD-AUTHZ-RULE, MOD-SYNC-STATE | 產品刪帳/特殊作者權利缺協調設計，不等於 Auth 刪帳 |
 | REQ-RETENTION | MOD-MEDIA-PREP, MOD-MEDIA-READ, MOD-CONTENT-POST, MOD-STORE | 過期/撤回分離；期限與補償未驗 |
 | REQ-CACHE | MOD-CLIENT-SESSION, MOD-CLIENT-READ, MOD-SYNC-STATE | 作用域失效與重入重驗 |
-| REQ-UX | MOD-APP-NAV, MOD-APP-SHARE, MOD-APP-VIEW, MOD-WIDGET-RENDER | 清楚群組與狀態，果子核對 |
+| REQ-UX | MOD-APP-NAV, MOD-APP-SHARE, MOD-APP-VIEW, MOD-WIDGET-RENDER | 清楚群組與狀態，前端設計責任人核對 |
 | REQ-SETTINGS | MOD-APP-NAV, MOD-WIDGET-BIND, MOD-CLIENT-SESSION | 基本入口可及；DM-D10 持久偏好缺寫入責任 |
 | REQ-UPDATE | MOD-UPDATE-INSTALL, MOD-PLATFORM | 延後；簽署及相容窗口未決 |
 | REQ-VALUE | MOD-APP, MOD-WIDGET | 低負擔；真實價值須 T14 實證 |
@@ -432,18 +423,18 @@ subgraph cluster_2 { style="rounded,dashed"; color="#94a3b8"; fontname="Noto San
 | ARC-08 | 演進 | 先保持獨立用例協調，只有證據顯示穩定共性才抽取；不破壞交易/權利 | REQ-COMPAT；設計約束，實作未開始 |
 
 ## 8. 架構充分性、關鍵未決與驗證
-本文件覆蓋 AV-01～10 的架構責任，深度不等於全部完成。G1 可信權威、帳號 fence 與鎖序、G2 操作結果/終止/憑據恢復/失效/分頁已由 [SDD+DDS R4](SDD-DDS.md) 與 [ICD R4](ICD.md) 深化成候選；不是完整新版 schema 或共同採用。G3 遠期業務、G4 技術運行、G5 最終整合仍待；HGR 準備進行中。現有 draft.1 21 操作及 schema、原型、PG-01、B1/B2 有限設計證據不是實際服務驗收。需要 PostgreSQL 並行、真 Auth/RLS/Storage、Android/Widget、費用/延遲、遷移與復原測試，並核對共同權利政策與前端設計。HGR-01 OPEN。
+本文件覆蓋 AV-01～10 的架構責任，深度不等於全部完成。G1 可信權威、帳號 fence 與鎖序、G2 操作結果/終止/憑據恢復/失效/分頁已由 [SDD+DDS R4](SDD-DDS.md) 與 [ICD R4](ICD.md) 深化成候選；不是完整新版 schema 或共同採用。G3 遠期業務、G4 技術運行、G5 最終整合仍待；HGR 準備進行中。現有 draft.1 21 操作及 schema、原型、PG-01、B1/B2 有限設計證據不是實際服務驗收。需要 PostgreSQL 並行、真 Auth/RLS/Storage、Android/Widget、費用/延遲、遷移與復原測試，並核對共同權利政策與前端設計。整體工程審查 OPEN。
 
 ## 9. 來源及文件關係
 [SRS](SRS.md) 提供需求權威入口；[NSD](nsd/NSD.md) v34 LA-D01～09/LA-C04～10 與 [AR-02](nsd/architecture-ar02.md) 候選為設計來源；[nsd-model.json](nsd/nsd-model.json) v11 為原 219 物件/556 關係歷史追溯，尚未同步本稿，歷史 HTML 不作現行投影。SDD+DDS R4、ICD R4、UI R4、V&V R4、OPS R3 均已建立為文件入口，仍待語意整合及共同審查；暫時引用 [B1](nsd/b1-membership-governance.md)、[B2](nsd/b2-photo-publication.md)、[MVP Contract](nsd/mvp-contract.md)、[EV-01](nsd/architecture-evolution.md)。原 AR-02 交易入口、舊心情貼文索引、普通每日主題、通用草稿方向不作本稿現行候選；保留來源供追溯，不修改共同決議。
 
 ## 10. 模型一致性與設計限制
-R2 以分離模型取代 R1 混合 Mermaid 圖。6 個 SAD 視圖與各表之間以相同識別及型別關係對應，實際 DOT→SVG 渲染並逐圖核對節點、邊端點及標籤。既有 49 MOD 與 48 REQ（含六個增量）已核對，增量保留明示缺責；19 組織/環境節點不計為獨立部署。原 NSD graph 219/556 仍為歷史追溯，未同步全部舊語意；不得由其舊描述推翻本 R2 工作候選。SRS 新增 AC/BR 不是新正式 Check 或 wire contract。圖形編譯、端點檢查與邏輯抽象驗證不能替代 V3 全語意一致性或 V4 實際工程驗收；HGR-01 OPEN。
+R2 以分離模型取代 R1 混合 Mermaid 圖。6 個 SAD 視圖與各表之間以相同識別及型別關係對應，實際 DOT→SVG 渲染並逐圖核對節點、邊端點及標籤。既有 49 MOD 與 48 REQ（含六個增量）已核對，增量保留明示缺責；19 組織/環境節點不計為獨立部署。原 NSD graph 219/556 仍為歷史追溯，未同步全部舊語意；不得由其舊描述推翻本 R2 工作候選。SRS 新增 AC/BR 不是新正式 Check 或 wire contract。圖形編譯、端點檢查與邏輯抽象驗證不能替代 V3 全語意一致性或 V4 實際工程驗收；整體工程審查 OPEN。
 
 
 ## 11. 文件效力、架構配置與繼承義務
 
-本 SAD 的元件、關係、部署拓撲及架構約束均屬 `WORKING_DRAFT` 設計候選；需求配置表示預期責任，不代表元件已實作或已共同採用。每項需求的 `Scope / Authority / Adoption / Evidence / Implementation Authorization` 以 [工程控制登錄](../management/document-control-remediation-R1/engineering-control-register-R2.md) §1 及 [48 項需求追溯矩陣 R2](../management/document-control-remediation-R1/requirement-verification-matrix-R2.csv) 為準。
+本 SAD 的元件、關係、部署拓撲及架構約束均屬 `WORKING_DRAFT` 設計候選；需求配置表示預期責任，不代表元件已實作或已共同採用。每項需求的 `Scope / Authority / Adoption / Evidence / Implementation Authorization` 以 工程控制登錄 §1 及 48 項需求追溯矩陣 R2 為準。
 
 F001 繼承義務是跨越範圍標籤的架構輸入：私有本機畫板草稿、作者撤回、刪帳撤回全部本人作品、解散後作者本人專屬管理入口，均須有明確元件責任及安全邊界。它們不因 REQ-TOOLS／REQ-DRAFT／REQ-ACCOUNT 被標為 Extension 而取消。舊雙人分享仍屬相容審查，不得據舊架構圖直接建立雙人對話或好友子系統；舊 Widget 全來源選擇已由 T03 取代。
 
@@ -457,7 +448,7 @@ F001 繼承義務是跨越範圍標籤的架構輸入：私有本機畫板草稿
 | ProductAccount / IdentityBinding / AccessFence | MOD-IDENTITY 的產品生命週期 writer；AUTH-SDK 驗證外部可信事件/會話，不自行刪帳；UC 鎖序 | MEM/AUTHZ 讀當前事實；外部事件可信性、fence 和 owner race 真實驗證 |
 | 業務交易 | UC.<operation> 唯一協調，STORE 提供 tx/repo；API 分派，不自主 commit；OperationSlot 由 RECEIPT 在同 tx 使用 | INT-03/05/09；原 AR-02 RC06 的 API tx 語意被 LA-D09 取代，不建中央流程引擎 |
 | 各領域真值 | MEM 唯一資格/群 writer；INV 持 credential generation；GOV 持 proposal；POST 持內容/撤回；MEDIA-PREP 持 asset/attempt；HIDE 持本人隱藏 | 共同 transaction 協調但不讓一個領域直接寫另一權威；read/Widget 為投影 |
-| 作者專屬權利 | POST 的 author-control UC 只由可信 active actor 擁有自己的 work；與 group read 分離；群 fence 不授一般權，作者特殊權依 F001 | UI-ST-20；ICD author scope；候選僅最小可管理 metadata 與撤回，不默認可讀私有 bytes；政策/展示待 HGR-R02 |
+| 作者專屬權利 | POST 的 author-control UC 只由可信 active actor 擁有自己的 work；與 group read 分離；群 fence 不授一般權，作者特殊權依 F001 | UI-ST-20；ICD author scope；候選僅最小可管理 metadata 與撤回，不默認可讀私有 bytes；政策/展示待 工程審查項目 |
 | 刪帳 | IDENTITY 關 fence 與刪帳狀態；POST/MEM/MEDIA/RECEIPT 按原 writer 完成撤回、資格處置、媒體回收、證據保全；不可逆工作可重入 | 受限 status 不使用已失效普通權利；不以 Auth 刪除當產品完成；F001 本人全部作品及本機草稿 |
 | 心情、活動、回饋 | MOOD 的本人日別、群互動、貢獻分權；活動 DAIlY 的參與槽與 POST 同 UC；COMMENT/DECOR 維持父文、revision、原圖不變 | REQ-MOOD-HISTORY、REQ-TOPIC、REQ-FEEDBACK-DELIVERY；不以 Post 模型或通用作品替代心情 |
 | 接收偏好 | 建議 MOD-SYNC-STATE 的獨立 RecipientPreference writer，按本人及 group scope；AUTHZ/SESSION 不是 writer，投遞消費本人政策及合法來源 | REQ-PREF；重入/事件/預設未共同裁決；非首版新增承諾；現行使用者設定不因此被改寫 |

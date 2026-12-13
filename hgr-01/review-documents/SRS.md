@@ -1,22 +1,13 @@
 # SRS｜Nooki 軟體需求規格
-> Document ID: `SRS-NOOKI-001`
-> Revision: `R5`
-> Document Status: `WORKING_DRAFT`
-> Document Responsibility: 軟體需求、業務規則及接受條件
-> Decision Authority: SRS 是需求與業務規則的主要工程規格入口；不自行提升來源決策效力。
-> Maintainer: `Nooki SE-01`（文件責任，不代表人員任命）
-> Governing Product Baseline: `NCK-20261210-R1`（Git blob `17d0f160650663e9c436c4a905fecc45cf28a07d`）
-> Control Vocabulary: [Engineering Control Register](../management/document-control-remediation-R1/engineering-control-register-R2.md) §1
-> Document Set: `NCK-DOCSET-R8-20261213`（工作文件快照，不是核可基準）
-> Current Implementation Authorization: `RESEARCH_ONLY`
-> Last Reviewed: `2026-12-13`
+
+> 審查整理版。保留軟體需求、設計、介面、驗證與未決事項；省略內部管理、私人協作及跨專案資訊。
 
 ## 1. 範圍與需求用語
 依 [PRD R4](PRD.md)；MVP 是照片 App＋自願 Widget 的完整閉環。需求識別延續 NSD。範圍 mvp/extension/exploration/deferred 分別為首版設計範圍/擴充/探索/延期，並非實作授權。共同方向 J、個人方向 P、設計候選 C；已核可 Feature 的特例仍有效，不被 P 或 C 覆蓋。表列為可審查工作規格；接受條件 AC-<需求尾碼> 是本輪設計驗收識別，不是既有 TEST 或實際產品測試；§5 的有限模型檢查只驗抽象規則。表內「J+P」「P+既有」「C+P」分開共同方向、個人方向、候選及已採用 Feature 義務；不將整列一律核可。
 
 ### 1.1 狀態維度及繼承義務
 
-本文件舊欄位「範圍/效力」保留歷史 J/P/C 來源標記；它不能作為單一採用狀態。所有 48 項需求的 `Scope / Authority / Adoption / Evidence / Implementation Authorization` 已逐項拆分於 [Requirement Verification Matrix R2](../management/document-control-remediation-R1/requirement-verification-matrix-R2.csv)，定義以 [Engineering Control Register R2](../management/document-control-remediation-R1/engineering-control-register-R2.md) §1 為準。Scope 不代表採用或實作許可；P 不等於共同採用；C 不等於正式契約。
+本文件舊欄位「範圍/效力」保留歷史 J/P/C 來源標記；它不能作為單一採用狀態。所有 48 項需求的 `Scope / Authority / Adoption / Evidence / Implementation Authorization` 已逐項拆分於 Requirement Verification Matrix R2，定義以 Engineering Control Register R2 §1 為準。Scope 不代表採用或實作許可；P 不等於共同採用；C 不等於正式契約。
 
 `F001-DRAWING-v0.8` 的已核可繼承義務以獨立 `Inherited Obligation` 欄位管理。`REQ-TOOLS`、`REQ-DRAFT`、`REQ-ACCOUNT` 等雖列為 Extension，仍須保留 F001 對應義務；不得因目前 MVP 不包含完整畫板而標為永久 N/A。F001 舊雙人分享及舊 Widget 全來源選擇則依 T03 分別列為相容審查／已取代，不得自動恢復。
 
@@ -80,7 +71,7 @@
 | REQ-WIDGET-VIEW | mvp / C | Widget 空白／過期／已知失權 | 近期活動內容、空／過期／已知失權狀態；不承諾即時更新。 | AC-WIDGET-VIEW：已知失權停止受控呈現；空與過期可區分；OS 殘留單列實測。 | 空、過期、失權；時效不保證 | CAP-WIDGET-VIEW, TEST-WIDGET-E2E |
 | REQ-SYNC | mvp / P | 同帳換機／重新登入 | 同帳號重新登入/換機後同步當前合法持久群組、內容與個人狀態；個人隱藏跨機、重入有效。 | AC-SYNC：重驗後恢復合法持久內容和個人狀態；不恢復失權/已清理媒體/未提交暫態。 | LP-D01/DM-D07；不恢復失權資料、清理原媒體或未提交暫態；OS Widget 位置不保證。 | CAP-SYNC, TEST-SYNC, TEST-RIGHTS-E2E, TEST-MVP-CONSUME |
 | REQ-CACHE | mvp / P | 帳號或群資格失效、延遲回應 | 合法快取可用；已知失權不能再次呈現，恢復重新驗權。 | AC-CACHE：已知失權清除受控分區，舊世代回應拒絕，重入不沿用舊快取。 | 作用域失效與重入重驗 | CAP-LIFECYCLE, TEST-RIGHTS-E2E, TEST-MVP-CONSUME |
-| REQ-UX | mvp / C | 切群、無內容、錯誤或失權 | 辨識目前群組，正常、空白、錯誤、失權狀態分離。 | AC-UX：當前群清楚；正常空白與錯誤可區分；未授權資料不顯示。 | 清楚群組與狀態，果子核對 | CAP-UX, TEST-PHOTO-E2E |
+| REQ-UX | mvp / C | 切群、無內容、錯誤或失權 | 辨識目前群組，正常、空白、錯誤、失權狀態分離。 | AC-UX：當前群清楚；正常空白與錯誤可區分；未授權資料不顯示。 | 清楚群組與狀態，前端設計責任人核對 | CAP-UX, TEST-PHOTO-E2E |
 | REQ-SETTINGS | mvp / C | 使用帳號、群組與 Widget 設定 | 提供清楚的帳號/群組設定及自願 Widget 入口，基本可及。 | AC-SETTINGS：自願入口可達；設定不可授權內容；可及性具體判準待定。 | 逐窩通知及未讀偏好另見 REQ-PREF；不以設定授權內容。 | CAP-SETTINGS, TEST-QUALITY-UX |
 | REQ-VALUE | mvp / P | 自願小群真實試用 | 不強迫每日登入或回覆；陪伴價值須真實試用，不以活躍度冒充。 | AC-VALUE：參與者能描述自然接觸的生活資訊並評估負擔；不可用活躍度代替。 | 低負擔；真實價值須 T14 實證 | CAP-NOOKI, TEST-VALUE-FIELD |
 | REQ-SPEED | mvp / C | 代表裝置與網路、受控負載 | 不承諾即時；容量、更新延遲和成本目標待量測裁決。 | AC-SPEED：記錄延遲/容量/成本與更新；門檻未核定，不宣稱通過。 | 資源/延遲/成本未量測 | CAP-PRESENCE, TEST-QUALITY-RESOURCE |
@@ -256,7 +247,7 @@ edge [color="#64748b", fontcolor="#334155", fontname="Noto Sans CJK TC", fontsiz
 [SAD](SAD.md) 配置責任；SDD+DDS、ICD、UI、V&V、OPS 均已建立為現行工程入口，版本由本文件集 R3 固定。各文件仍是 WORKING_DRAFT，並非已共同採用。現階段消費 [NSD](nsd/NSD.md) LA-C04～10、[MVP Contract](nsd/mvp-contract.md) draft.1、[B1](nsd/b1-membership-governance.md)、[B2](nsd/b2-photo-publication.md)（含 R2），保留原契約不變。來源 [product](product.md) v17、[photo](photo.md) v4、[drawing](drawing.md) v6、[experience](experience.md) v14、[model](nsd/nsd-model.json) v11。既有 TEST ID 是追溯，不是測試通過。
 
 ## 8. R2 規格一致性及有限模型證據（2026-12-12）
-本輪檢查 48 個需求 ID 唯一且都有 PRD 能力引用及 SAD 責任列（探索/延期可明示無分派，偏好等仍有缺責）；48 條 AC 是設計驗收規格，**不是已通過測試**。15 條 BR 為精確述詞/不變量；未全部可執行。實際執行 DR 表 2×3=6 種輸入全覆蓋；BR-01 6 筆正反例、BR-02/09/10/11 各 2 筆唯一性抽象正反例；皆符合預期。BR-07/08 重跑 SE-RC01 R6 的既有 Python 有限狀態檢查（15 states/27 transitions、4 述詞無反例、5 個 mutation 被偵測）。未重新設計可信 N fence，未模擬第二次真發布；非資料庫或 Android 實測。其他 BR 僅有邏輯規格與人工對照，後續 SDD/DDS/ICD/V&V 仍須消費。
+本輪檢查 48 個需求 ID 唯一且都有 PRD 能力引用及 SAD 責任列（探索/延期可明示無分派，偏好等仍有缺責）；48 條 AC 是設計驗收規格，**不是已通過測試**。15 條 BR 為精確述詞/不變量；未全部可執行。實際執行 DR 表 2×3=6 種輸入全覆蓋；BR-01 6 筆正反例、BR-02/09/10/11 各 2 筆唯一性抽象正反例；皆符合預期。BR-07/08 重跑 既有可靠性模型 R6 的既有 Python 有限狀態檢查（15 states/27 transitions、4 述詞無反例、5 個 mutation 被偵測）。未重新設計可信 N fence，未模擬第二次真發布；非資料庫或 Android 實測。其他 BR 僅有邏輯規格與人工對照，後續 SDD/DDS/ICD/V&V 仍須消費。
 
 
 ## 9. F001 繼承義務與需求映射
@@ -279,4 +270,4 @@ F001 v0.8 曾核可需求、驗收邊界、技術方向及驗證責任，但沒�
 48 項需求的唯一追溯列、設計配置、測試設計、證據與 N/A 理由見管理矩陣；V&V 測試設計不得以縮寫取代完整需求 ID。
 
 ## C10-G5 R1 追溯註記
-48 項 REQ 與其接受條件、Scope、共同 R1、F001-OBL-01～10 內容不改；Matrix R4 對齊原位設計與候選驗證。G5 wire R1 中作者控制/刪帳候選只細化 REQ-ACCOUNT、REQ-WITHDRAW、REQ-DRAFT 的安全交換與實現責任，不自動擴首版或取消延後 Feature。必要權利決策於 HGR-R02/R04；遠期 G3 PolicyDay、貢獻形成點、撤回/重入、活動/回饋、偏好仍屬未共同採用候選。具體候選責任由 SAD R7 §12、SDD+DDS R6 §11、ICD R6 §8 維護；本 SRS 不引入新 REQ/AC。
+48 項 REQ 與其接受條件、Scope、共同 R1、F001-OBL-01～10 內容不改；Matrix R4 對齊原位設計與候選驗證。G5 wire R1 中作者控制/刪帳候選只細化 REQ-ACCOUNT、REQ-WITHDRAW、REQ-DRAFT 的安全交換與實現責任，不自動擴首版或取消延後 Feature。必要權利決策於 工程審查項目/R04；遠期 G3 PolicyDay、貢獻形成點、撤回/重入、活動/回饋、偏好仍屬未共同採用候選。具體候選責任由 SAD R7 §12、SDD+DDS R6 §11、ICD R6 §8 維護；本 SRS 不引入新 REQ/AC。

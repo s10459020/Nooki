@@ -3,128 +3,8 @@
   "status": "WORKING_DRAFT",
   "documents": [
     {
-      "name": "PRD.md",
-      "revision": "R4",
-      "path": "documents/PRD.md",
-      "bytes": 15128,
-      "sha256": "6c3cbf8e8425d3b3f5da1b140a95f5a7af2aa4f0b8e2ad493f4aa7391354780a",
-      "gitBlob": "9daba26f607ddf2bebf314ca0ba049bfd4e62e19",
-      "category": "產品與需求",
-      "renderMode": "markdown"
-    },
-    {
-      "name": "SRS.md",
-      "revision": "R5",
-      "path": "documents/SRS.md",
-      "bytes": 40523,
-      "sha256": "17b0d740d2c09fc83e97f55543ec0ec0d4e74399c20f4325750bf520afb9a6dd",
-      "gitBlob": "7a2ce6225ce9e3e81c60d9f0c15ff623a23e46e3",
-      "category": "產品與需求",
-      "renderMode": "markdown"
-    },
-    {
-      "name": "SAD.md",
-      "revision": "R7",
-      "path": "documents/SAD.md",
-      "bytes": 45652,
-      "sha256": "935cfea47eb87ab257dbb4b9e5fa897d6e5d0f6ecd145153ed56c87c64016f52",
-      "gitBlob": "b6e2fb6e36e2194538edafb446319e927f8f556f",
-      "category": "架構與資料",
-      "renderMode": "markdown"
-    },
-    {
-      "name": "SDD-DDS.md",
-      "revision": "R6",
-      "path": "documents/SDD-DDS.md",
-      "bytes": 78943,
-      "sha256": "f4c5de5b399ae90258797fc5ae4697f72d81b2528450f33286bcf857ba8e6fa4",
-      "gitBlob": "3598acdde3286eec20a410ffac7f12da124f1b50",
-      "category": "架構與資料",
-      "renderMode": "markdown"
-    },
-    {
-      "name": "ICD.md",
-      "revision": "R6",
-      "path": "documents/ICD.md",
-      "bytes": 38574,
-      "sha256": "ecf348bb4eed9e9e28fec937b523fc96511cee3dfc0b4bcfc48b462cee3b215b",
-      "gitBlob": "b96ead660fdcc95ac3f78b1268f0896ba23a132f",
-      "category": "介面與交換",
-      "renderMode": "markdown"
-    },
-    {
-      "name": "UI.md",
-      "revision": "R5",
-      "path": "documents/UI.md",
-      "bytes": 45179,
-      "sha256": "cf61e5b2932cd754fd1a9250c25b5303db41d7f2b88c0ef01ee267ebf6a72281",
-      "gitBlob": "f230a87e37fad3265d0bf847005df54d55c6a1b5",
-      "category": "介面體驗",
-      "renderMode": "markdown"
-    },
-    {
-      "name": "V&V.md",
-      "revision": "R6",
-      "path": "documents/V%26V.md",
-      "bytes": 30913,
-      "sha256": "b1f228d5e4622ecf2e5b4b4651557c9af12543c9a3bbd3b306b57352501a8a48",
-      "gitBlob": "07199820b0bb73d2454f7f55d9658363f7147312",
-      "category": "品質與驗證",
-      "renderMode": "markdown"
-    },
-    {
-      "name": "OPS.md",
-      "revision": "R5",
-      "path": "documents/OPS.md",
-      "bytes": 22752,
-      "sha256": "64cf0bbf20b771856981e1a554c372940a18bfc2b4899dcb240842ab8ce98927",
-      "gitBlob": "75b916268a13543dc25ff92c9fa0a24d8fb7e759",
-      "category": "運行與維護",
-      "renderMode": "markdown"
-    },
-    {
-      "name": "NSD.md",
-      "revision": "R12",
-      "path": "documents/NSD.md",
-      "bytes": 259569,
-      "sha256": "609f02e6c278c54bec6c3a1dc3baf696158b36a6975c9731db44df807381366a",
-      "gitBlob": "d24d3a74487715a1e0161a4e25832f87fb9a1ead",
-      "category": "架構與資料",
-      "renderMode": "markdown"
-    },
-    {
-      "name": "nsd-model.json",
-      "revision": "R12",
-      "path": "documents/nsd-model.json",
-      "bytes": 364020,
-      "sha256": "98a64385e4b3d7ce4b2c8696b67900a7a4dee99b56f63717194350be5e5d188c",
-      "gitBlob": "721762f24d6c0aa6dd20e81448e3c5b7aeb67a3c",
-      "category": "架構與資料",
-      "renderMode": "json"
-    },
-    {
-      "name": "g5-wire.schema.json",
-      "revision": "R1",
-      "path": "documents/g5-wire.schema.json",
-      "bytes": 119458,
-      "sha256": "48d74e8b852bf411e23b7f0ec17ffcf66f6226eb0e77b7ec5df5c71f85beb106",
-      "gitBlob": "474a576afeadd2acdc4e7e0c98669341e6c8f99a",
-      "category": "介面與交換",
-      "renderMode": "json"
-    },
-    {
-      "name": "g5-wire-operations.json",
-      "revision": "R1",
-      "path": "documents/g5-wire-operations.json",
-      "bytes": 8073,
-      "sha256": "6bfbba4a7d4c61211dbd7b2c9c61a4b7f8f0d6605ba1afae6101d45ccca5c2e4",
-      "gitBlob": "fe74029af398ebcdf4d4d50e55d2dc81b1a314ee",
-      "category": "介面與交換",
-      "renderMode": "json"
-    },
-    {
       "name": "g5-wire-fixtures.json",
-      "revision": "R1",
+      "revision": "工程原件",
       "path": "documents/g5-wire-fixtures.json",
       "bytes": 134705,
       "sha256": "016e37f10d8cfe1e3b2c636f30db289edc68dc63dbd6537384de4a581d443039",
@@ -133,8 +13,109 @@
       "renderMode": "json"
     },
     {
+      "name": "g5-wire-operations.json",
+      "revision": "工程原件",
+      "path": "documents/g5-wire-operations.json",
+      "bytes": 8073,
+      "sha256": "6bfbba4a7d4c61211dbd7b2c9c61a4b7f8f0d6605ba1afae6101d45ccca5c2e4",
+      "gitBlob": "fe74029af398ebcdf4d4d50e55d2dc81b1a314ee",
+      "category": "介面與交換",
+      "renderMode": "json"
+    },
+    {
+      "name": "g5-wire.schema.json",
+      "revision": "工程原件",
+      "path": "documents/g5-wire.schema.json",
+      "bytes": 119458,
+      "sha256": "48d74e8b852bf411e23b7f0ec17ffcf66f6226eb0e77b7ec5df5c71f85beb106",
+      "gitBlob": "474a576afeadd2acdc4e7e0c98669341e6c8f99a",
+      "category": "介面與交換",
+      "renderMode": "json"
+    },
+    {
+      "name": "ICD.md",
+      "category": "介面與交換",
+      "revision": "審查整理版",
+      "renderMode": "markdown",
+      "path": "review-documents/ICD.md",
+      "bytes": 37932,
+      "sha256": "94f4dbd06eee3f975835af6a143a3dc2dcbe54f85e4cf20aeb6285739a502a2b"
+    },
+    {
+      "name": "UI.md",
+      "category": "介面體驗",
+      "revision": "審查整理版",
+      "renderMode": "markdown",
+      "path": "review-documents/UI.md",
+      "bytes": 44747,
+      "sha256": "a1499e72eca214c880c6baed062f215b002b951503eb21461ead9dc49103c275"
+    },
+    {
+      "name": "V&V.md",
+      "category": "品質與驗證",
+      "revision": "審查整理版",
+      "renderMode": "markdown",
+      "path": "review-documents/V&V.md",
+      "bytes": 30152,
+      "sha256": "58caa406805547ce9e89ef462882818516e11c873e97a9d849866faed48accee"
+    },
+    {
+      "name": "NSD.md",
+      "category": "架構與資料",
+      "revision": "審查整理版",
+      "renderMode": "markdown",
+      "path": "review-documents/NSD.md",
+      "bytes": 2869,
+      "sha256": "7cbef46507b040bb97465a59cfa43771667b6e71ff0ba5bea527267c47773147"
+    },
+    {
+      "name": "SAD.md",
+      "category": "架構與資料",
+      "revision": "審查整理版",
+      "renderMode": "markdown",
+      "path": "review-documents/SAD.md",
+      "bytes": 44982,
+      "sha256": "d6b559e90eb48f2a56c66b2386a8818f65dce73a98dc1c8ffa8fd135537cb360"
+    },
+    {
+      "name": "SDD-DDS.md",
+      "category": "架構與資料",
+      "revision": "審查整理版",
+      "renderMode": "markdown",
+      "path": "review-documents/SDD-DDS.md",
+      "bytes": 78335,
+      "sha256": "2bca053dfdd6c7ca9a1c0ee9d95fdb90e57e86784ffc4e24bd2ec8dc44d931fd"
+    },
+    {
+      "name": "PRD.md",
+      "category": "產品與需求",
+      "revision": "審查整理版",
+      "renderMode": "markdown",
+      "path": "review-documents/PRD.md",
+      "bytes": 14223,
+      "sha256": "cfdf2a195cf7a8bd4de28e631b6a747cab593d7ca63cc0e718aaea02aa152f27"
+    },
+    {
+      "name": "SRS.md",
+      "category": "產品與需求",
+      "revision": "審查整理版",
+      "renderMode": "markdown",
+      "path": "review-documents/SRS.md",
+      "bytes": 39774,
+      "sha256": "eff6eba298d25e8fec4923901b09fac6b87791d4d7ed080d31f25c3ac5a798d4"
+    },
+    {
+      "name": "evidence-register-R1.md",
+      "category": "追溯與審查",
+      "revision": "審查整理版",
+      "renderMode": "markdown",
+      "path": "review-documents/evidence-register-R1.md",
+      "bytes": 2293,
+      "sha256": "4bf834b6bb793a7ef42c5c3484892c74b1f1d4fe5cfa4800f6d1e057de29482a"
+    },
+    {
       "name": "requirement-verification-matrix-R4.csv",
-      "revision": "R4",
+      "revision": "工程原件",
       "path": "documents/requirement-verification-matrix-R4.csv",
       "bytes": 19595,
       "sha256": "f86f768bbde212808aae115494d63d2215aed93fb81b1ddb4d01f0dde4f550e3",
@@ -143,34 +124,13 @@
       "renderMode": "csv"
     },
     {
-      "name": "evidence-register-R1.md",
-      "revision": "R1",
-      "path": "documents/evidence-register-R1.md",
-      "bytes": 42861,
-      "sha256": "94b77536a3fa1d741f9e76ee611442cc9931c7fd7f77d084d6e742a020184b90",
-      "gitBlob": "3da19ff66ede9b3cb6dcbec4dc025ca8d0fb6965",
-      "category": "追溯與審查",
-      "renderMode": "markdown"
-    },
-    {
-      "name": "hgr-01-preparation-R5.md",
-      "revision": "R5",
-      "path": "documents/hgr-01-preparation-R5.md",
-      "bytes": 5039,
-      "sha256": "261b3a8a55f98da0adffc53b36cb561d3578200a4e96f986536c77914b38406d",
-      "gitBlob": "473a7040381477e6a709ca546f7e4b2aefb40afe",
-      "category": "追溯與審查",
-      "renderMode": "markdown"
-    },
-    {
-      "name": "document-set-manifest-R8.md",
-      "revision": "R8",
-      "path": "documents/document-set-manifest-R8.md",
-      "bytes": 3235,
-      "sha256": "6be2fe956942a6b3d6e14bfcd982c892645d8674907b62342b49521954156c0e",
-      "gitBlob": "fa774c4e4624e25c2547e80109e1227fcb569889",
-      "category": "追溯與審查",
-      "renderMode": "markdown"
+      "name": "OPS.md",
+      "category": "運行與維護",
+      "revision": "審查整理版",
+      "renderMode": "markdown",
+      "path": "review-documents/OPS.md",
+      "bytes": 22056,
+      "sha256": "03980c486695dbb163133a21e4f87c52dbfababf726fa8fc64b31c7897a002cb"
     }
   ],
   "readerVersion": "R2",

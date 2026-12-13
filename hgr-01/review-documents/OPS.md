@@ -1,15 +1,6 @@
-# OPS Specification｜Nooki 部署、運行與維護規格
-> Document ID: `OPS-NOOKI-001`
-> Revision: `R5`
-> Document Status: `WORKING_DRAFT`
-> Document Responsibility: 部署、運行、更新、復原、監測及事故處理設計
-> Decision Authority: OPS 維護運行設計；候選拓撲不等於供應商選定、部署授權或已演練。
-> Maintainer: `Nooki SE-01`（文件責任，不代表人員任命）
-> Governing Product Baseline: `NCK-20261210-R1`（Git blob `17d0f160650663e9c436c4a905fecc45cf28a07d`）
-> Control Vocabulary: [Engineering Control Register](../management/document-control-remediation-R1/engineering-control-register-R2.md) §1
-> Document Set: `NCK-DOCSET-R8-20261213`（工作文件快照，不是核可基準）
-> Current Implementation Authorization: `RESEARCH_ONLY`
-> Last Reviewed: `2026-12-13`
+# OPS｜Nooki 運行與維護規格
+
+> 審查整理版。保留部署、更新、觀測、備份、復原及故障處理設計；省略內部管理與私人協作資訊。
 
 ## 1. Purpose and operating boundary
 
@@ -79,7 +70,7 @@ OPS 描述如何建置、部署、更新、觀測、備份、恢復及處理故�
 | Production deploy | expand-before-contract、分批或可控發布 | deployed digest and timestamp |
 | Post-deploy | health, error, auth, storage and cost observation | release verification record |
 
-自動化測試成功不等於自動取得正式發布授權。Codex 或 CI 不得自行開通正式雲端資源、發布正式版本或改變發布通道。
+自動化測試成功不等於自動取得正式發布授權。自動化開發工具 或 CI 不得自行開通正式雲端資源、發布正式版本或改變發布通道。
 
 ## 5. Android distribution and update
 
@@ -184,9 +175,9 @@ Android 一般不保證降版或雙 APK 即時回滾。已安裝新版有問題�
 
 ## 10. Capacity, limits and cost
 
-依 HGR-04 LOAD-01～03 使用實際帳號數、媒體新增量、讀取量、保存期、API 請求及備份量建模。每次量測需記錄資料集、併發、網路、區域、樣本數、p50/p95、失敗數及成本時間窗。
+依 整體工程審查 LOAD-01～03 使用實際帳號數、媒體新增量、讀取量、保存期、API 請求及備份量建模。每次量測需記錄資料集、併發、網路、區域、樣本數、p50/p95、失敗數及成本時間窗。
 
-以下仍未核定：每群人數上限、照片尺寸／像素限制、API rate limits、容量告警、預算上限、SLO、RPO/RTO。不得將 HGR-04 的提議數值當成已採用門檻。
+以下仍未核定：每群人數上限、照片尺寸／像素限制、API rate limits、容量告警、預算上限、SLO、RPO/RTO。不得將 整體工程審查 的提議數值當成已採用門檻。
 
 ## 11. Operational acceptance
 
@@ -223,7 +214,7 @@ R1 was the initial operational design candidate; R2 established the current oper
 
 本 OPS R3 仍是運行設計工作草案。F001 v0.8 的刪帳撤回、作者撤回、作者專屬管理、私有本機草稿及資料清理義務，要求未來運行設計具備可恢復、可觀測及不誤報完成的處理方式；但不授權建立雲端專案、選定供應商、開啟帳單、部署或發布。
 
-`REQ-UPDATE` 的產品能力目前為 `DEFERRED`；這不取消工程交付前必要的內部 build/test/rollback/recovery 控制。反過來，OPS 中存在 CI/CD 或更新流程候選，也不代表已核准一個面向使用者的自動更新功能。產品 Scope、Feature Obligation、Evidence 與 Implementation Authorization 必須分開，定義見 [Engineering Control Register](../management/document-control-remediation-R1/engineering-control-register-R2.md)。
+`REQ-UPDATE` 的產品能力目前為 `DEFERRED`；這不取消工程交付前必要的內部 build/test/rollback/recovery 控制。反過來，OPS 中存在 CI/CD 或更新流程候選，也不代表已核准一個面向使用者的自動更新功能。產品 Scope、Feature Obligation、Evidence 與 Implementation Authorization 必須分開，定義見 Engineering Control Register。
 
 ## 15. C10-G4 R1｜可運行技術配置、角色與復原證明（設計候選）
 承接 §2–12、EV-01、AR-02、NSD G1/G2 R3、SAD R6、ICD R5 §3.2。單一模組化 API + PostgreSQL + 私有 Storage + Auth、App/Widget 同包為最小部署候選。選 CL-01 優先比較而非供應商採用；本機以核可 Supabase/PostgreSQL 路線驗證真實交易/角色/Storage/Auth，不以 SQLite 原型冒認。若平台不能提供同連線交易、鎖/一致讀、受限角色及可驗恢復，先替換 adapter 或調整 hosting，不能放鬆權利與 Guard。無新服務、帳單、部署或正式環境授權。
@@ -239,7 +230,7 @@ R1 was the initial operational design candidate; R2 established the current oper
 責任角色是能力與權限，不等於指定人員：runtime role 只操作必要業務資料及私有媒體，不使用 owner/BYPASSRLS；migration role 獨立、有界命令及審計，不能作一般 API；maintenance role 僅對帳/清理/封存，不能隨意擴權；backup/restore role 獨立受控、不得繞過恢復隔離；release signer 與 CI builder 分離，簽署私鑰不進 repo/log，服務密鑰按環境輪替。事故責任人與替代聯絡人、批准及費用由後續實際工程核定，不設無授權 on-call。
 
 ### 15.2 版本與演進契約
-release manifest 至少繫結 commit、API contract revision、DB migration checksum、App version/signature identity、artifact digest、可接受的 client/server 版本範圍及 rollback/roll-forward 條件；不將同 monorepo commit 當所有單元同步發布義務。MVP-C01-draft.1 保持；vNext 先有完整 schema/consumer 差異與接受條件，未支持版本安全拒絕。新增遠期資料採 expand→migrate→verify→contract；舊欄位/接口仍受原義務保護，dual-read 可按需但單一寫入權威；回填與唯一性、權限、防重放驗證通過且舊 consumer 退役才 contract。DB 已不可逆遷移時優先向前修復，不以回滾映像復活舊資料。Android 固定簽署連續性及資料遷移另承接 T18；不能假設自動安裝跳過 OS 確認。
+release manifest 至少繫結 commit、API contract revision、DB migration checksum、App version/signature identity、artifact digest、可接受的 client/server 版本範圍及 rollback/roll-forward 條件；不將同 monorepo commit 當所有單元同步發布義務。現行資料交換草案 保持；vNext 先有完整 schema/consumer 差異與接受條件，未支持版本安全拒絕。新增遠期資料採 expand→migrate→verify→contract；舊欄位/接口仍受原義務保護，dual-read 可按需但單一寫入權威；回填與唯一性、權限、防重放驗證通過且舊 consumer 退役才 contract。DB 已不可逆遷移時優先向前修復，不以回滾映像復活舊資料。Android 固定簽署連續性及資料遷移另承接 T18；不能假設自動安裝跳過 OS 確認。
 
 ### 15.3 恢復隔離及不可回退證據
 G2 的 recoveryEpoch、Account fence、Membership epoch、withdrawal/hidden/credential generation、Guard 終態是恢復時必須保全的有效否定／防重放事實。推薦獨立故障域、受限且可核驗的持久恢復證據來源（候選為連續 DB 日誌/異地受控存檔＋必要可信事件證據，或具等價保證的 provider 機制）；同一被回滾 DB 的 ledger 不獨立。不可用普通雙寫冒稱原子跨 store；若最後已提交交易沒有獨立證據水位、無法證明缺口範圍或存在未證晚到事件，受影響 account/group/resource 保持 quarantine，必要時整個服務不開放。水位必能與實際 commit/原狀態對帳；不能只比較 wall-clock/備份時間。

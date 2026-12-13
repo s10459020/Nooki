@@ -1,19 +1,10 @@
 # ICD｜Nooki 介面控制與交換規格
-> Document ID: `ICD-NOOKI-001`
-> Revision: `R6`
-> Document Status: `WORKING_DRAFT`
-> Document Responsibility: 交換契約、Schema、操作及內部介面語意
-> Decision Authority: ICD 維護現行 wire schema 及介面語意；未採用候選不得改寫 MVP-C01-draft.1。
-> Maintainer: `Nooki SE-01`（文件責任，不代表人員任命）
-> Governing Product Baseline: `NCK-20261210-R1`（Git blob `17d0f160650663e9c436c4a905fecc45cf28a07d`）
-> Control Vocabulary: [Engineering Control Register](../management/document-control-remediation-R1/engineering-control-register-R2.md) §1
-> Document Set: `NCK-DOCSET-R8-20261213`（工作文件快照，不是核可基準）
-> Current Implementation Authorization: `RESEARCH_ONLY`
-> Last Reviewed: `2026-12-13`
+
+> 審查整理版。保留軟體需求、設計、介面、驗證與未決事項；省略內部管理、私人協作及跨專案資訊。
 
 ## 1. 契約分層與版本權威
 
-* wire 現行交換候選唯一欄位來源：[mvp-contract.schema.json](nsd/mvp-contract.schema.json)（JSON Schema Draft 2020-12），[操作目錄](nsd/mvp-operations.json)（21 項）。`MVP-C01-draft.1` 保持封閉結構；ICD 本文是其語意入口與新版差異設計，**不改其版本、操作或 enum**。非共同採用或正式 API。
+* wire 現行交換候選唯一欄位來源：[mvp-contract.schema.json](nsd/mvp-contract.schema.json)（JSON Schema Draft 2020-12），[操作目錄](nsd/mvp-operations.json)（21 項）。`現行資料交換草案` 保持封閉結構；ICD 本文是其語意入口與新版差異設計，**不改其版本、操作或 enum**。非共同採用或正式 API。
 * 內部介面以 §3 定義；命令業務行為由 [SDD+DDS](SDD-DDS.md) 維護，權利依 [SRS](SRS.md)。HTTP route、OpenAPI、後端語言及 transport 實際形式尚未定，不提前新增假 endpoint。
 * envelope：`contractVersion`, `requestId`, `args`；response 回相同 version/requestId，`data XOR error`。可信 actor 由服務端核身取得，不接受 client authorId。group scope 帶 groupId/membershipEpoch；write 再帶固定 operationId；requestId 只是傳輸關聯，不作冪等鍵。每次收到 response 先驗當前 client context，再驗版本、schema、作用域、目標識別、父關係、排序/去重。過時回應直接 discard，不更新現在的帳號或群資料。
 
@@ -48,7 +39,7 @@ edge [color="#64748b", fontcolor="#334155", fontname="Noto Sans CJK TC", fontsiz
 
 </details>
 
-## 2. MVP-C01-draft.1 現有 wire 操作目錄
+## 2. 現行資料交換草案 現有 wire 操作目錄
 
 以下型別索引直接由現有 JSON Schema 生成；`?` 表欄位非 required，`or null` 表可空，`oneOf` 保留分支；縮寫 Id、Epoch、Opaque、Time、Post、GroupSummary 等以 Schema `$defs` 為唯一欄位、長度、格式、enum 規格來源，不在此另行定義；kind/policy 由原 operations.json，候選個人政策不等於共同採用。成功資料以 `data` 內部結構呈現；錯誤依 §4。
 
@@ -155,7 +146,7 @@ GetMedia 的 available 分支含 resourceRef/expiresAt，expired 分支不含參
 
 ## 5. 版本化缺口與下一版交換候選
 
-此節所有鍵為設計語意名稱，不在現行 wire allowlist。建議先維持 draft.1 相容消費，另設新版本候選承接必要差異。版本名、欄位最終採用需共同裁決，不能 silently reinterpret 舊 enum。無新 HTTP route 或正式 wire 授權。尤其 G2-01 terminal-fence/seal 是未來版本候選：`MVP-C01-draft.1` 沒有對應 operation、enum 或 durable no-effect proof；現行 `ResolveOperation` 仍只表達 `committed`／`unknown`／`retry_same`。
+此節所有鍵為設計語意名稱，不在現行 wire allowlist。建議先維持 draft.1 相容消費，另設新版本候選承接必要差異。版本名、欄位最終採用需共同裁決，不能 silently reinterpret 舊 enum。無新 HTTP route 或正式 wire 授權。尤其 G2-01 terminal-fence/seal 是未來版本候選：`現行資料交換草案` 沒有對應 operation、enum 或 durable no-effect proof；現行 `ResolveOperation` 仍只表達 `committed`／`unknown`／`retry_same`。
 
 | 缺口 | 候選交換語意（邏輯型別） | 前置及後置條件 | 決定與證據缺口 |
 | --- | --- | --- | --- |
@@ -189,7 +180,7 @@ GetMedia 的 available 分支含 resourceRef/expiresAt，expired 分支不含參
 
 **G2-01：SEAL_PUBLICATION。** 明示封存原發布；輸入原 contractVersion、原 group/epoch、originalPublishOperationId、完整原 PublishPost 業務參數供可信重算 digest。只以原 actor/op guard 鍵序列化封存及原 write；seal requestId 可變，原鍵即封存冪等身分，不另建第二終態權威。驗證原 actor/scope 及同意圖；absent 且能以相同鍵排除晚到寫入時，原子寫 sealed_no_effect；committed 時不得轉 sealed；持鍵交易在途則等待或 unknown；失權時不得泄露。此操作只封存 Post 發布，並不承諾先前 PrepareMedia／bytes 沒有副作用。終止與撤回不同；原已提交時只能走合法撤回或作者權利入口。
 
-**Resolve 的最小本人查核候選。** 原 actor、originalOperation、originalContractVersion、operationId、原始 scope 精確比對；必要時依保存 canonicalizationVersion 核對 fingerprint。對 active 帳號，考慮允許離群後只查本人曾明示發起操作的最小 terminal knowledge，不傳群資料、結果 ref、邀請 token、uploadRef 或原 payload。此為待 HGR-R02/R04 核可的披露政策，非 draft.1 現行行為。無權、不存在及不匹配不能形成 operation enumeration oracle；old client 仍依原 scope 回應，不能藉新版查核偷偷取得新權利。
+**Resolve 的最小本人查核候選。** 原 actor、originalOperation、originalContractVersion、operationId、原始 scope 精確比對；必要時依保存 canonicalizationVersion 核對 fingerprint。對 active 帳號，考慮允許離群後只查本人曾明示發起操作的最小 terminal knowledge，不傳群資料、結果 ref、邀請 token、uploadRef 或原 payload。此為待 工程審查項目/R04 核可的披露政策，非 draft.1 現行行為。無權、不存在及不匹配不能形成 operation enumeration oracle；old client 仍依原 scope 回應，不能藉新版查核偷偷取得新權利。
 
 | 語意（既有缺口索引） | 前置條件 | 成功效果／恢復（下一版候選） |
 |---|---|---|
@@ -224,7 +215,7 @@ GetMedia 的 available 分支含 resourceRef/expiresAt，expired 分支不含參
 
 ## 6. 來源與驗證
 
-R4 已重新解析 draft.1 原始 JSON Schema 的 Request 定義，核對 21 個操作；§5.2–5.3 為新增候選語意，未生成 vNext schema 或 consumer。現行 `MVP-C01-draft.1` Schema／21-operation catalog 原件保持不變；既有 Python JSON Schema+語意消費器與 Node 獨立消費器各記錄 67/67 fixture PASS，僅屬 draft.1 指定原件的既有 consumer 證據，不等於 API 服務、資料庫、安全或新版契約通過。新版 G2-01～11 只為可裁決語意設計，尚未產生新版 Schema 或實際 consumer；不得把未採用 enum 寫入 draft.1。`VV-OP-003` 與 `EV-R6-TERM` 僅支援未來 terminal-fence 候選，不屬 draft.1 測試或證據。SDD+DDS §8 的 32 序列模型只驗抽象 seal 候選。共同裁決及版本相容、憑據 recovery、作者控制、查核終止及真實平台證據仍缺。HGR-01 OPEN。
+R4 已重新解析 draft.1 原始 JSON Schema 的 Request 定義，核對 21 個操作；§5.2–5.3 為新增候選語意，未生成 vNext schema 或 consumer。現行 `現行資料交換草案` Schema／21-operation catalog 原件保持不變；既有 Python JSON Schema+語意消費器與 Node 獨立消費器各記錄 67/67 fixture PASS，僅屬 draft.1 指定原件的既有 consumer 證據，不等於 API 服務、資料庫、安全或新版契約通過。新版 G2-01～11 只為可裁決語意設計，尚未產生新版 Schema 或實際 consumer；不得把未採用 enum 寫入 draft.1。`VV-OP-003` 與 `EV-R6-TERM` 僅支援未來 terminal-fence 候選，不屬 draft.1 測試或證據。SDD+DDS §8 的 32 序列模型只驗抽象 seal 候選。共同裁決及版本相容、憑據 recovery、作者控制、查核終止及真實平台證據仍缺。整體工程審查 OPEN。
 
 | 來源原件（本輪實際消費版本） | Revision | SHA-256 |
 | --- | --- | --- |
@@ -241,10 +232,9 @@ R4 已重新解析 draft.1 原始 JSON Schema 的 Request 定義，核對 21 個
 | mvp-fixtures.json | source snapshot | 66dacc47481ace9941c6ecad3f387337cb3cbd50dd70d95c9c69c14faf831104 |
 
 
-
 ## 7. F001 交換義務與版本隔離
 
-F001 v0.8 的繼承義務不授權修改現行 `MVP-C01-draft.1`。目前必須在交換設計中保留的語意包括：發布目標明確、原操作可查核、未知結果不被誤判、畫板草稿與服務端已發布訊息分離、作者撤回、作者專屬管理入口及刪帳撤回全部本人作品。這些語意的需求映射見 [F001 obligation register](../management/document-control-remediation-R1/engineering-control-register-R2.md) §2。
+F001 v0.8 的繼承義務不授權修改現行 `現行資料交換草案`。目前必須在交換設計中保留的語意包括：發布目標明確、原操作可查核、未知結果不被誤判、畫板草稿與服務端已發布訊息分離、作者撤回、作者專屬管理入口及刪帳撤回全部本人作品。這些語意的需求映射見 F001 obligation register §2。
 
 特別限制：
 1. 不得把本機 `LocalDraft` 當成 wire 上可讀取的服務端訊息。
