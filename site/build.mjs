@@ -14,7 +14,8 @@ function renderSite(read){
  need(JSON.stringify(cat.operations)===JSON.stringify(map.operationDescriptor),"operation contract changed");
  const used=new Set(),out={};
  for(const [page,info] of Object.entries(map.pages)){
-  const frags=JSON.parse(read(info.components)),seen=new Set(),order=[];\n  need(reader.pages[page]&&JSON.stringify(reader.pages[page].sectionOrder)===JSON.stringify(info.readingOrder),"reader model order "+page);
+  const frags=JSON.parse(read(info.components)),seen=new Set(),order=[];
+  need(reader.pages[page]&&JSON.stringify(reader.pages[page].sectionOrder)===JSON.stringify(info.readingOrder),"reader model order "+page);
   need(reader.pages[page].sections&&info.readingOrder.every(k=>{const s=reader.pages[page].sections[k];return s&&["general","engineering","both"].includes(s.layer)&&s.purpose&&s.readerQuestion&&Array.isArray(s.authorityRefs)&&s.authorityRefs.length>0;}),"reader section metadata "+page);
   const html=read(info.template).replace(/@@SLOT:([a-zA-Z0-9_-]+)@@/g,(_,key)=>{
    need(Object.hasOwn(frags,key)&&!seen.has(key),"missing or duplicate section "+key);
