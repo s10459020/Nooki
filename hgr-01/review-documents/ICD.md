@@ -103,9 +103,9 @@ GetMedia 的 available 分支含 resourceRef/expiresAt，expired 分支不含參
 
 ### 3.1 交易介面候選
 
-`TxScope` 只在 UC 的 work 期間有效，`ScopedRepo` 不接受任意 caller SQL，且只提供必要資料權威操作。`PORT.OBJECT` 是交易外 adapter；驗證回報必具可信來源及 immutable key/generation 關聯。純規則只取 value/facts，不能自行 I/O。若交易結果不明，Store 不假回 rollback；回傳 unknown 供同原意圖查核。此為修訂 AR-02 INT-05/09 的內部設計，尚未改舊原件或正式跨方契約。
+`TxScope` 只在 UC 的 work 期間有效，`ScopedRepo` 不接受任意 caller SQL，且只提供必要資料權威操作。`PORT.OBJECT` 是交易外 adapter；驗證回報必具可信來源及 immutable key/generation 關聯。純規則只取 value/facts，不能自行 I/O。若交易結果不明，Store 不假回 rollback；回傳 unknown 供同原意圖查核。此為調整既有架構候選中的 INT-05／09 責任分工，尚未改舊原件或正式跨方契約。
 
-### 3.2 介面與內部契約的整合差異（候選）
+### 3.2 交換責任與錯誤語意補充（候選）
 沿用原 INT-01～12 ID，不造新的正式 wire operation。權利與一致性設計是目前的重要架構候選；下表補足原 INT 語意，未列差異沿 §3。跨角色交換名稱、欄位與錯誤仍待完整 vNext schema 和共同採用。禁止把本表新候選偷偷映射成 現行交換草案 的新 enum。
 
 | INT | 內部語意差異／提供者義務 | 消費者處理與驗證 |
