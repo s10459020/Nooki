@@ -4,7 +4,7 @@
 
 ## 1. 適用範圍與消費關係
 
-本文件是八個工程入口中的 SDD+DDS（同一入口、兩類資訊責任），SDD 管理元件內部行為與操作協作，DDS 管理資料語意、權威及不變量。[SRS](SRS.md) 管需求與 BR/AC，[SAD](SAD.md) 管架構責任，[ICD](ICD.md) 管交換格式及語意。原 B1/B2/PG-01 保留為來源與局部證據；本稿不改原 JSON graph、SQL 或 wire schema。首版只深化群組照片 App+Widget；擴充設計只達到能檢查相容性的深度。
+本文件是八個工程入口中的 SDD+DDS（同一入口、兩類資訊責任），SDD 管理元件內部行為與操作協作，DDS 管理資料語意、權威及不變量。[SRS](SRS.md) 管需求與 BR/AC，[SAD](SAD.md) 管架構責任，[ICD](ICD.md) 管交換格式及語意。既有群組治理、照片發布與本機資料庫模型僅作局部證據；本稿不改原 JSON graph、SQL 或 wire schema。首版只深化群組照片 App+Widget；擴充設計只達到能檢查相容性的深度。
 
 ## 2. SDD｜內部單元與契約
 
@@ -76,7 +76,7 @@
 
 ### 3.1 交易與鎖序候選（BR-01～08）
 
-1. 驗證結構、可信 actor、固定意圖；非交易性預讀只可定位必要帳號、group、邀請/資源，不授權。寫入先以 actor/op 共鍵取得 receipt/fence 序列化權；讀取/worker 不需命令回執鍵。以一致順序取得涉及的帳號 fence（包含 actor、必要 inviter/owner/target）、group、membership 及資源鎖；同類按穩定 ID 排序。若在鎖內發現預讀範圍已改，回滾並重新定位；不得持 group 再倒序補鎖。這是對 PG-01 順序的候選補充，尚未證明多群永久失效/死鎖安全。
+1. 驗證結構、可信 actor、固定意圖；非交易性預讀只可定位必要帳號、group、邀請/資源，不授權。寫入先以 actor/op 共鍵取得 receipt/fence 序列化權；讀取/worker 不需命令回執鍵。以一致順序取得涉及的帳號 fence（包含 actor、必要 inviter/owner/target）、group、membership 及資源鎖；同類按穩定 ID 排序。若在鎖內發現預讀範圍已改，回滾並重新定位；不得持 group 再倒序補鎖。這是對 本機資料庫模型 順序的候選補充，尚未證明多群永久失效/死鎖安全。
 2. 交易內取得可信目前狀態並重驗全部必要 guard；domain rules 產生允許的變更，所屬 writer 寫入，回執與業務效果同交易。READ COMMITTED + 明確鎖/constraint 是候選而非隔離級別證明。DB commit 是效果線性化點。拒絕後若需要可信 no-effect，須在同一序列化協議中建立不可逆 seal；普通 rollback/找不到 row 不是證據。
 3. 禁止 DB tx 中等待遠端 Auth/Storage I/O；可信 token 預先驗證，交易內驗產品帳號狀態及當前資格。遠端媒體校驗先於附著。必要死鎖/serialization 重試只在確知 rollback 且原意圖不變時由服務端有界處理；無法確知結果改為查核。任何外部 I/O 不得因 DB rollback 宣稱撤銷。
 4. 退出、撤回、移交、邀請接受、publish、cleanup 等共享衝突資源的線性化順序決定合法效果。舊成功回應抵達時再經 Client scope gate；已提交的歷史效果不因回應丟棄而消失。刪帳/群主永久失效的受控例外保留 B1、DC-09 及 F001；全帳號 fence 與跨群異步處置須實證，不能假設所有群一次交易。

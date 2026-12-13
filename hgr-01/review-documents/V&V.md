@@ -180,13 +180,13 @@ This case is retained for future-version design traceability only. `現行資料
 | `EV-06` | BC-06 | REPORTED_ONLY / synthetic SQLite | 98/98 |
 | `EV-07` | BC-07 | REPORTED_ONLY / synthetic SQLite | 59/59 |
 | `EV-08` | BC-08 | REPORTED_ONLY / synthetic SQLite | 56/56 |
-| `EV-PG01-MODEL` | PG-01 | OBSERVED / MODEL_ONLY | 13/13; 38 states; 83 transitions |
+| `EV-DB-MODEL` | 本機資料庫模型 | OBSERVED / MODEL_ONLY | 13/13; 38 states; 83 transitions |
 | `EV-BC01-SEMANTIC` | BC-01 | REPORTED_ONLY / synthetic | 38/38 |
 | `EV-BC03-EXCHANGE` | BC-03-現行交換草案 | REPORTED_ONLY / synthetic cross-language | 40/40 |
 | `EV-BC04-PUBLISH` | BC-04 | REPORTED_ONLY / sequential model | 21/21 |
 | `EV-01` | 架構變更與設計模型結構檢查 | REPORTED_ONLY / design-structure | 11/11 EV checks; related structural suites reported separately |
 
-`EV-PROT-01` 與 需求與架構追溯模型 `EV-MVP-P01` 是同一原型證據，不重複計數。需求與架構追溯模型 其餘 7 個 evidence nodes、Matrix R3 既有映射、HGR docket 的 PG-01／EV-01 引用，均在 Evidence Register 的交叉表中逐一對應。Register-only IDs 不會因此自動成為 需求與架構追溯模型 nodes 或 Matrix current evidence。
+`EV-PROT-01` 與 需求與架構追溯模型 `EV-MVP-P01` 是同一原型證據，不重複計數。需求與架構追溯模型 其餘 7 個 evidence nodes、需求驗證對照表 既有映射、審查清單 的 本機資料庫模型／EV-01 引用，均在 Evidence Register 的交叉表中逐一對應。僅列於證據登錄表的識別碼 不會因此自動成為 需求與架構追溯模型 nodes 或 Matrix current evidence。
 
 ## 7. Coverage and exit criteria
 
@@ -247,7 +247,7 @@ R2 established explicit requirement IDs, test designs for previously unmapped MV
 | O5 Widget 重綁、無更新、失權 | REQ-WIDGET, REQ-CACHE | 只保留合法舊畫面、晚回應拒收；真 Android/Glance 量測 OS 殘餘窗口 |
 | O6 代表負載及費用 | OPS-AC-07, REQ-SPEED | 記錄 sample/network/bytes/latency/失敗/成本；沒有核可閾值時只報觀測，非 PASS |
 
-既有 Requirement Verification Matrix R3 與 Evidence Register R1 為歷史現行驗證責任來源，本節是待 G5 整合的候選設計增量，非新增證據或驗收認列。
+既有 Requirement Verification 需求驗證對照表 與 Evidence Register R1 為歷史現行驗證責任來源，本節是待 G5 整合的候選設計增量，非新增證據或驗收認列。
 
 ## 11. C10-本輪整合設計候選｜候選測試追溯與證據界線
 需求驗證矩陣保留需求、既有測試設計、證據及已確認功能義務；本節增加的 15 個情境僅為候選驗證設計，不代表現行交換契約測試數或已通過的產品測試。
