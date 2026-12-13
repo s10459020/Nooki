@@ -18,14 +18,14 @@ function renderSite(read){
 const root=dirname(fileURLToPath(import.meta.url));const read=n=>{const p=resolve(root,n),r=relative(root,p);if(r.startsWith("..")||isAbsolute(r))throw Error("source path escape");return readFileSync(p,"utf8")};const map=JSON.parse(read("page-map.json"));for(const [n,h] of Object.entries(map.contractHashes))if(createHash("sha256").update(read("contracts/"+n)).digest("hex")!==h)throw Error("contract digest mismatch "+n);const output=renderSite(read);
 // Review snapshot: preserve original bytes, verify all pinned artifacts and copy only the explicit public set.
 const reviewRoot=join(root,"..","hgr-01"), reviewCatalog=readFileSync(join(reviewRoot,"catalog.json"),"utf8"), review=JSON.parse(reviewCatalog);
-if(review.snapshot!=="NCK-DOCSET-R8-20261213"||review.documents.length!==15||new Set(review.documents.map(d=>d.name)).size!==15||review.documents.some(d=>["hgr-01-preparation-R5.md","document-set-manifest-R8.md"].includes(d.name)))throw Error("review catalog");
+if(review.snapshot!=="NCK-DOCSET-R8-20261213"||review.documents.length!==14||new Set(review.documents.map(d=>d.name)).size!==14||review.documents.some(d=>["hgr-01-preparation-R5.md","document-set-manifest-R8.md","nsd-model.json"].includes(d.name)))throw Error("review catalog");
 output["hgr-01/catalog.json"]=reviewCatalog;
 output["hgr-01/index.html"]=readFileSync(join(reviewRoot,"index.html"),"utf8");
 for(const d of review.documents){
- if(!/^[a-zA-Z0-9&_.-]+$/.test(d.name)||d.name==="."||d.name===".."||d.path!=="documents/"+encodeURIComponent(d.name))throw Error("review path");
- const buf=readFileSync(join(reviewRoot,"documents",d.name));
+ if(!/^[a-zA-Z0-9&_.-]+$/.test(d.name)||d.name==="."||d.name===".."||!["documents/","review-documents/"].some(prefix=>d.path===prefix+encodeURIComponent(d.name)))throw Error("review path");
+ const buf=readFileSync(join(reviewRoot,d.path));
  if(buf.length!==d.bytes||createHash("sha256").update(buf).digest("hex")!==d.sha256)throw Error("review digest "+d.name);
- output["hgr-01/documents/"+d.name]=buf.toString("utf8");
+ output["hgr-01/"+d.path]=buf.toString("utf8");
 }
 if(!Array.isArray(review.assets)||review.assets.length!==14||new Set(review.assets.map(a=>a.name)).size!==14)throw Error("review diagram assets");
 for(const a of review.assets){

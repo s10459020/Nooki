@@ -60,11 +60,11 @@
       "sha256": "58caa406805547ce9e89ef462882818516e11c873e97a9d849866faed48accee"
     },
     {
-      "name": "NSD-review.md",
+      "name": "NSD.md",
       "category": "架構與資料",
       "revision": "審查整理版",
       "renderMode": "markdown",
-      "path": "review-documents/NSD-review.md",
+      "path": "review-documents/NSD.md",
       "bytes": 2869,
       "sha256": "7cbef46507b040bb97465a59cfa43771667b6e71ff0ba5bea527267c47773147"
     },
@@ -105,11 +105,11 @@
       "sha256": "eff6eba298d25e8fec4923901b09fac6b87791d4d7ed080d31f25c3ac5a798d4"
     },
     {
-      "name": "evidence-register-review.md",
+      "name": "evidence-register-R1.md",
       "category": "追溯與審查",
       "revision": "審查整理版",
       "renderMode": "markdown",
-      "path": "review-documents/evidence-register-review.md",
+      "path": "review-documents/evidence-register-R1.md",
       "bytes": 2293,
       "sha256": "4bf834b6bb793a7ef42c5c3484892c74b1f1d4fe5cfa4800f6d1e057de29482a"
     },
@@ -122,6 +122,15 @@
       "gitBlob": "84210cd5e6ead9cb9d8a25909f0c497770b9c4f7",
       "category": "追溯與審查",
       "renderMode": "csv"
+    },
+    {
+      "name": "OPS.md",
+      "category": "運行與維護",
+      "revision": "審查整理版",
+      "renderMode": "markdown",
+      "path": "review-documents/OPS.md",
+      "bytes": 22056,
+      "sha256": "03980c486695dbb163133a21e4f87c52dbfababf726fa8fc64b31c7897a002cb"
     }
   ],
   "readerVersion": "R2",

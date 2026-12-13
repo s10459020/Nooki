@@ -4,7 +4,7 @@ Node.js built-in modules only. `node site/build.mjs --check` compares the seven 
 
 
 ## HGR-01 review snapshot
-The four domain pages are public reading projections; HGR-01 is the separate software-engineering review entry. `catalog.json` publishes 15 byte-pinned engineering documents and 14 referenced diagrams. Preparation notes and document-set administration files remain in the source repository but are excluded from the published review reader. The build verifies every published original by byte length and SHA-256. Do not publish personal workspaces, private discussion records, management notes or credentials. Public deployment and live-browser checks are separate evidence. Preserve `.nojekyll` in the published branch so raw artifacts are not transformed.
+The four domain pages are public reading projections; HGR-01 is the separate software-engineering review entry. `catalog.json` publishes 14 curated software-engineering review documents and 14 referenced diagrams. Preparation notes and document-set administration files remain in the source repository but are excluded from the published review reader. The build verifies every published review edition and technical artifact by byte length and SHA-256. Raw working documents, private collaboration notes, cross-project references and management files remain in the source repository and are not deployed. Do not publish personal workspaces, private discussion records, management notes or credentials. Public deployment and live-browser checks are separate evidence. Preserve `.nojekyll` in the published branch so raw artifacts are not transformed.
 
 
 ## Shared navigation and HGR-01 reader
