@@ -1,5 +1,5 @@
 {
-  "version": "R10",
+  "version": "R11",
   "baseline": "R8",
   "baselineBlobs": {
     "index.html": "fc9b1c6ee71eecfa7be2ae89b6a1bd2bc79393a8",
@@ -417,6 +417,9 @@
       "readerProfile": "engineering-primary-general-summary"
     }
   },
-  "readerModelVersion": "L3-R1",
-  "readerModelFile": "reader-model.json"
+  "readerModelVersion": "L3-R2",
+  "readerModelFile": "reader-model.json",
+  "contentGraphVersion": "L3-R2",
+  "contentGraphFile": "content-graph.json",
+  "reviewReadinessFile": "REVIEW-READINESS-L3-R2.md"
 }
