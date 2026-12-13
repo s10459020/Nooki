@@ -38,8 +38,8 @@
       "revision": "審查整理版",
       "renderMode": "markdown",
       "path": "review-documents/ICD.md",
-      "bytes": 37863,
-      "sha256": "324185d25100f1e6bbeb437904bb92ad572c8493f058f71d8abbaa2b3136ad74"
+      "bytes": 38356,
+      "sha256": "79643afa745d271725d50e5b6d47d82e8459fb83de52b8d1a560f0e5a2721846"
     },
     {
       "name": "UI.md",
@@ -47,8 +47,8 @@
       "revision": "審查整理版",
       "renderMode": "markdown",
       "path": "review-documents/UI.md",
-      "bytes": 44530,
-      "sha256": "274a19d0a22192aed9c9c7bffcb1499f92d24d27e4b759fc678fe0f9b80c41ad"
+      "bytes": 44663,
+      "sha256": "04778e3cc3f585c2d4db4af5618c50ff8441e103d5171e2e83bd55d487ce3edf"
     },
     {
       "name": "V&V.md",
@@ -56,17 +56,17 @@
       "revision": "審查整理版",
       "renderMode": "markdown",
       "path": "review-documents/V&V.md",
-      "bytes": 30152,
-      "sha256": "58caa406805547ce9e89ef462882818516e11c873e97a9d849866faed48accee"
+      "bytes": 30353,
+      "sha256": "d59658d7b39b2e596b30c36d8246b5659e85e46ca2ceb668e7b750a4873e4d16"
     },
     {
-      "name": "NSD.md",
+      "name": "design-model-summary.md",
       "category": "架構與資料",
       "revision": "審查整理版",
       "renderMode": "markdown",
-      "path": "review-documents/NSD.md",
-      "bytes": 2869,
-      "sha256": "7cbef46507b040bb97465a59cfa43771667b6e71ff0ba5bea527267c47773147"
+      "path": "review-documents/design-model-summary.md",
+      "bytes": 2863,
+      "sha256": "f925a3c500df2e11357fba95c71ee9f72f6a163bb2f5b241a87cd7a806f4a3a4"
     },
     {
       "name": "SAD.md",
@@ -74,8 +74,8 @@
       "revision": "審查整理版",
       "renderMode": "markdown",
       "path": "review-documents/SAD.md",
-      "bytes": 44880,
-      "sha256": "01ac025f95c11a47f828b5c0945e664ea473aa8ff638b285c77d4aa6deb14e61"
+      "bytes": 44937,
+      "sha256": "822b83ce05ceb6139cc24ed4df4453cdf338d8cbad962df36749e0d1ef065c5a"
     },
     {
       "name": "SDD-DDS.md",
@@ -83,8 +83,8 @@
       "revision": "審查整理版",
       "renderMode": "markdown",
       "path": "review-documents/SDD-DDS.md",
-      "bytes": 55064,
-      "sha256": "642a6d931493e1a1edf10d6c6ec89f4a0f9d2a2f10ac52a96a2c9c71470fc40f"
+      "bytes": 55261,
+      "sha256": "e8cd9e8992ac3680de2cfca30b6a1364f1799fe3db1183584c6a5bfde71f43ff"
     },
     {
       "name": "PRD.md",
@@ -92,8 +92,8 @@
       "revision": "審查整理版",
       "renderMode": "markdown",
       "path": "review-documents/PRD.md",
-      "bytes": 13970,
-      "sha256": "bf82c3a75bcc51572dece5eea8acf0f36c3d42f6a24e9a43b03721a64ad740e0"
+      "bytes": 13958,
+      "sha256": "7ae5ab0e3d5c4ce7ba746485e52d8500dd660fefe2d74bb88fc413637dfd1d8b"
     },
     {
       "name": "SRS.md",
@@ -101,8 +101,8 @@
       "revision": "審查整理版",
       "renderMode": "markdown",
       "path": "review-documents/SRS.md",
-      "bytes": 39627,
-      "sha256": "a8645325cdfe30540cfd4d8c59dd9b969b2dbb9d3796d741f7ca859fa84b190d"
+      "bytes": 39577,
+      "sha256": "6be6c1449dcc512287003323f3658ec95a0559d32861fca497f9e9bac7980b4b"
     },
     {
       "name": "evidence-register-R1.md",
@@ -129,8 +129,8 @@
       "revision": "審查整理版",
       "renderMode": "markdown",
       "path": "review-documents/OPS.md",
-      "bytes": 22077,
-      "sha256": "19685457a94adcd2a167e9cc86e247656f7e90f36fa30e100d1a59d821cf12de"
+      "bytes": 22092,
+      "sha256": "0156d95d99698f123affd457f33c190138fa1a5500edff8fa21467fb31e5166d"
     }
   ],
   "readerVersion": "R2",
