@@ -10,7 +10,14 @@
       "sha256": "016e37f10d8cfe1e3b2c636f30db289edc68dc63dbd6537384de4a581d443039",
       "gitBlob": "16f7a581256dc26be919123597d5c0e5520009ea",
       "category": "介面與交換",
-      "renderMode": "json"
+      "renderMode": "json",
+      "purpose": "現行交換契約的固定案例資料。",
+      "authority": "工程原件；僅能支持其涵蓋的契約測試範圍。",
+      "dependsOn": [
+        "g5-wire.schema.json",
+        "g5-wire-operations.json"
+      ],
+      "reviewFocus": "案例是否覆蓋正反例及必要邊界。"
     },
     {
       "name": "g5-wire-operations.json",
@@ -20,7 +27,13 @@
       "sha256": "6bfbba4a7d4c61211dbd7b2c9c61a4b7f8f0d6605ba1afae6101d45ccca5c2e4",
       "gitBlob": "fe74029af398ebcdf4d4d50e55d2dc81b1a314ee",
       "category": "介面與交換",
-      "renderMode": "json"
+      "renderMode": "json",
+      "purpose": "現行交換操作清單與操作定義。",
+      "authority": "工程原件；不因候選設計描述而視為已擴充。",
+      "dependsOn": [
+        "ICD.md"
+      ],
+      "reviewFocus": "操作定義是否完整且與 Schema 相容。"
     },
     {
       "name": "g5-wire.schema.json",
@@ -30,7 +43,13 @@
       "sha256": "48d74e8b852bf411e23b7f0ec17ffcf66f6226eb0e77b7ec5df5c71f85beb106",
       "gitBlob": "474a576afeadd2acdc4e7e0c98669341e6c8f99a",
       "category": "介面與交換",
-      "renderMode": "json"
+      "renderMode": "json",
+      "purpose": "現行交換資料結構與欄位限制。",
+      "authority": "工程原件；不因文件導覽更新而變更。",
+      "dependsOn": [
+        "ICD.md"
+      ],
+      "reviewFocus": "Schema 是否與操作目錄及現行交換契約一致。"
     },
     {
       "name": "ICD.md",
@@ -39,7 +58,15 @@
       "renderMode": "markdown",
       "path": "review-documents/ICD.md",
       "bytes": 38225,
-      "sha256": "4a6d826549c15295254ea48b77458b17440da3e0ea2c9ceaefba92821b198ac8"
+      "sha256": "4a6d826549c15295254ea48b77458b17440da3e0ea2c9ceaefba92821b198ac8",
+      "purpose": "前後端交換格式、操作語意、錯誤與結果查核契約。",
+      "authority": "現行交換原件與新版候選必須區分；本文不自動採用候選。",
+      "dependsOn": [
+        "SRS.md",
+        "SAD.md",
+        "SDD-DDS.md"
+      ],
+      "reviewFocus": "請求、回應、錯誤、版本相容及權限作用域是否明確。"
     },
     {
       "name": "UI.md",
@@ -48,7 +75,16 @@
       "renderMode": "markdown",
       "path": "review-documents/UI.md",
       "bytes": 43568,
-      "sha256": "0c82073861e383fdfa29c09ce7fe8f413ea9bd8b172c22bf1f761458a9baea2f"
+      "sha256": "0c82073861e383fdfa29c09ce7fe8f413ea9bd8b172c22bf1f761458a9baea2f",
+      "purpose": "畫面清單、主要旅程、狀態呈現及視覺規則。",
+      "authority": "介面設計規格；操作權利及交換語意由其他權威文件約束。",
+      "dependsOn": [
+        "PRD.md",
+        "SRS.md",
+        "ICD.md",
+        "SDD-DDS.md"
+      ],
+      "reviewFocus": "畫面是否覆蓋主要旅程，狀態是否反映真實操作結果。"
     },
     {
       "name": "V&V.md",
@@ -57,7 +93,18 @@
       "renderMode": "markdown",
       "path": "review-documents/V&V.md",
       "bytes": 30065,
-      "sha256": "e69b34d6bcc7fe259cdceddd2505206762f71670fcffe358d5e64237f314a3a1"
+      "sha256": "e69b34d6bcc7fe259cdceddd2505206762f71670fcffe358d5e64237f314a3a1",
+      "purpose": "驗證生命週期、測試方法、追溯方式與證據效力。",
+      "authority": "驗證規格；設計模型證據不可冒充真實產品測試。",
+      "dependsOn": [
+        "SRS.md",
+        "SAD.md",
+        "SDD-DDS.md",
+        "UI.md",
+        "ICD.md",
+        "OPS.md"
+      ],
+      "reviewFocus": "需求覆蓋、測試層級、證據完整性及退出條件。"
     },
     {
       "name": "design-model-summary.md",
@@ -66,7 +113,16 @@
       "renderMode": "markdown",
       "path": "review-documents/design-model-summary.md",
       "bytes": 2863,
-      "sha256": "f925a3c500df2e11357fba95c71ee9f72f6a163bb2f5b241a87cd7a806f4a3a4"
+      "sha256": "f925a3c500df2e11357fba95c71ee9f72f6a163bb2f5b241a87cd7a806f4a3a4",
+      "purpose": "需求、能力、元件、資料、行為及驗證物件的關係索引。",
+      "authority": "輔助索引，不取代各專業權威文件。",
+      "dependsOn": [
+        "PRD.md",
+        "SRS.md",
+        "SAD.md",
+        "SDD-DDS.md"
+      ],
+      "reviewFocus": "模型關係是否正確，是否將記錄、採用、實作與驗證混為一談。"
     },
     {
       "name": "SAD.md",
@@ -75,7 +131,14 @@
       "renderMode": "markdown",
       "path": "review-documents/SAD.md",
       "bytes": 44602,
-      "sha256": "b96ac69f6e1032cf0f73720d6f8c05dbc03afb902d337f735519707a7a549da8"
+      "sha256": "b96ac69f6e1032cf0f73720d6f8c05dbc03afb902d337f735519707a7a549da8",
+      "purpose": "系統邊界、架構視角、元件責任、依賴及部署候選。",
+      "authority": "架構設計候選；不等同正式技術選型或部署授權。",
+      "dependsOn": [
+        "PRD.md",
+        "SRS.md"
+      ],
+      "reviewFocus": "元件責任、依賴方向、品質目標及技術候選是否充分。"
     },
     {
       "name": "SDD-DDS.md",
@@ -84,7 +147,15 @@
       "renderMode": "markdown",
       "path": "review-documents/SDD-DDS.md",
       "bytes": 55325,
-      "sha256": "6c4f141b624abbd6e6db87985bed741e2a074273e0e17393093b86ce673a852f"
+      "sha256": "6c4f141b624abbd6e6db87985bed741e2a074273e0e17393093b86ce673a852f",
+      "purpose": "元件內部行為、操作協調、資料權威、不變量與狀態模型。",
+      "authority": "詳細設計候選；不得自行改寫需求或現行交換原件。",
+      "dependsOn": [
+        "SRS.md",
+        "SAD.md",
+        "ICD.md"
+      ],
+      "reviewFocus": "交易邊界、權限守衛、資料一致性及恢復行為。"
     },
     {
       "name": "PRD.md",
@@ -93,7 +164,11 @@
       "renderMode": "markdown",
       "path": "review-documents/PRD.md",
       "bytes": 13670,
-      "sha256": "8e4c75590419fa2ebe2a27ea258f16cda459708adccaae805f2eaa93c4db7ce5"
+      "sha256": "8e4c75590419fa2ebe2a27ea258f16cda459708adccaae805f2eaa93c4db7ce5",
+      "purpose": "產品目的、使用者價值、產品範圍與共同方向。",
+      "authority": "產品需求來源；不取代已核可 Feature 的獨立繼承義務。",
+      "dependsOn": [],
+      "reviewFocus": "產品目標是否清楚、首版與後續範圍是否一致。"
     },
     {
       "name": "SRS.md",
@@ -102,7 +177,13 @@
       "renderMode": "markdown",
       "path": "review-documents/SRS.md",
       "bytes": 39451,
-      "sha256": "9a617bba0024a75e1994db8b8fd317e862b837bff1c8dc5f80844d78ce716528"
+      "sha256": "9a617bba0024a75e1994db8b8fd317e862b837bff1c8dc5f80844d78ce716528",
+      "purpose": "可驗證的功能、品質、安全與業務需求。",
+      "authority": "需求規格工作稿；逐項效力與實作授權需分開判讀。",
+      "dependsOn": [
+        "PRD.md"
+      ],
+      "reviewFocus": "需求是否完整、可驗證，是否保留既有 Feature 義務。"
     },
     {
       "name": "evidence-register-R1.md",
@@ -111,7 +192,13 @@
       "renderMode": "markdown",
       "path": "review-documents/evidence-register-R1.md",
       "bytes": 2293,
-      "sha256": "4bf834b6bb793a7ef42c5c3484892c74b1f1d4fe5cfa4800f6d1e057de29482a"
+      "sha256": "4bf834b6bb793a7ef42c5c3484892c74b1f1d4fe5cfa4800f6d1e057de29482a",
+      "purpose": "目前可用證據類型、缺少的實際驗證與結論限制。",
+      "authority": "證據摘要；不能取代逐筆原始證據及需求追溯矩陣。",
+      "dependsOn": [
+        "V&V.md"
+      ],
+      "reviewFocus": "每項證據是否能支持其宣稱，限制是否被明確揭露。"
     },
     {
       "name": "requirement-verification-matrix-R4.csv",
@@ -121,7 +208,14 @@
       "sha256": "f86f768bbde212808aae115494d63d2215aed93fb81b1ddb4d01f0dde4f550e3",
       "gitBlob": "84210cd5e6ead9cb9d8a25909f0c497770b9c4f7",
       "category": "追溯與審查",
-      "renderMode": "csv"
+      "renderMode": "csv",
+      "purpose": "需求到驗證、證據、採用及實作狀態的逐項追溯。",
+      "authority": "工程原件；欄位狀態須按其定義分開閱讀。",
+      "dependsOn": [
+        "SRS.md",
+        "V&V.md"
+      ],
+      "reviewFocus": "是否有未追溯需求、證據錯置或繼承義務遺漏。"
     },
     {
       "name": "OPS.md",
@@ -130,10 +224,19 @@
       "renderMode": "markdown",
       "path": "review-documents/OPS.md",
       "bytes": 22092,
-      "sha256": "0156d95d99698f123affd457f33c190138fa1a5500edff8fa21467fb31e5166d"
+      "sha256": "0156d95d99698f123affd457f33c190138fa1a5500edff8fa21467fb31e5166d",
+      "purpose": "環境、建置、部署、更新、觀測、備份、恢復與故障處理。",
+      "authority": "運行設計候選；不代表正式環境或雲端資源已建立。",
+      "dependsOn": [
+        "SAD.md",
+        "ICD.md",
+        "SDD-DDS.md",
+        "V&V.md"
+      ],
+      "reviewFocus": "環境隔離、復原能力、版本演進與正式運行準備。"
     }
   ],
-  "readerVersion": "R2",
+  "readerVersion": "R3",
   "renderers": {
     "markdown": "marked@18.4.1",
     "sanitizer": "DOMPurify@3.5.1 (locally vendored)",
@@ -238,5 +341,7 @@
       "sha256": "7b47fba44b3978e8c0bfe5ac416e4928eaf141240eb6cfc1bcce94162bc081d3",
       "kind": "source-diagram"
     }
-  ]
+  ],
+  "contentArchitecture": "L2-R3",
+  "navigationNote": "文件之間的關係只作閱讀導覽；各文件自身聲明的權威、效力與版本優先。"
 }
