@@ -4,6 +4,8 @@ const $=id=>document.getElementById(id);
 const CATEGORY_ORDER=["產品與需求","架構與資料","介面與交換","介面體驗","品質與驗證","運行與維護","追溯與審查"];
 let catalog=null,docMap=new Map(),assetSet=new Set(),currentDoc=null,vizPromise=null;
 const article=$("docContent");
+const docSidebar=$("docSidebar"),sidebarMedia=window.matchMedia("(max-width:900px)");
+if(docSidebar){docSidebar.open=!sidebarMedia.matches;const syncSidebar=e=>{docSidebar.open=!e.matches;};if(sidebarMedia.addEventListener)sidebarMedia.addEventListener("change",syncSidebar);else sidebarMedia.addListener(syncSidebar);}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));}
 function slug(s){return String(s).toLowerCase().replace(/[*_~]/g,"").replace(/[^\w\u3400-\u9fff-]+/g,"-").replace(/^-+|-+$/g,"section")||"section";}
 function setStatus(s){$("readStatus").textContent=s;}

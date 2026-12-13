@@ -9,3 +9,9 @@
 @media(max-width:900px){.review-layout{grid-template-columns:1fr}.review-sidebar{position:static;max-height:none}.doc-list{grid-template-columns:repeat(2,minmax(0,1fr))}.toc-links{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.wrap{width:calc(100% - 24px)}.workspace-head{padding:22px 0}.review-layout{padding:12px 0 26px;gap:12px}.review-panel{padding:14px}.doc-list{grid-template-columns:1fr}.toc-links{grid-template-columns:1fr}.markdown-body{font-size:14px}.markdown-body table{font-size:12px;min-width:560px}.doc-title{font-size:19px}.dot-stage svg{min-width:500px}}
 @media print{.top,.review-sidebar,.doc-actions,.content-tools,.doc-toc{display:none!important}.review-layout{display:block;padding:0}.review-panel{border:0;padding:0}.markdown-body{font-size:11pt}}
+.review-sidebar>summary{list-style:none;cursor:pointer}
+.review-sidebar>summary::-webkit-details-marker{display:none}
+.review-sidebar>summary::after{content:"收合";font-size:11px;font-weight:600;color:var(--rv-sub);margin-left:auto}
+.review-sidebar:not([open])>summary::after{content:"展開"}
+@media(min-width:901px){.review-sidebar>summary{cursor:default}.review-sidebar>summary::after{display:none}}
+@media(max-width:900px){.review-sidebar{position:static;max-height:none;overflow:visible}.review-sidebar[open]{max-height:55vh;overflow:auto}.review-sidebar>summary{display:flex;align-items:center;gap:8px}.review-sidebar:not([open]){padding:10px 14px}}
