@@ -1,0 +1,142 @@
+{
+  "snapshot": "NCK-DOCSET-R8-20261213",
+  "status": "WORKING_DRAFT",
+  "documents": [
+    {
+      "name": "PRD.md",
+      "revision": "R4",
+      "path": "documents/PRD.md",
+      "bytes": 15128,
+      "sha256": "6c3cbf8e8425d3b3f5da1b140a95f5a7af2aa4f0b8e2ad493f4aa7391354780a",
+      "gitBlob": "9daba26f607ddf2bebf314ca0ba049bfd4e62e19"
+    },
+    {
+      "name": "SRS.md",
+      "revision": "R5",
+      "path": "documents/SRS.md",
+      "bytes": 40523,
+      "sha256": "17b0d740d2c09fc83e97f55543ec0ec0d4e74399c20f4325750bf520afb9a6dd",
+      "gitBlob": "7a2ce6225ce9e3e81c60d9f0c15ff623a23e46e3"
+    },
+    {
+      "name": "SAD.md",
+      "revision": "R7",
+      "path": "documents/SAD.md",
+      "bytes": 45652,
+      "sha256": "935cfea47eb87ab257dbb4b9e5fa897d6e5d0f6ecd145153ed56c87c64016f52",
+      "gitBlob": "b6e2fb6e36e2194538edafb446319e927f8f556f"
+    },
+    {
+      "name": "SDD-DDS.md",
+      "revision": "R6",
+      "path": "documents/SDD-DDS.md",
+      "bytes": 78943,
+      "sha256": "f4c5de5b399ae90258797fc5ae4697f72d81b2528450f33286bcf857ba8e6fa4",
+      "gitBlob": "3598acdde3286eec20a410ffac7f12da124f1b50"
+    },
+    {
+      "name": "ICD.md",
+      "revision": "R6",
+      "path": "documents/ICD.md",
+      "bytes": 38574,
+      "sha256": "ecf348bb4eed9e9e28fec937b523fc96511cee3dfc0b4bcfc48b462cee3b215b",
+      "gitBlob": "b96ead660fdcc95ac3f78b1268f0896ba23a132f"
+    },
+    {
+      "name": "UI.md",
+      "revision": "R5",
+      "path": "documents/UI.md",
+      "bytes": 45179,
+      "sha256": "cf61e5b2932cd754fd1a9250c25b5303db41d7f2b88c0ef01ee267ebf6a72281",
+      "gitBlob": "f230a87e37fad3265d0bf847005df54d55c6a1b5"
+    },
+    {
+      "name": "V&V.md",
+      "revision": "R6",
+      "path": "documents/V%26V.md",
+      "bytes": 30913,
+      "sha256": "b1f228d5e4622ecf2e5b4b4651557c9af12543c9a3bbd3b306b57352501a8a48",
+      "gitBlob": "07199820b0bb73d2454f7f55d9658363f7147312"
+    },
+    {
+      "name": "OPS.md",
+      "revision": "R5",
+      "path": "documents/OPS.md",
+      "bytes": 22752,
+      "sha256": "64cf0bbf20b771856981e1a554c372940a18bfc2b4899dcb240842ab8ce98927",
+      "gitBlob": "75b916268a13543dc25ff92c9fa0a24d8fb7e759"
+    },
+    {
+      "name": "NSD.md",
+      "revision": "R12",
+      "path": "documents/NSD.md",
+      "bytes": 259569,
+      "sha256": "609f02e6c278c54bec6c3a1dc3baf696158b36a6975c9731db44df807381366a",
+      "gitBlob": "d24d3a74487715a1e0161a4e25832f87fb9a1ead"
+    },
+    {
+      "name": "nsd-model.json",
+      "revision": "R12",
+      "path": "documents/nsd-model.json",
+      "bytes": 364020,
+      "sha256": "98a64385e4b3d7ce4b2c8696b67900a7a4dee99b56f63717194350be5e5d188c",
+      "gitBlob": "721762f24d6c0aa6dd20e81448e3c5b7aeb67a3c"
+    },
+    {
+      "name": "g5-wire.schema.json",
+      "revision": "R1",
+      "path": "documents/g5-wire.schema.json",
+      "bytes": 119458,
+      "sha256": "48d74e8b852bf411e23b7f0ec17ffcf66f6226eb0e77b7ec5df5c71f85beb106",
+      "gitBlob": "474a576afeadd2acdc4e7e0c98669341e6c8f99a"
+    },
+    {
+      "name": "g5-wire-operations.json",
+      "revision": "R1",
+      "path": "documents/g5-wire-operations.json",
+      "bytes": 8073,
+      "sha256": "6bfbba4a7d4c61211dbd7b2c9c61a4b7f8f0d6605ba1afae6101d45ccca5c2e4",
+      "gitBlob": "fe74029af398ebcdf4d4d50e55d2dc81b1a314ee"
+    },
+    {
+      "name": "g5-wire-fixtures.json",
+      "revision": "R1",
+      "path": "documents/g5-wire-fixtures.json",
+      "bytes": 134705,
+      "sha256": "016e37f10d8cfe1e3b2c636f30db289edc68dc63dbd6537384de4a581d443039",
+      "gitBlob": "16f7a581256dc26be919123597d5c0e5520009ea"
+    },
+    {
+      "name": "requirement-verification-matrix-R4.csv",
+      "revision": "R4",
+      "path": "documents/requirement-verification-matrix-R4.csv",
+      "bytes": 19595,
+      "sha256": "f86f768bbde212808aae115494d63d2215aed93fb81b1ddb4d01f0dde4f550e3",
+      "gitBlob": "84210cd5e6ead9cb9d8a25909f0c497770b9c4f7"
+    },
+    {
+      "name": "evidence-register-R1.md",
+      "revision": "R1",
+      "path": "documents/evidence-register-R1.md",
+      "bytes": 42861,
+      "sha256": "94b77536a3fa1d741f9e76ee611442cc9931c7fd7f77d084d6e742a020184b90",
+      "gitBlob": "3da19ff66ede9b3cb6dcbec4dc025ca8d0fb6965"
+    },
+    {
+      "name": "hgr-01-preparation-R5.md",
+      "revision": "R5",
+      "path": "documents/hgr-01-preparation-R5.md",
+      "bytes": 5039,
+      "sha256": "261b3a8a55f98da0adffc53b36cb561d3578200a4e96f986536c77914b38406d",
+      "gitBlob": "473a7040381477e6a709ca546f7e4b2aefb40afe"
+    },
+    {
+      "name": "document-set-manifest-R8.md",
+      "revision": "R8",
+      "path": "documents/document-set-manifest-R8.md",
+      "bytes": 3235,
+      "sha256": "6be2fe956942a6b3d6e14bfcd982c892645d8674907b62342b49521954156c0e",
+      "gitBlob": "fa774c4e4624e25c2547e80109e1227fcb569889"
+    }
+  ]
+}
