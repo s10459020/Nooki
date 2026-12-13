@@ -236,7 +236,7 @@
       "reviewFocus": "環境隔離、復原能力、版本演進與正式運行準備。"
     }
   ],
-  "readerVersion": "R2",
+  "readerVersion": "R3",
   "renderers": {
     "markdown": "marked@18.4.1",
     "sanitizer": "DOMPurify@3.5.1 (locally vendored)",
